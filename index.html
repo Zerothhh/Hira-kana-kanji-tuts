@@ -210,13 +210,6 @@ function sname(){return{hira:"Hiragana",kata:"Katakana",kanji:"Kanji"}[script]}
 function setName(){var L=mode==="alpha"?ASETS:SETS;for(var i=0;i<L.length;i++)if(L[i][0]===setId)return L[i][1];return ""}
 function dname(d){return DIRN[d].replace("Kana",sname())}
 
-async function getSample(){
-  if(sample)return sample;
-  for(var i=0;i<24&&!window.claude;i++)await new Promise(function(r){setTimeout(r,250)});
-  try{if(window.claude)sample=await claude.use("sample")}catch(e){sample=null}
-  return sample;
-}
-getSample();
 
 /* ---------- pool & queue ---------- */
 function wordsOf(){var W=WORDS[script];if(setId==="all")return W.d2.concat(W.d3,W.d4);return W[setId]||W.starter}
@@ -301,7 +294,7 @@ function start(n){
   right=total=0;cur=null;N=n;queue=buildQueue(n);score();
   times=[];paused=false;$("pauseOv").classList.add("hide");$("timer").textContent="0.0s";
   if(scr==="sResult")show("sDrill");else go("sDrill");
-  size();next();
+  size();next();warm();
 }
 function next(keep){
   if(!keep){if(!queue.length){showResult();return}cur=queue.shift();tBegin()}
@@ -333,55 +326,156 @@ function showResult(){
   show("sResult");
 }
 function say(t,s){$("vT").textContent=t;$("vS").textContent=s||"";$("verdict").classList.remove("hide")}
-function exportPng(){
-  var t=document.createElement("canvas");t.width=cv.width;t.height=cv.height;
-  var tc=t.getContext("2d");tc.drawImage(cv,0,0);
-  var id=tc.getImageData(0,0,t.width,t.height),p=id.data,inkd=false;
-  for(var i=0;i<p.length;i+=4){if(p[i+3]>0){p[i]=p[i+1]=p[i+2]=0;p[i+3]=255;inkd=true}}
-  if(!inkd)return Promise.resolve(null);
-  tc.putImageData(id,0,0);
-  var o=document.createElement("canvas");o.width=t.width;o.height=t.height;
-  var oc=o.getContext("2d");oc.fillStyle="#fff";oc.fillRect(0,0,o.width,o.height);oc.drawImage(t,0,0);
-  return new Promise(function(res){o.toBlob(res,"image/png")});
+/* ---- On-device handwriting checker (no server, works offline, deployable anywhere) ----
+   Thins your strokes to a skeleton and compares them with every candidate glyph drawn from a system font.
+   Tune strictness in CFG: t1 = max distance for "correct", tmax = max for "close",
+   mc = how clearly the target must beat look-alikes, mw = margin where a look-alike wins. */
+var CFG={a:{t1:4,tmax:8,mc:.35,mw:.8,cap:10,miss:5},w:{t1:5.5,tmax:10,mc:.35,mw:1,cap:14,miss:8},k:{t1:5,tmax:9,mc:.3,mw:.8,cap:10,miss:5},kw:{t1:7,tmax:12,mc:.3,mw:1,cap:14,miss:9}};
+var FONT='"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans CJK JP","MS Gothic",sans-serif';
+var GW=64,GH=64,GM=3,GL={},fok=null;
+var PAIRS=[["さ","き","き has two bars on top; さ has just one"],["ぬ","め","ぬ ends in a small loop; め doesn't"],["ね","れ","ね ends in a loop; れ ends in a flick"],["れ","わ","れ flicks outward at the end; わ curls inward"],["ね","わ","ね ends in a loop; わ ends in a plain curve"],["は","ほ","ほ has two bars on the right; は has one"],["る","ろ","る ends in a small loop; ろ stays open"],["い","り","い: left stroke is longer. り: right stroke is longer"],["こ","に","に has a vertical stroke on the left; こ doesn't"],["あ","お","お has a dot at the top right; あ doesn't"],["ま","よ","ま has two bars; よ has one"],["ち","ら","ら starts with a small dot; ち starts with a bar"],["シ","ツ","シ: strokes lean sideways, sweeping up. ツ: strokes stand upright, sweeping down"],["ソ","ン","ソ: long stroke sweeps down-left. ン: it rises up-right"],["ク","ケ","ケ has an extra short stroke on the left"],["ウ","ワ","ウ has a short dash on top; ワ doesn't"],["フ","ワ","ワ has a short stroke on the left; フ is one stroke"],["コ","ユ","ユ has an extra bar at the bottom"],["ス","ヌ","ヌ has an extra small stroke on the right"],["大","太","太 has an extra dot at the bottom"],["大","犬","犬 has a dot at the top right"],["日","目","目 has one more bar inside than 日"],["口","日","日 has a bar across the middle"],["木","本","本 has an extra bar at the bottom"],["十","千","千 has an extra stroke on top"],["上","下","上: the long bar is at the bottom. 下: it's on top"],["左","右","左 starts with a horizontal bar; 右 starts with a slanted stroke"]];
+function hint(a,b){
+  var na=a.normalize("NFD"),nb=b.normalize("NFD"),re=/[\u3099\u309a]/g,i,k,p;
+  if(na!==nb&&na.replace(re,"")===nb.replace(re,"")){if(na.length>nb.length)return"Don't forget the small marks ( ゛ or ゜ )";if(na.length<nb.length)return"No ゛ or ゜ marks needed here";return"゛ is two dashes; ゜ is a small circle"}
+  if(a.length!==b.length)return"";
+  for(i=0;i<a.length;i++)if(a[i]!==b[i]){for(k=0;k<PAIRS.length;k++){p=PAIRS[k];if((p[0]===a[i]&&p[1]===b[i])||(p[1]===a[i]&&p[0]===b[i]))return p[2]}return""}
+  return"";
 }
-function buildPrompt(){
-  var kind=sname().toLowerCase(),task,rules;
-  if(curKind==="kana"){
-    var what=mode==="alpha"?"the "+kind+" character "+cur.k+" (romaji '"+cur.r+"'"+(cur.e?", meaning '"+cur.e+"'":"")+")":"the word "+cur.k+" (romaji '"+cur.r+"', meaning '"+cur.e+"') in "+kind;
-    task="write "+what;
-    rules="The handwriting is Japanese. Be lenient about neatness, size and wobble, but similar-looking kana (e.g. さ/き, ぬ/め, シ/ツ, ソ/ン) must be told apart"+(mode==="word"?", and every character must be present in the right order":"")+". A different character is always 'wrong'."+(script==="kanji"?" For kanji every component must be correct; look-alikes such as 大/太/犬 or 日/目 are 'wrong'; a missing or extra short stroke is 'close'.":"");
-  }else if(curKind==="en"){
-    task="write the English meaning of the Japanese word "+cur.k+" (romaji '"+cur.r+"')";
-    rules="The handwriting is in English letters. Expected meaning: '"+cur.e+"' (if several are listed with '/', any one is fine; accept clear synonyms). Capitalization and neatness do not matter. 'close' = right word with a spelling slip or a hard-to-read letter; 'wrong' = different meaning.";
-  }else{
-    task="write the romaji reading of the word "+cur.k+" (meaning '"+cur.e+"')";
-    rules="The handwriting is in Latin letters. Expected romaji: '"+cur.r+"'. Accept standard Hepburn variants (ou/oo/ō etc.). 'close' = one letter off or a hard-to-read letter; 'wrong' otherwise.";
-  }
-  return "The image is a handwritten answer on a white background. The learner was asked to "+task+". "+rules+" Grade it 'correct' (clearly right), 'close' (recognizable as the right answer but with flaws, e.g. odd kana proportions, a missing or extra small stroke, a wrong stroke direction, bad spacing, or a small spelling slip) or 'wrong'. Reply with JSON only: {\"grade\":\"correct\" or \"close\" or \"wrong\",\"read\":\"what you read the handwriting as\",\"tip\":\"one specific improvement tip, max 15 words (for correct, short praise)\"}";
+function variants(w){var o=[];for(var i=0;i<w.length;i++)PAIRS.forEach(function(p){var x=p[0]===w[i]?p[1]:p[1]===w[i]?p[0]:null;if(x)o.push(w.slice(0,i)+x+w.slice(i+1))});return o}
+function grid(c){
+  var w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data,x0=w,y0=h,x1=-1,y1=-1,x,y,i;
+  for(y=0;y<h;y++)for(x=0;x<w;x++)if(d[(y*w+x)*4+3]>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;
+  var bw=x1-x0+1,bh=y1-y0+1,t=document.createElement("canvas");t.width=GW;t.height=GH;
+  var tc=t.getContext("2d");tc.imageSmoothingQuality="high";tc.drawImage(c,x0,y0,bw,bh,GM,GM,GW-2*GM,GH-2*GM);
+  var o=tc.getImageData(0,0,GW,GH).data,g=new Uint8Array(GW*GH);
+  for(i=0;i<g.length;i++)g[i]=o[i*4+3]>90?1:0;
+  return{g:g,ar:bw/bh,bw:bw,bh:bh};
 }
-$("check").onclick=async function(){
+function thin(g){
+  var W=GW,H=GH,p=new Uint8Array(g),ch=true,s,x,y,i,k,n,B,A,del;
+  while(ch){ch=false;
+    for(s=0;s<2;s++){del=[];
+      for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){i=y*W+x;if(!p[i])continue;
+        n=[p[i-W],p[i-W+1],p[i+1],p[i+W+1],p[i+W],p[i+W-1],p[i-1],p[i-W-1]];B=0;A=0;
+        for(k=0;k<8;k++){B+=n[k];if(!n[k]&&n[(k+1)%8])A++}
+        if(B<2||B>6||A!==1)continue;
+        if(s===0){if(n[0]*n[2]*n[4]||n[2]*n[4]*n[6])continue}else{if(n[0]*n[2]*n[6]||n[0]*n[4]*n[6])continue}
+        del.push(i)}
+      if(del.length){ch=true;del.forEach(function(j){p[j]=0})}}}
+  return p;
+}
+function dt(p){
+  var W=GW,H=GH,n=W*H,d=new Float32Array(n),x,y,i,v,m=Math.min;
+  for(i=0;i<n;i++)d[i]=p[i]?0:9999;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){i=y*W+x;v=d[i];if(x>0)v=m(v,d[i-1]+3);
+    if(y>0){v=m(v,d[i-W]+3);if(x>0)v=m(v,d[i-W-1]+4);if(x<W-1)v=m(v,d[i-W+1]+4)}d[i]=v}
+  for(y=H-1;y>=0;y--)for(x=W-1;x>=0;x--){i=y*W+x;v=d[i];if(x<W-1)v=m(v,d[i+1]+3);
+    if(y<H-1){v=m(v,d[i+W]+3);if(x<W-1)v=m(v,d[i+W+1]+4);if(x>0)v=m(v,d[i+W-1]+4)}d[i]=v}
+  return d;
+}
+function glyph(t){
+  var k=GW+"x"+GH+t;if(GL[k])return GL[k];
+  var c=document.createElement("canvas"),x=c.getContext("2d"),f="180px "+FONT,i;
+  x.font=f;var w=Math.ceil(x.measureText(t).width);
+  c.width=w+60;c.height=260;x=c.getContext("2d");x.font=f;x.textBaseline="middle";x.fillStyle="#000";x.fillText(t,30,130);
+  var g=grid(c);if(!g)return GL[k]={};
+  var sk=thin(g.g),idx=[];for(i=0;i<sk.length;i++)if(sk[i])idx.push(i);
+  return GL[k]={ar:g.ar,idx:idx,d:dt(sk)};
+}
+function fontOK(){
+  if(fok===null){var a=glyph("あ"),b=glyph("日"),s=0;fok=!!(a.idx&&b.idx&&a.idx.length>10&&b.idx.length>10&&a.idx.length!==b.idx.length)}
+  return fok;
+}
+function cham(du,ui,gl,cap){
+  var a=0,b=0,c=cap*3,i;
+  for(i=0;i<ui.length;i++)a+=Math.min(gl.d[ui[i]],c);
+  for(i=0;i<gl.idx.length;i++)b+=Math.min(du[gl.idx[i]],c);
+  return(a/ui.length+b/gl.idx.length)/6;
+}
+function reg(l){
+  var sx=0,sy=0;l.forEach(function(i){sx+=i%GW;sy+=Math.floor(i/GW)});
+  var x=sx/l.length/GW,y=sy/l.length/GH,v=y<.34?"upper":y>.66?"lower":"",h=x<.34?"left":x>.66?"right":"";
+  return v&&h?v+"-"+h:(v||h||"center");
+}
+function allCands(){
+  var o=[],s0=setId;
+  if(mode==="alpha"){setId="all";aList().forEach(function(x){o.push(x.k)});setId=s0;
+    if(script==="kanji")Object.keys(WORDS.kanji).forEach(function(k){WORDS.kanji[k].forEach(function(w){if(w[0].length===1)o.push(w[0])})})}
+  else Object.keys(WORDS[script]).forEach(function(k){WORDS[script][k].forEach(function(w){o.push(w[0])})});
+  return o;
+}
+function judge(u){
+  if(!fontOK())return null;
+  var tg=curAns,isW=tg.length>1,kj=script==="kanji",T=kj?(isW?CFG.kw:CFG.k):(isW?CFG.w:CFG.a);
+  var us=thin(u.g),du=dt(us),ui=[],i;
+  for(i=0;i<us.length;i++)if(us[i])ui.push(i);
+  if(!ui.length)return null;
+  var cs=[tg],seen={};seen[tg]=1;
+  function add(t){if(!seen[t]){seen[t]=1;cs.push(t)}}
+  allCands().forEach(function(t){if(mode!=="alpha"||t.length===tg.length)add(t)});
+  if(mode!=="alpha")variants(tg).forEach(add);
+  var sc=cs.map(function(t){var gl=glyph(t);return{t:t,gl:gl,d:gl.idx&&gl.idx.length?cham(du,ui,gl,T.cap):99}});
+  var me=sc[0],bo=null,all=me;
+  sc.forEach(function(s,k){if(k&&(!bo||s.d<bo.d))bo=s;if(s.d<all.d)all=s});
+  if(!bo)bo=me;
+  var m=bo.d-me.d,g;
+  if(me.d>T.tmax||m<-T.mw)g="wrong";else if(m<T.mc||me.d>T.t1)g="close";else g="correct";
+  var n=[];
+  if(!isW){var r=u.ar/me.gl.ar;if(r>1.4)n.push("Too wide — narrow it a little");else if(r<.7)n.push("Too narrow — give it a bit more width")}
+  var mi=[],ex=[];
+  me.gl.idx.forEach(function(j){if(du[j]/3>T.miss)mi.push(j)});
+  ui.forEach(function(j){if(me.gl.d[j]/3>T.miss)ex.push(j)});
+  if(mi.length>me.gl.idx.length*.08)n.push("A stroke looks missing or off in the "+reg(mi)+" area");
+  if(ex.length>ui.length*.08)n.push("Extra or misplaced stroke in the "+reg(ex)+" area");
+  var h=hint(tg,bo.t);if(h&&g!=="correct"&&m<1)n.unshift(h);
+  return{grade:g,read:all.t,tip:n.slice(0,2).join(". ")||(g==="correct"?"Nice work!":"Slow down and follow the model's stroke shapes.")};
+}
+/* Pre-render the glyph skeletons in the background so Check is instant */
+var warmQ=[],warmOn=false;
+function dimsFor(t){return t.length>1?[128,64]:(script==="kanji"?[80,80]:[64,64])}
+function warm(){
+  var cs=allCands(),seen={},tg=[curAns].concat(queue.map(function(x){return x.k}));
+  warmQ=[];
+  tg.forEach(function(t){
+    var d=dimsFor(t),list=[t];
+    cs.forEach(function(c){if(mode!=="alpha"||c.length===t.length)list.push(c)});
+    if(mode!=="alpha")list=list.concat(variants(t));
+    list.forEach(function(c){var k=d[0]+"x"+d[1]+c;if(!seen[k]){seen[k]=1;warmQ.push([d,c])}});
+  });
+  if(!warmOn){warmOn=true;setTimeout(warmRun,50)}
+}
+function warmRun(){
+  if(busy){setTimeout(warmRun,60);return}
+  var t0=performance.now();
+  while(warmQ.length&&performance.now()-t0<10){var q=warmQ.shift();GW=q[0][0];GH=q[0][1];try{glyph(q[1])}catch(e){}}
+  if(warmQ.length)setTimeout(warmRun,16);else warmOn=false;
+}
+$("check").onclick=function(){
   if(busy)return;
   if(curKind!=="kana"){typedCheck();return}
-  var blob=await exportPng();
-  if(!blob){say("Draw something first ✏️","");return}
-  tDone=tStop();if(!sample)await getSample();var auto=false,btn=$("check"),why=sample?"":"Claude isn't connected to this page (open it inside claude.ai).";
-  if(sample){
-    busy=true;btn.textContent="Checking…";
-    try{
-      var lim=await sample.limits();
-      if(lim&&lim.images){
-        var res=await sample.json(buildPrompt(),{images:[blob],modelTier:"quick",cache:false});
-        var g=res.grade;lastOK=(g==="correct"||g==="close");scored=true;total++;if(lastOK)right++;score();rec(lastOK);
-        var ttl=g==="close"?"✓ Close — counted!":(lastOK?"✓ Correct!":"✗ Not quite");
-        say(ttl+" I read: "+(res.read||"?"),(g==="close"?"Note to improve: ":"")+(res.tip||""));
-        auto=true;
-      }else{why="Image checking isn't enabled for this page."}
-    }catch(e){why=(e&&e.code==="not_granted")?"Permission was declined. Reload and allow it.":"Check failed ("+((e&&e.code)||"error")+").";if(e&&e.code==="not_granted")sample=null}
-    busy=false;btn.textContent="Check";
-  }
-  ghost.className=(auto&&g==="correct")?"ghost":"ghost answer";$("r1").classList.add("hide");
-  if(auto){$("r3").classList.remove("hide")}
-  else{say("Auto-check isn't available",why+" Compare with the answer and mark yourself.");$("r2").classList.remove("hide")}
+  var d=dimsFor(curAns);GW=d[0];GH=d[1];
+  var u=grid(cv);
+  if(!u){say("Draw something first ✏️","");return}
+  if(u.bw<cv.width*.1&&u.bh<cv.height*.1){say("That's a bit small","Write bigger so I can read it.");return}
+  tDone=tStop();busy=true;
+  var btn=$("check");btn.textContent="Checking…";btn.disabled=true;
+  requestAnimationFrame(function(){setTimeout(function(){
+    var r=null;GW=d[0];GH=d[1];
+    try{r=judge(u)}catch(e){r=null}
+    busy=false;btn.textContent="Check";btn.disabled=false;
+    $("r1").classList.add("hide");
+    if(r){
+      var g=r.grade;lastOK=g!=="wrong";scored=true;total++;if(lastOK)right++;score();rec(lastOK);
+      var rd=(g==="wrong"&&r.read===curAns)?"unclear":r.read;
+      say((g==="close"?"✓ Close — counted!":lastOK?"✓ Correct!":"✗ Not quite")+" I read: "+rd,(g==="close"?"Note to improve: ":"")+r.tip);
+      ghost.className=g==="correct"?"ghost":"ghost answer";
+      $("r3").classList.remove("hide");
+    }else{
+      say("Auto-check isn't available","No Japanese font was found on this device. Compare with the answer and mark yourself.");
+      ghost.className="ghost answer";$("r2").classList.remove("hide");
+    }
+  },0)});
 };
 /* ---------- chart ---------- */
 var chartTab="hira";
