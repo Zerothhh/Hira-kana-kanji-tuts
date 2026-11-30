@@ -210,7 +210,13 @@ function sname(){return{hira:"Hiragana",kata:"Katakana",kanji:"Kanji"}[script]}
 function setName(){var L=mode==="alpha"?ASETS:SETS;for(var i=0;i<L.length;i++)if(L[i][0]===setId)return L[i][1];return ""}
 function dname(d){return DIRN[d].replace("Kana",sname())}
 
-(async function(){try{if(window.claude)sample=await claude.use("sample")}catch(e){sample=null}})();
+async function getSample(){
+  if(sample)return sample;
+  for(var i=0;i<24&&!window.claude;i++)await new Promise(function(r){setTimeout(r,250)});
+  try{if(window.claude)sample=await claude.use("sample")}catch(e){sample=null}
+  return sample;
+}
+getSample();
 
 /* ---------- pool & queue ---------- */
 function wordsOf(){var W=WORDS[script];if(setId==="all")return W.d2.concat(W.d3,W.d4);return W[setId]||W.starter}
@@ -358,7 +364,7 @@ $("check").onclick=async function(){
   if(curKind!=="kana"){typedCheck();return}
   var blob=await exportPng();
   if(!blob){say("Draw something first ✏️","");return}
-  tDone=tStop();var auto=false,btn=$("check"),why=sample?"":"Claude isn't connected to this page (open it inside claude.ai).";
+  tDone=tStop();if(!sample)await getSample();var auto=false,btn=$("check"),why=sample?"":"Claude isn't connected to this page (open it inside claude.ai).";
   if(sample){
     busy=true;btn.textContent="Checking…";
     try{
