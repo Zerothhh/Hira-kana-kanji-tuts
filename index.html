@@ -358,7 +358,7 @@ $("check").onclick=async function(){
   if(curKind!=="kana"){typedCheck();return}
   var blob=await exportPng();
   if(!blob){say("Draw something first ✏️","");return}
-  tDone=tStop();var auto=false,btn=$("check");
+  tDone=tStop();var auto=false,btn=$("check"),why=sample?"":"Claude isn't connected to this page (open it inside claude.ai).";
   if(sample){
     busy=true;btn.textContent="Checking…";
     try{
@@ -369,13 +369,13 @@ $("check").onclick=async function(){
         var ttl=g==="close"?"✓ Close — counted!":(lastOK?"✓ Correct!":"✗ Not quite");
         say(ttl+" I read: "+(res.read||"?"),(g==="close"?"Note to improve: ":"")+(res.tip||""));
         auto=true;
-      }
-    }catch(e){if(e&&e.code==="not_granted")sample=null}
+      }else{why="Image checking isn't enabled for this page."}
+    }catch(e){why=(e&&e.code==="not_granted")?"Permission was declined. Reload and allow it.":"Check failed ("+((e&&e.code)||"error")+").";if(e&&e.code==="not_granted")sample=null}
     busy=false;btn.textContent="Check";
   }
   ghost.className=(auto&&g==="correct")?"ghost":"ghost answer";$("r1").classList.add("hide");
   if(auto){$("r3").classList.remove("hide")}
-  else{say("Auto-check isn't available here","Compare with the answer and mark yourself.");$("r2").classList.remove("hide")}
+  else{say("Auto-check isn't available",why+" Compare with the answer and mark yourself.");$("r2").classList.remove("hide")}
 };
 /* ---------- chart ---------- */
 var chartTab="hira";
