@@ -379,14 +379,29 @@ function glyph(t){
   var c=document.createElement("canvas"),x=c.getContext("2d"),f="180px "+FONT,i;
   x.font=f;var w=Math.ceil(x.measureText(t).width);
   c.width=w+60;c.height=260;x=c.getContext("2d");x.font=f;x.textBaseline="middle";x.fillStyle="#000";x.fillText(t,30,130);
-  var g=grid(c);if(!g)return GL[k]={};
+  var g=grid(c);if(!g)return{};
   var sk=thin(g.g),idx=[];for(i=0;i<sk.length;i++)if(sk[i])idx.push(i);
   return GL[k]={ar:g.ar,idx:idx,d:dt(sk)};
 }
 function fontOK(){
-  if(fok===null){var a=glyph("あ"),b=glyph("日"),s=0;fok=!!(a.idx&&b.idx&&a.idx.length>10&&b.idx.length>10&&a.idx.length!==b.idx.length)}
+  if(fok)return true;
+  var a=glyph("あ"),b=glyph("日");
+  fok=!!(a.idx&&b.idx&&a.idx.length>10&&b.idx.length>10&&a.idx.length!==b.idx.length);
   return fok;
 }
+/* Load Noto Sans JP (only the characters this app uses, a few KB) so every device draws the same glyphs; system fonts are the fallback */
+(function(){
+  var set={},txt="あ日ゃゅょャュョーっッ";
+  function add(t){for(var i=0;i<t.length;i++)set[t[i]]=1}
+  KANA.hira.concat(KANA.kata,HD,HP,YB,KJ.map(function(x){return x[0]})).forEach(add);
+  add(toKata(YB.join("")));
+  Object.keys(WORDS).forEach(function(sc){Object.keys(WORDS[sc]).forEach(function(k){WORDS[sc][k].forEach(function(w){add(w[0])})})});
+  txt+=Object.keys(set).join("");
+  var l=document.createElement("link");l.rel="stylesheet";
+  l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=block&text="+encodeURIComponent(txt);
+  l.onload=function(){document.fonts.load('180px "Noto Sans JP"',txt).then(function(){GL={};fok=null;if(cur&&scr==="sDrill")warm()},function(){})};
+  document.head.appendChild(l);
+})();
 function cham(du,ui,gl,cap){
   var a=0,b=0,c=cap*3,i;
   for(i=0;i<ui.length;i++)a+=Math.min(gl.d[ui[i]],c);
@@ -461,8 +476,8 @@ $("check").onclick=function(){
   tDone=tStop();busy=true;
   var btn=$("check");btn.textContent="Checking…";btn.disabled=true;
   requestAnimationFrame(function(){setTimeout(function(){
-    var r=null;GW=d[0];GH=d[1];
-    try{r=judge(u)}catch(e){r=null}
+    var r=null,err="";GW=d[0];GH=d[1];
+    try{r=judge(u)}catch(e){r=null;err=(e&&e.message)||"error"}
     busy=false;btn.textContent="Check";btn.disabled=false;
     $("r1").classList.add("hide");
     if(r){
@@ -472,7 +487,7 @@ $("check").onclick=function(){
       ghost.className=g==="correct"?"ghost":"ghost answer";
       $("r3").classList.remove("hide");
     }else{
-      say("Auto-check isn't available","No Japanese font was found on this device. Compare with the answer and mark yourself.");
+      say("Auto-check isn't available",(err?"Error: "+err+". ":"Couldn't draw Japanese characters on this device. ")+"Compare with the answer and mark yourself.");
       ghost.className="ghost answer";$("r2").classList.remove("hide");
     }
   },0)});
