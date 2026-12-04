@@ -23,6 +23,10 @@ i{font-style:normal}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .score{font-size:14px;color:var(--mute)}
 .prompt{text-align:center;margin:8px 0}
+.sbadge{display:inline-block;margin:0 auto 6px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1.5px solid currentColor;font-family:system-ui,-apple-system,sans-serif}
+.sbadge.hira{color:var(--acc)}.sbadge.kata{color:#2f7dd1}.sbadge.kanji{color:var(--ok)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sbadge.kata{color:#6db3ff}}
+:root[data-theme="dark"] .sbadge.kata{color:#6db3ff}
 .prompt small{color:var(--mute);display:block;font-size:14px}
 .prompt b{font-size:44px;letter-spacing:2px;display:block}
 .prompt b.jp{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
@@ -59,6 +63,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 .trow span{position:relative}
 .ch{font-size:15px;margin:18px 0 8px;color:var(--mute);font-weight:600}
 .cg{display:grid;gap:6px}
+.chh{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;padding:6px 2px}
+.chh .cnt{font-weight:400;font-size:13px;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chh .ar{font-size:13px;transition:transform .15s}
+.chh.shut .ar{transform:rotate(-90deg)}
+.csec>.cg+.cg{margin-top:6px}
 .cc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px}
 .cc.empty{background:none;border-color:transparent}
 .cc b{font-size:26px;font-weight:500;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
@@ -75,6 +84,19 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 .choices button{padding:18px 8px;font-size:20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:62px;word-break:break-word}
 .choices button.good{background:var(--ok);border-color:var(--ok);color:#fff}
 .choices button.bad{background:var(--acc);border-color:var(--acc);color:#fff}
+.ch small{font-weight:400;margin-left:6px}
+.sr{display:flex;align-items:center;gap:12px;padding:12px;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sr.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.sr input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:0}
+.sr .g{font-size:24px;min-width:52px;text-align:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;white-space:nowrap}
+.sr .t{font-size:16px}.sr .t small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.row button:disabled{opacity:.45}
+.selhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.selhead h1{margin:8px 0 4px}
+.msw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.msw input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.sr .go{margin-left:auto;color:var(--mute);font-size:22px}
+.mbtn:disabled small{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -85,29 +107,32 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
   <p class="sub">Learn Japanese: read, write and speak. What do you want to practice?</p>
   <div class="menu">
     <button class="mbtn" id="chartBtn"><span class="big">表</span><span>Character Chart<small>Kana, kanji and words · tap to hear</small></span></button>
-    <button class="mbtn" data-m="alpha"><span class="big">か</span><span>Writing Alphabets Practice<small>Hiragana · Katakana · Kanji</small></span></button>
-    <button class="mbtn" data-m="word"><span class="big">ねこ</span><span>Writing Words Practice<small>Hiragana · Katakana · Kanji</small></span></button>
-    <button class="mbtn" data-m="quiz"><span class="big">?</span><span>Guess the Word<small>Hiragana · Katakana · Kanji</small></span></button>
-    <button class="mbtn" data-m="choice"><span class="big">④</span><span>Flash &amp; Choose<small>See a character, pick the answer from 4 · Hiragana · Katakana · Kanji</small></span></button>
+    <div class="ch">Practice · choose a script</div>
+    <button class="mbtn" data-s="hira"><span class="big">あ</span><span>Hiragana<small>Basic kana, dakuten, combination, long consonant</small></span></button>
+    <button class="mbtn" data-s="kata"><span class="big">ア</span><span>Katakana<small>Basic kana, dakuten, combination, extended, long consonant, long vowels</small></span></button>
+    <button class="mbtn" data-s="kanji"><span class="big">漢</span><span>Kanji<small>N5 starter and N4</small></span></button>
+    <button class="mbtn" data-s="multi"><span class="big">混</span><span>Multiple select<small>Mix and match hiragana, katakana and kanji</small></span></button>
   </div>
+</section>
+
+<section class="screen hide" id="sSel">
+  <button class="back" data-back>← Back</button>
+  <div class="selhead">
+    <h1 id="selTitle">Customize</h1>
+    <label class="msw" id="mixRow"><input type="checkbox" id="mixCb"><span>Multiple select</span></label>
+  </div>
+  <p class="sub" id="selSub">Tap one to start practicing.</p>
+  <div id="selBody"></div>
+  <div class="row" id="selRow1"><button id="selAll">Select all</button><button id="selNone">Clear</button></div>
+  <div class="row" id="selRow2"><button class="pri" id="selGo">Continue →</button></div>
+  <p class="sub" id="selNote" style="text-align:center"></p>
 </section>
 
 <section class="screen hide" id="sMode">
   <button class="back" data-back>← Back</button>
-  <h1 id="modeTitle">Practice</h1>
-  <p class="sub" id="modeSub">Choose a script</p>
-  <div class="menu">
-    <button class="mbtn" data-s="hira"><span class="big">あ</span><span>Hiragana<small>ひらがな</small></span></button>
-    <button class="mbtn" data-s="kata"><span class="big">ア</span><span>Katakana<small>カタカナ</small></span></button>
-    <button class="mbtn" data-s="kanji"><span class="big">漢</span><span>Kanji<small>漢字 · N5 starter</small></span></button>
-  </div>
-</section>
-
-<section class="screen hide" id="sSet">
-  <button class="back" data-back>← Back</button>
-  <h1 id="setTitle">Vocabulary</h1>
-  <p class="sub" id="setSub">Choose a word set</p>
-  <div class="menu" id="setList"></div>
+  <h1>Type of practice</h1>
+  <p class="sub" id="modeSub"></p>
+  <div class="menu" id="modeList"></div>
 </section>
 
 <section class="screen hide" id="sDir">
@@ -158,7 +183,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 <section class="screen hide" id="sDrill">
   <div class="top"><button class="back" data-back>← Back</button><div class="tm"><span id="timer">0.0s</span><button id="pauseBtn" title="Pause">⏸</button></div><div class="score" id="score">0 / 0</div></div>
   <div class="pauseov hide" id="pauseOv"><b>Paused</b><span>Timer stopped</span><button id="resume">▶ Resume</button></div>
-  <div class="prompt"><small id="plabel"></small><b id="pmain"></b><em id="psub"></em></div>
+  <div class="prompt"><span class="sbadge hide" id="sbadge"></span><small id="plabel"></small><b id="pmain"></b><em id="psub"></em></div>
   <div class="pad" id="pad"><div class="ghost" id="ghost"></div><canvas id="cv"></canvas></div>
   <div class="typebox hide" id="tbox"><input id="typed" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"></div>
   <div class="choices hide" id="choices"></div>
@@ -186,7 +211,12 @@ kata:{starter:[["コーヒー","koohii","coffee"],["テレビ","terebi","televis
 var SETS=[["starter","Starter words","★"],["d2","Day 2 Vocabulary","D2"],["d3","Day 3 Vocabulary","D3"],["d4","Day 4 Vocabulary","D4"],["all","All days (2–4)","∞"],["days","Day 2–4 words in kanji","日"]];
 var DIRN={re:"Romaji → English",ke:"Kana → English",kr:"Kana → Romaji",rk:"Romaji → Kana"};
 
-var ASETS=[["basic","Basic kana","あ",46],["dk","Dakuten ゛ ゜","が",25],["yo","Combinations","きゃ",36],["ex","Extended (foreign sounds)","ティ",34,"k"],["lc","Long consonant","っ",10],["lv","Long vowel","ー",8,"k"],["all","All kana","∞",104]];
+/* [id, label, glyph, short name] */
+var CATS={
+hira:[["basic","Basic kana","あ","Basic kana"],["dk","Dakuten ゛ ゜","が","Dakuten"],["yo","Combinations","きゃ","Combination"],["lc","Long consonant","っ","Long consonant"]],
+kata:[["basic","Basic kana","ア","Basic kana"],["dk","Dakuten ゛ ゜","ガ","Dakuten"],["yo","Combinations","キャ","Combination"],["ex","Extended (foreign sounds)","ティ","Extended"],["lc","Long consonant","ッ","Long consonant"],["lv","Long vowels","ー","Long vowels"]],
+kanji:[["n5","N5 Starter","漢","N5 Starter"],["n4","N4","駅","N4"]]};
+var SEL={hira:{basic:1},kata:{basic:1},kanji:{n5:1}},multi=false,msel=false,scList=["hira"],baseSc="hira";
 var HD="がぎぐげござじずぜぞだぢづでどばびぶべぼ".split(""),RD="ga gi gu ge go za ji zu ze zo da di du de do ba bi bu be bo".split(" ");
 var HP="ぱぴぷぺぽ".split(""),RP="pa pi pu pe po".split(" ");
 var YB="きしちにひみりぎじぢびぴ".split(""),YR="ky sh ch ny hy my ry gy j dy by py".split(" ");
@@ -196,20 +226,24 @@ var LCH=[["きって","kitte","stamp"],["ざっし","zasshi","magazine"],["が�
 LCK=[["サッカー","sakkaa","soccer"],["ベッド","beddo","bed"],["コップ","koppu","cup"],["クッキー","kukkii","cookie"],["ホット","hotto","hot"],["カップ","kappu","cup"],["バッグ","baggu","bag"],["チケット","chiketto","ticket"],["ネット","netto","net / internet"],["ショッピング","shoppingu","shopping"]],
 LVK=[["コーヒー","koohii","coffee"],["ケーキ","keeki","cake"],["タクシー","takushii","taxi"],["ノート","nooto","notebook"],["ギター","gitaa","guitar"],["ラーメン","raamen","ramen"],["ビール","biiru","beer"],["スーパー","suupaa","supermarket"]];
 function wo(a){return a.map(function(w){return{k:w[0],r:w[1],e:w[2]}})}
-function aList(){
-  if(script==="kanji")return KJ.map(function(w){return{k:w[0],r:w[1],e:w[2]}});
-  var kt=script==="kata";
-  function cv(a){return a.map(function(x){return{k:kt?toKata(x.k):x.k,r:x.r,e:""}})}
-  var b=KANA[script].map(function(c,i){return{k:c,r:R[i],e:""}});
+function kanaSet(sc,id){
+  if(sc==="kanji")return(id==="n5"?KJ:id==="n4"?KJ4:KJ.concat(KJ4)).map(function(w){return{k:w[0],r:w[1],e:w[2],sc:"kanji"}});
+  var kt=sc==="kata";
+  function cv(a){return a.map(function(x){return{k:kt?toKata(x.k):x.k,r:x.r,e:"",sc:sc}})}
+  function w2(a){return a.map(function(w){return{k:w[0],r:w[1],e:w[2],sc:sc}})}
+  var b=KANA[sc].map(function(c,i){return{k:c,r:R[i],e:"",sc:sc}});
   var dk=cv(HD.map(function(c,i){return{k:c,r:RD[i]}}).concat(HP.map(function(c,i){return{k:c,r:RP[i]}})));
   var yo=cv(yoon());
-  var ex=kt?EXT.map(function(x){return{k:x.k,r:x.r,e:""}}):[],lc=wo(kt?LCK:LCH),lv=kt?wo(LVK):[];
-  if(setId==="dk")return dk;if(setId==="yo")return yo;if(setId==="ex")return ex;if(setId==="lc")return lc;if(setId==="lv")return lv;
-  if(setId==="all")return b.concat(dk,yo,ex);if(setId==="full")return b.concat(dk,yo,ex,lc,lv);return b;
+  var ex=kt?EXT.map(function(x){return{k:x.k,r:x.r,e:"",sc:sc}}):[],lc=w2(kt?LCK:LCH),lv=kt?w2(LVK):[];
+  if(id==="dk")return dk;if(id==="yo")return yo;if(id==="ex")return ex;if(id==="lc")return lc;if(id==="lv")return lv;
+  if(id==="all")return b.concat(dk,yo,ex);if(id==="full")return b.concat(dk,yo,ex,lc,lv);return b;
 }
+function aList(){return kanaSet(script,setId)}
 /* kanji: [kanji, reading, meaning] */
 var KJ=[["一","ichi","one"],["二","ni","two"],["三","san","three"],["四","yon","four"],["五","go","five"],["六","roku","six"],["七","nana","seven"],["八","hachi","eight"],["九","kyuu","nine"],["十","juu","ten"],["百","hyaku","hundred"],["千","sen","thousand"],["日","nichi","sun / day"],["月","tsuki","moon / month"],["火","hi","fire"],["水","mizu","water"],["木","ki","tree"],["金","kin","gold / money"],["土","tsuchi","earth / soil"],["人","hito","person"],["山","yama","mountain"],["川","kawa","river"],["田","ta","rice field"],["口","kuchi","mouth"],["目","me","eye"],["手","te","hand"],["足","ashi","foot / leg"],["耳","mimi","ear"],["大","ookii","big"],["小","chiisai","small"],["中","naka","middle / inside"],["上","ue","up / above"],["下","shita","down / below"],["左","hidari","left"],["右","migi","right"],["女","onna","woman"],["男","otoko","man"],["子","ko","child"],["車","kuruma","car"],["雨","ame","rain"],["花","hana","flower"],["犬","inu","dog"],["学","gaku","study"]];
+var KJ4=[["会","au","meet"],["同","onaji","same"],["事","koto","thing / matter"],["自","ji","self"],["社","sha","company / shrine"],["発","hatsu","departure / emit"],["者","mono","person / one who"],["地","chi","ground / earth"],["業","gyou","business / industry"],["方","kata","direction / person"],["新","atarashii","new"],["場","ba","place"],["員","in","member"],["立","tatsu","stand"],["開","akeru","open"],["力","chikara","power"],["問","toi","question"],["代","dai","generation / substitute"],["明","akarui","bright"],["動","ugoku","move"],["京","kyou","capital"],["通","tooru","pass through"],["言","iu","say"],["理","ri","reason"],["体","karada","body"],["主","shu","main / master"],["題","dai","topic / subject"],["意","i","meaning / mind"],["不","fu","not / un-"],["作","tsukuru","make"],["用","you","use / business"],["度","do","degree / times"],["強","tsuyoi","strong"],["公","kou","public"],["持","motsu","hold / have"],["野","no","field"],["思","omou","think"],["家","ie","house"],["世","yo","world / generation"],["多","ooi","many"],["正","tadashii","correct"],["安","yasui","cheap / safe"],["院","in","institution"],["心","kokoro","heart / mind"],["界","kai","world / boundary"],["教","oshieru","teach"],["文","bun","sentence / writing"],["元","moto","origin"],["重","omoi","heavy"],["近","chikai","near"],["考","kangaeru","think / consider"],["画","ga","picture / stroke"],["海","umi","sea"],["売","uru","sell"],["知","shiru","know"],["道","michi","road / way"],["集","atsumeru","collect"],["別","betsu","separate / different"],["物","mono","thing / object"],["使","tsukau","use"],["品","hin","goods / article"],["計","kei","measure / plan"],["死","shi","death"],["特","toku","special"],["私","watashi","I / private"],["始","hajimeru","begin"],["朝","asa","morning"],["運","un","luck / transport"],["終","owaru","end"],["台","dai","stand / counter for machines"],["広","hiroi","wide"],["住","sumu","live / reside"],["真","shin","true / real"],["有","yuu","have / exist"],["少","sukoshi","few / a little"],["町","machi","town"],["料","ryou","fee / material"],["工","kou","craft / construction"],["建","tateru","build"],["空","sora","sky / empty"],["急","isogu","hurry"],["止","tomaru","stop"],["送","okuru","send"],["切","kiru","cut"],["転","ten","turn / roll"],["研","ken","polish / research"],["究","kyuu","research / investigate"],["楽","tanoshii","fun / enjoyable"],["起","okiru","wake up / happen"],["着","tsuku","arrive / wear"],["店","mise","shop"],["病","byou","illness"],["質","shitsu","quality"],["待","matsu","wait"],["試","shi","try / test"],["族","zoku","family / tribe"],["銀","gin","silver"],["早","hayai","early / fast"],["映","ei","reflect / project"],["親","oya","parent"],["験","ken","test / verify"],["英","ei","England / excellent"],["医","i","medicine / doctor"],["仕","shi","serve / do"],["去","saru","leave / past"],["味","aji","taste"],["写","utsusu","copy / photograph"],["字","ji","character / letter"],["答","kotae","answer"],["夜","yoru","night"],["音","oto","sound"],["注","chuu","pour / pay attention"],["帰","kaeru","return home"],["古","furui","old"],["歌","uta","song"],["買","kau","buy"],["悪","warui","bad"],["図","zu","diagram / map"],["週","shuu","week"],["室","shitsu","room"],["歩","aruku","walk"],["風","kaze","wind"],["紙","kami","paper"],["黒","kuroi","black"],["春","haru","spring"],["赤","akai","red"],["青","aoi","blue"],["館","kan","building / hall"],["屋","ya","shop / roof"],["色","iro","colour"],["走","hashiru","run"],["秋","aki","autumn"],["夏","natsu","summer"],["習","narau","learn"],["駅","eki","station"],["洋","you","ocean / western"],["旅","tabi","trip"],["服","fuku","clothes"],["夕","yuu","evening"],["借","kariru","borrow"],["曜","you","day of the week"],["飲","nomu","drink"],["肉","niku","meat"],["貸","kasu","lend"],["堂","dou","hall"],["鳥","tori","bird"],["飯","meshi","meal / cooked rice"],["勉","ben","effort / diligence"],["冬","fuyu","winter"],["昼","hiru","daytime / noon"],["茶","cha","tea"],["弟","otouto","younger brother"],["牛","ushi","cow"],["魚","sakana","fish"],["兄","ani","older brother"],["妹","imouto","younger sister"],["姉","ane","older sister"]];
 WORDS.kanji={
+n4:[["会社","kaisha","company"],["仕事","shigoto","work / job"],["旅行","ryokou","travel"],["病院","byouin","hospital"],["図書館","toshokan","library"],["自転車","jitensha","bicycle"],["映画","eiga","movie"],["英語","eigo","English"],["音楽","ongaku","music"],["料理","ryouri","cooking / dish"],["地図","chizu","map"],["家族","kazoku","family"],["質問","shitsumon","question"],["試験","shiken","exam"],["運動","undou","exercise"],["買い物","kaimono","shopping"],["洋服","youfuku","clothes (Western)"],["夕方","yuugata","evening"],["教室","kyoushitsu","classroom"],["去年","kyonen","last year"],["歌手","kashu","singer"],["親切","shinsetsu","kind"],["写真","shashin","photograph"],["空港","kuukou","airport"],["夏休み","natsuyasumi","summer vacation"],["冬休み","fuyuyasumi","winter vacation"],["早起き","hayaoki","waking up early"],["黒板","kokuban","blackboard"],["新聞","shinbun","newspaper"],["自分","jibun","oneself"]],
 starter:[["日本","nihon","Japan"],["日本人","nihonjin","Japanese person"],["学生","gakusei","student"],["学校","gakkou","school"],["先生","sensei","teacher"],["大学","daigaku","university"],["電車","densha","train"],["電話","denwa","telephone"],["友達","tomodachi","friend"],["火山","kazan","volcano"],["水曜日","suiyoubi","Wednesday"],["木曜日","mokuyoubi","Thursday"],["大人","otona","adult"],["子供","kodomo","child"],["出口","deguchi","exit"],["入口","iriguchi","entrance"]],
 days:[["魚","sakana","fish"],["机","tsukue","desk"],["地下鉄","chikatetsu","subway"],["時計","tokei","clock / watch"],["お菓子","okashi","sweets / snacks"],["車","kuruma","car"],["猫","neko","cat"],["飛行機","hikouki","airplane"],["先生","sensei","teacher"],["花","hana","flower"],["着物","kimono","kimono"],["犬","inu","dog"],["靴","kutsu","shoes"],["頭","atama","head"],["財布","saifu","wallet"],["卵","tamago","egg"],["鞄","kaban","bag"],["眼鏡","megane","glasses"],["水","mizu","water"],["電話","denwa","telephone"],["葡萄","budou","grapes"],["元気","genki","healthy / energetic"],["風邪","kaze","cold (illness)"],["果物","kudamono","fruit"]]};
 var script="hira",mode="alpha",setId="starter",wdir="re",cur=null,curKind="kana",curAns="";
@@ -218,63 +252,146 @@ var sample=null,busy=false,scored=false,lastOK=false;
 var stack=[],scr="sHome",chT=0,chAns=false;
 function $(i){return document.getElementById(i)}
 var cv=$("cv"),ctx=cv.getContext("2d"),ghost=$("ghost"),trace=$("trace"),pad=$("pad");
-var SCREENS=["sHome","sMode","sSet","sDir","sCount","sResult","sDrill","sChart"];
+var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart"];
 function show(id){SCREENS.forEach(function(s){$(s).classList.toggle("hide",s!==id)});scr=id}
 function go(id){stack.push(scr);show(id)}
 function back(){clearTimeout(chT);chT=0;show(stack.pop()||"sHome")}
-function sname(){return{hira:"Hiragana",kata:"Katakana",kanji:"Kanji"}[script]}
+function snameOf(sc){return{hira:"Hiragana",kata:"Katakana",kanji:"Kanji"}[sc]}
+function sname(){return multi?"Japanese":snameOf(scList[0])}
 function isAl(){return mode==="alpha"||mode==="choice"}
-function setName(){var L=isAl()?ASETS:SETS;for(var i=0;i<L.length;i++)if(L[i][0]===setId)return L[i][1];return ""}
+function selText(){
+  return scList.map(function(sc){
+    var n=CATS[sc].filter(function(c){return SEL[sc][c[0]]}).map(function(c){return c[3]});
+    return n.length?snameOf(sc)+": "+n.join(", "):"";
+  }).filter(Boolean).join(" · ");
+}
 function dname(d){return DIRN[d].replace("Kana",sname())}
 
 
 /* ---------- pool & queue ---------- */
-function wordsOf(){var W=WORDS[script];if(setId==="all")return W.d2.concat(W.d3,W.d4);return W[setId]||W.starter}
-function pool(){
-  if(isAl())return aList();
-  return wordsOf().map(function(w){return{k:w[0],r:w[1],e:w[2]}});
+/* extra words so every category (combination, extended, dakuten...) has words to practice */
+var MORE={
+hira:[["きょう","kyou","today"],["しゃしん","shashin","photograph"],["おちゃ","ocha","tea"],["じてんしゃ","jitensha","bicycle"],["びょういん","byouin","hospital"],["りょこう","ryokou","travel"],["ひゃく","hyaku","hundred"],["ぎゅうにゅう","gyuunyuu","milk"],["しゅくだい","shukudai","homework"],["おきゃくさん","okyakusan","customer / guest"],["だいがく","daigaku","university"],["ぎんこう","ginkou","bank"],["ぞう","zou","elephant"],["ぼうし","boushi","hat"],["えんぴつ","enpitsu","pencil"],["さんぽ","sanpo","walk"]],
+kata:[["シャツ","shatsu","shirt"],["ジュース","juusu","juice"],["チョコ","choko","chocolate"],["シャワー","shawaa","shower"],["キャンプ","kyanpu","camp"],["ニュース","nyuusu","news"],["ビデオ","bideo","video"],["ゲーム","geemu","game"],["ドア","doa","door"],["バス","basu","bus"],["ゴルフ","gorufu","golf"],["デパート","depaato","department store"],["パーティー","paatii","party"],["ファイル","fairu","file"],["フォーク","fooku","fork"],["ウェイター","weitaa","waiter"],["チェック","chekku","check"],["フィルム","firumu","film"],["シェフ","shefu","chef"],["ティッシュ","tisshu","tissue"]]};
+var BANK={};
+function bank(sc){
+  if(BANK[sc])return BANK[sc];
+  var src;
+  if(sc==="hira")src=[].concat(WORDS.hira.starter,WORDS.hira.d2,WORDS.hira.d3,WORDS.hira.d4,LCH,MORE.hira);
+  else if(sc==="kata")src=[].concat(WORDS.kata.starter,LCK,LVK,MORE.kata);
+  else src=[].concat(WORDS.kanji.starter,WORDS.kanji.days,WORDS.kanji.n4);
+  var seen={},out=[];
+  src.forEach(function(w){if(!seen[w[0]]){seen[w[0]]=1;out.push(w)}});
+  return BANK[sc]=out;
 }
+/* which categories a word belongs to; plain words are "basic" */
+var N4K={};WORDS.kanji.n4.forEach(function(w){N4K[w[0]]=1});
+function tagsOf(k,sc){
+  if(sc==="kanji")return[N4K[k]?"n4":"n5"];
+  var t=[];
+  if(/[\u3099\u309a]/.test(k.normalize("NFD")))t.push("dk");
+  if(/[ゃゅょャュョ]/.test(k))t.push("yo");
+  if(/[ァィゥェォヴ]/.test(k))t.push("ex");
+  if(/[っッ]/.test(k))t.push("lc");
+  if(/ー/.test(k))t.push("lv");
+  if(!t.length)t.push("basic");
+  return t;
+}
+function wordsFor(sc,id){
+  return bank(sc).filter(function(w){return tagsOf(w[0],sc).indexOf(id)>-1}).map(function(w){return{k:w[0],r:w[1],e:w[2],sc:sc}});
+}
+function poolFor(al){
+  var seen={},out=[];
+  scList.forEach(function(sc){CATS[sc].forEach(function(c){
+    if(!SEL[sc][c[0]])return;
+    (al?kanaSet(sc,c[0]):wordsFor(sc,c[0])).forEach(function(x){var key=sc+x.k;if(!seen[key]){seen[key]=1;out.push(x)}});
+  })});
+  return out;
+}
+function pool(){return poolFor(isAl())}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function buildQueue(n){var q=[];while(q.length<n){q=q.concat(shuffle(pool()))}return q.slice(0,n)}
 
 /* ---------- menus ---------- */
-function buildSets(){
-  var box=$("setList");box.textContent="";
-  var W=WORDS[script],al=isAl(),L=al?ASETS:SETS;
-  $("setTitle").textContent=al?"Character set":"Vocabulary";$("setSub").textContent=al?"Choose which characters":"Choose a word set";
-  L.forEach(function(s){
-    if(!al){var ok=script==="hira"?["starter","d2","d3","d4","all"]:(script==="kanji"?["starter","days"]:["starter"]);if(ok.indexOf(s[0])<0)return}
-    if(al&&s[4]==="k"&&script!=="kata")return;
-    var n;if(al){var o0=setId;setId=s[0];n=aList().length;setId=o0}else n=(s[0]==="all"?W.d2.length+W.d3.length+W.d4.length:W[s[0]].length);
-    var b=document.createElement("button");b.className="mbtn";
-    var big=document.createElement("span");big.className="big";big.textContent=(al&&script==="kata")?toKata(s[2]):s[2];
-    var t=document.createElement("span");t.textContent=s[1];
-    var sm=document.createElement("small");sm.textContent=n+(al?" characters":" words");t.appendChild(sm);
-    b.appendChild(big);b.appendChild(t);
-    b.onclick=function(){setId=s[0];afterSet()};
+var MODEL=[["alpha","Writing Alphabets Practice","か","Write one character at a time"],["word","Writing Words Practice","ねこ","Romaji → kana: draw the whole word"],["quiz","Guess the Word","?","Type the English meaning or the romaji"],["choice","Flash & Choose","④","See a character, pick the answer from 4"]];
+function renderSel(){
+  var box=$("selBody");box.textContent="";
+  var many=multi||msel;
+  $("mixCb").checked=many;$("mixRow").classList.toggle("hide",multi);
+  $("selRow1").classList.toggle("hide",!many);$("selRow2").classList.toggle("hide",!many);
+  $("selSub").textContent=many?"Tick what you want to practice. You can pick any mix.":"Tap one to start practicing. Tick Multiple select to pick several.";
+  $("selTitle").textContent=multi?"Multiple select":snameOf(scList[0]);
+  scList.forEach(function(sc){
+    if(multi){var h=document.createElement("div");h.className="ch";h.textContent=snameOf(sc)+" · "+{hira:"ひらがな",kata:"カタカナ",kanji:"漢字"}[sc];box.appendChild(h)}
+    CATS[sc].forEach(function(c){
+      var id=c[0],lab=document.createElement(many?"label":"div");lab.className="sr"+(many&&SEL[sc][id]?" on":"");
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!SEL[sc][id];
+      var g=document.createElement("span");g.className="g";g.textContent=c[2];
+      var t=document.createElement("span");t.className="t";t.textContent=c[1];
+      var sm=document.createElement("small");
+      var unit=(id==="lc"||id==="lv")?"items":(sc==="kanji"?"kanji":"characters");
+      sm.textContent=kanaSet(sc,id).length+" "+unit+" · "+wordsFor(sc,id).length+" words";
+      t.appendChild(sm);
+      if(many){
+        cb.onchange=function(){SEL[sc][id]=cb.checked?1:0;lab.classList.toggle("on",cb.checked);selUpd()};
+        lab.appendChild(cb);
+      }else{
+        lab.onclick=function(){
+          CATS[sc].forEach(function(x){SEL[sc][x[0]]=(x[0]===id)?1:0});
+          buildModes();go("sMode");
+        };
+      }
+      lab.appendChild(g);lab.appendChild(t);
+      if(!many){var ar=document.createElement("span");ar.className="go";ar.textContent="›";lab.appendChild(ar)}
+      box.appendChild(lab);
+    });
+  });
+  selUpd();
+}
+function selUpd(){
+  var any=scList.some(function(sc){return CATS[sc].some(function(c){return SEL[sc][c[0]]})});
+  $("selGo").disabled=!any;$("selNote").textContent=any?"":"Tick at least one to continue.";
+}
+function selSetAll(v){scList.forEach(function(sc){CATS[sc].forEach(function(c){SEL[sc][c[0]]=v})});renderSel()}
+$("mixCb").onchange=function(){msel=$("mixCb").checked;renderSel()};
+$("selAll").onclick=function(){selSetAll(1)};
+$("selNone").onclick=function(){selSetAll(0)};
+$("selGo").onclick=function(){if(!$("selGo").disabled){buildModes();go("sMode")}};
+function buildModes(){
+  $("modeSub").textContent=selText();
+  var box=$("modeList");box.textContent="";
+  var nc=poolFor(true).length,nw=poolFor(false).length;
+  MODEL.forEach(function(m){
+    var al=m[0]==="alpha"||m[0]==="choice",n=al?nc:nw;
+    var b=document.createElement("button");b.className="mbtn";b.disabled=!n;
+    var big=document.createElement("span");big.className="big";big.textContent=m[2];
+    var t=document.createElement("span");t.textContent=m[1];
+    var sm=document.createElement("small");
+    sm.textContent=n?m[3]+" · "+n+(al?" characters":" words"):(al?"No characters":"No words")+" match this selection";
+    t.appendChild(sm);b.appendChild(big);b.appendChild(t);
+    b.onclick=function(){mode=m[0];afterMode()};
     box.appendChild(b);
   });
 }
-function prepDir(){
-  document.querySelectorAll(".sg").forEach(function(e){e.textContent={hira:"あ",kata:"ア",kanji:"漢"}[script]});
-  document.querySelectorAll(".sn").forEach(function(e){e.textContent=sname()});
-  $("dirSub").textContent=sname()+" · "+setName();
+function afterMode(){
+  if(mode==="quiz"){prepDir();go("sDir");return}
+  if(mode==="word")wdir="rk";
+  toCount();
 }
-function afterSet(){if(isAl()){toCount();return}if(mode==="word"){wdir="rk";toCount()}else{prepDir();go("sDir")}}
+function prepDir(){
+  var g=multi?"あ":{hira:"あ",kata:"ア",kanji:"漢"}[scList[0]];
+  document.querySelectorAll(".sg").forEach(function(e){e.textContent=g});
+  document.querySelectorAll(".sn").forEach(function(e){e.textContent=sname()});
+  $("dirSub").textContent=selText();
+}
 function toCount(){
-  $("countSub").textContent=sname()+" · "+(isAl()?(script==="kanji"?"kanji":setName()):setName()+" · "+dname(wdir));
+  $("countSub").textContent=selText()+(isAl()?"":" · "+dname(wdir));
   $("allSub").textContent=pool().length+(isAl()?" characters":" words");
   $("custRow").classList.add("hide");go("sCount");
 }
-var MODEN={alpha:"Writing Alphabets Practice",word:"Writing Words Practice",quiz:"Guess the Word",choice:"Flash & Choose"};
-var MODES={alpha:"Write one character at a time",word:"Romaji → kana: draw the whole word",quiz:"Type the English meaning or the romaji",choice:"See a character, tap the right answer"};
-document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){
-  mode=b.dataset.m;$("modeTitle").textContent=MODEN[mode];$("modeSub").textContent=MODES[mode]+" · choose a script";go("sMode")}});
 document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){
-  script=b.dataset.s;
-  if(isAl()&&script==="kanji"){setId="starter";toCount()}
-  else if(isAl()||script!=="kata"){buildSets();go("sSet")}
-  else{setId="starter";afterSet()}
+  var v=b.dataset.s;multi=v==="multi";msel=false;baseSc=multi?"hira":v;scList=multi?["hira","kata","kanji"]:[v];script=baseSc;
+  renderSel();go("sSel");
 }});
 document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){wdir=b.dataset.d;toCount()}});
 document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=back});
@@ -319,12 +436,18 @@ function start(n){
   if(scr==="sResult")show("sDrill");else go("sDrill");
   size();next();if(mode!=="choice")warm();
 }
+function setBadge(){
+  var b=$("sbadge");
+  if(!multi||!cur){b.classList.add("hide");return}
+  b.className="sbadge "+cur.sc;
+  b.textContent=snameOf(cur.sc)+" · "+{hira:"ひらがな",kata:"カタカナ",kanji:"漢字"}[cur.sc];
+}
 function renderChoice(){
   var kj=script==="kanji",ans=kj?cur.e:cur.r;curAns=ans;chAns=false;
-  var P=shuffle(pool()),seen={},opts=[ans];seen[ans]=1;
+  var P=shuffle(pool().filter(function(x){return (x.sc==="kanji")===kj})),seen={},opts=[ans];seen[ans]=1;
   for(var i=0;i<P.length&&opts.length<4;i++){var t=kj?P[i].e:P[i].r;if(!seen[t]){seen[t]=1;opts.push(t)}}
   shuffle(opts);
-  $("plabel").textContent=kj?"What does this kanji mean?":"Which sound is this?";
+  $("plabel").textContent=kj?"What does this kanji mean?":"Which sound is this?";setBadge();
   $("pmain").textContent=cur.k;$("pmain").className="jp";$("pmain").style.fontSize=cur.k.length>1?"52px":"84px";$("psub").textContent="";
   var box=$("choices");box.textContent="";
   opts.forEach(function(t){
@@ -346,15 +469,17 @@ function pickChoice(btn,t){
   else{say("✗ Not quite","Correct answer: "+curAns);$("r3").classList.remove("hide")}
 }
 function next(keep){
-  if(mode==="choice"){if(keep)return;if(!queue.length){showResult();return}cur=queue.shift();tBegin();renderChoice();return}
+  if(mode==="choice"){if(keep)return;if(!queue.length){showResult();return}cur=queue.shift();script=cur.sc;tBegin();renderChoice();return}
   if(!keep){if(!queue.length){showResult();return}cur=queue.shift();tBegin()}
+  script=cur.sc;
+  pad.classList.toggle("wide",mode!=="alpha"||cur.k.length>1);size();
   var d=mode==="alpha"?"alpha":wdir,label,main,sub="",jp=false;
-  if(d==="alpha"){var kj=script==="kanji";label="Write the character for:";main=kj?cur.e:cur.r;sub=kj?"reading: "+cur.r:"";curAns=cur.k;curKind="kana"}
+  if(d==="alpha"){var kj=script==="kanji";label=multi?"Write the "+snameOf(cur.sc).toLowerCase()+(kj?"":" character")+" for:":"Write the character for:";main=kj?cur.e:cur.r;sub=kj?"reading: "+cur.r:"";curAns=cur.k;curKind="kana"}
   else if(d==="re"){label="Type the English meaning of:";main=cur.r;curAns=cur.e;curKind="en"}
   else if(d==="ke"){label="Type the English meaning of:";main=cur.k;curAns=cur.e;curKind="en";jp=true}
   else if(d==="kr"){label="Type this in romaji:";main=cur.k;curAns=cur.r;curKind="rom";jp=true}
-  else{label="Draw this word in "+sname().toLowerCase()+":";main=cur.r;sub=cur.e;curAns=cur.k;curKind="kana"}
-  $("plabel").textContent=label;$("pmain").textContent=main;$("psub").textContent=sub;
+  else{label="Draw this word in "+snameOf(cur.sc).toLowerCase()+":";main=cur.r;sub=cur.e;curAns=cur.k;curKind="kana"}
+  $("plabel").textContent=label;setBadge();$("pmain").textContent=main;$("psub").textContent=sub;
   $("pmain").className=jp?"jp":"";
   $("pmain").style.fontSize=d==="alpha"?"44px":(jp?"40px":"30px");
   ghost.textContent=curAns;
@@ -441,11 +566,11 @@ function fontOK(){
 }
 /* Load Noto Sans JP (only the characters this app uses, a few KB) so every device draws the same glyphs; system fonts are the fallback */
 (function(){
-  var set={},txt="あ日ゃゅょャュョーっッ";
+  var set={},txt="あ日ゃゅょャュョーっッァィゥェォヴ";
   function add(t){for(var i=0;i<t.length;i++)set[t[i]]=1}
-  KANA.hira.concat(KANA.kata,HD,HP,YB,KJ.map(function(x){return x[0]})).forEach(add);
+  KANA.hira.concat(KANA.kata,HD,HP,YB,KJ.map(function(x){return x[0]}),KJ4.map(function(x){return x[0]})).forEach(add);
   add(toKata(YB.join("")));
-  Object.keys(WORDS).forEach(function(sc){Object.keys(WORDS[sc]).forEach(function(k){WORDS[sc][k].forEach(function(w){add(w[0])})})});
+  ["hira","kata","kanji"].forEach(function(sc){bank(sc).forEach(function(w){add(w[0])})});
   txt+=Object.keys(set).join("");
   var l=document.createElement("link");l.rel="stylesheet";
   l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP&display=block&text="+encodeURIComponent(txt);
@@ -467,7 +592,7 @@ function allCands(){
   var o=[],s0=setId;
   if(mode==="alpha"){setId="full";aList().forEach(function(x){o.push(x.k)});setId=s0;
     if(script==="kanji")Object.keys(WORDS.kanji).forEach(function(k){WORDS.kanji[k].forEach(function(w){if(w[0].length===1)o.push(w[0])})})}
-  else Object.keys(WORDS[script]).forEach(function(k){WORDS[script][k].forEach(function(w){o.push(w[0])})});
+  else bank(script).forEach(function(w){o.push(w[0])});
   return o;
 }
 function judge(u){
@@ -545,7 +670,20 @@ $("check").onclick=function(){
 /* ---------- chart ---------- */
 var chartTab="hira";
 var GR=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[25,26,27,28,29],[30,31,32,33,34],[35,null,36,null,37],[38,39,40,41,42],[43,null,null,null,44],[45,null,null,null,null]];
-function cSec(t){var h=document.createElement("div");h.className="ch";h.textContent=t;$("chartBody").appendChild(h)}
+var cBody=null,cShut={},cCntEl=null,cN=0;
+function cTgt(){return cBody||$("chartBody")}
+function cSec(t){
+  var key=chartTab+"|"+t,h=document.createElement("div"),sp=document.createElement("span"),ar=document.createElement("span"),b=document.createElement("div");
+  h.className="ch chh";h.setAttribute("role","button");h.tabIndex=0;
+  var left=document.createElement("span"),cn=document.createElement("span");
+  sp.textContent=t;cn.className="cnt";cn.textContent="0";left.appendChild(sp);left.appendChild(cn);
+  ar.className="ar";ar.textContent="▼";h.appendChild(left);h.appendChild(ar);cCntEl=cn;cN=0;
+  b.className="csec";
+  function sync(){var shut=!!cShut[key];h.classList.toggle("shut",shut);b.classList.toggle("hide",shut);h.setAttribute("aria-expanded",shut?"false":"true")}
+  function tog(){cShut[key]=!cShut[key];sync()}
+  h.onclick=tog;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
+  sync();$("chartBody").appendChild(h);$("chartBody").appendChild(b);cBody=b;
+}
 function cGrid(cells,cols){
   var g=document.createElement("div");g.className="cg";g.style.gridTemplateColumns="repeat("+cols+",1fr)";
   cells.forEach(function(c){
@@ -558,9 +696,10 @@ function cGrid(cells,cols){
     }
     g.appendChild(d);
   });
-  $("chartBody").appendChild(g);
+  cTgt().appendChild(g);
+  if(cCntEl){cells.forEach(function(c){if(c)cN++});cCntEl.textContent=cN}
 }
-function cNote(t){var d=document.createElement("div");d.className="cn";t.split("\n").forEach(function(l){var p=document.createElement("p");p.textContent=l;d.appendChild(p)});$("chartBody").appendChild(d)}
+function cNote(t){var d=document.createElement("div");d.className="cn";t.split("\n").forEach(function(l){var p=document.createElement("p");p.textContent=l;d.appendChild(p)});cTgt().appendChild(d)}
 var SND=true;try{SND=localStorage.getItem("snd")!=="0"}catch(e){}
 if(window.speechSynthesis)speechSynthesis.getVoices();
 function speak(t){
@@ -577,15 +716,15 @@ $("snd").onchange=function(){SND=this.checked;try{localStorage.setItem("snd",SND
 var EXT="イェ ye|ウィ wi|ウェ we|ウォ wo|ヴァ va|ヴィ vi|ヴ vu|ヴェ ve|ヴォ vo|クァ kwa|クィ kwi|クェ kwe|クォ kwo|グァ gwa|ツァ tsa|ツィ tsi|ツェ tse|ツォ tso|シェ she|ジェ je|チェ che|スィ si|ズィ zi|ティ ti|トゥ tu|ディ di|ドゥ du|テュ tyu|デュ dyu|ファ fa|フィ fi|フェ fe|フォ fo|フュ fyu".split("|").map(function(x){x=x.split(" ");return{k:x[0],r:x[1]}});
 function wl(a){return a.map(function(w){return{k:w[0],r:w[1],e:w[2]}})}
 function renderChart(){
-  $("chartBody").textContent="";
+  $("chartBody").textContent="";cBody=null;cCntEl=null;
   document.querySelectorAll("[data-ct]").forEach(function(b){b.classList.toggle("on",b.dataset.ct===chartTab)});
-  if(chartTab==="kanji"){cSec("Kanji (N5 starter)");cGrid(wl(KJ),3);return}
+  if(chartTab==="kanji"){cSec("Kanji (N5 starter)");cGrid(wl(KJ),3);cSec("Kanji (N4)");cGrid(wl(KJ4),3);return}
   if(chartTab==="vocab"){
     var H=WORDS.hira;
     cSec("Day 2");cGrid(wl(H.d2),2);cSec("Day 3");cGrid(wl(H.d3),2);cSec("Day 4");cGrid(wl(H.d4),2);
     cSec("Starter words (hiragana)");cGrid(wl(H.starter),2);
     cSec("Starter words (katakana)");cGrid(wl(WORDS.kata.starter),2);
-    cSec("Kanji words");cGrid(wl(WORDS.kanji.starter),2);
+    cSec("Kanji words");cGrid(wl(WORDS.kanji.starter),2);cSec("Kanji words (N4)");cGrid(wl(WORDS.kanji.n4),2);
     return;
   }
   var kt=chartTab==="kata";
