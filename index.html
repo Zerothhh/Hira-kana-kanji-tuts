@@ -70,6 +70,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 .trow span{position:relative}
 .ch{font-size:15px;margin:18px 0 8px;color:var(--mute);font-weight:600}
 .cg{display:grid;gap:6px}
+.chrow{display:flex;align-items:center;justify-content:space-between;gap:6px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.chip .bx{font-size:16px;line-height:1}
 .tiprow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .tiprow .tipbtn{margin:2px 0 6px}
 #chartTip .tipbtn{margin:8px 0 0;display:inline-block}
@@ -94,6 +97,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 #chartTip{position:sticky;top:0;z-index:5}
 .tipbtn{display:block;margin:2px auto 6px;padding:6px 14px;font-size:14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .chh{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;padding:6px 2px}
+.chh.grp{font-size:16px;color:var(--ink);border-bottom:1px solid var(--line);margin-top:10px}
+.gbody{padding-left:6px}
 .chh .cnt{font-weight:400;font-size:13px;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
 .chh .ar{font-size:13px;transition:transform .15s}
 .chh.shut .ar{transform:rotate(-90deg)}
@@ -127,6 +132,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 .msw input{width:20px;height:20px;accent-color:var(--acc);margin:0}
 .sr .go{margin-left:auto;color:var(--mute);font-size:22px}
 .mbtn:disabled small{color:var(--acc)}
+.wtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:6px 0 14px}
+.wtc{text-align:center;font-size:13px;color:var(--mute)}
+.wtb{aspect-ratio:1;border:2px dashed var(--line);border-radius:12px;background:var(--card);cursor:pointer;overflow:hidden}
+.wtb.done{border-style:solid}.wtb canvas,.wrr canvas{position:static;inset:auto;z-index:auto;display:block}.wtb canvas{width:100%;height:100%}
+.wtwi{margin:8px 0}.wtwi .wtb{aspect-ratio:2/1}
+.wtwi input{width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.wrr{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:12px;margin-top:6px;background:var(--card)}
+.wrr canvas{width:64px;height:64px;flex:none;border:1px solid var(--line);border-radius:8px}
+.wrr .k{font-size:28px;min-width:40px;text-align:center}.wrr small{display:block;color:var(--mute)}
+.wrr button{margin-left:auto;font-size:20px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -137,11 +152,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
   <p class="sub">Learn Japanese: read, write and speak. What do you want to practice?</p>
   <div class="menu">
     <button class="mbtn" id="chartBtn"><span class="big">表</span><span>Character Chart<small>Kana, kanji and words · tap to hear</small></span></button>
-    <div class="ch">Practice · choose a script</div>
+    <div class="ch chrow"><span>Test</span></div>
+    <button class="mbtn" id="wtBtn"><span class="big">筆</span><span>Written Test<small>Mock test: write kana, words and meanings from romaji</small></span></button>
+    <div class="ch chrow"><span>Practice · choose a script</span><button class="chip" data-s="multi" aria-label="Multiple select: mix hiragana, katakana and kanji"><span class="bx">☐</span>Multiple select</button></div>
     <button class="mbtn" data-s="hira"><span class="big">あ</span><span>Hiragana<small>Basic kana, dakuten, combination, long consonant</small></span></button>
     <button class="mbtn" data-s="kata"><span class="big">ア</span><span>Katakana<small>Basic kana, dakuten, combination, extended, long consonant, long vowels</small></span></button>
     <button class="mbtn" data-s="kanji"><span class="big">漢</span><span>Kanji<small>N5 starter and N4</small></span></button>
-    <button class="mbtn" data-s="multi"><span class="big">混</span><span>Multiple select<small>Mix and match hiragana, katakana and kanji</small></span></button>
     <button class="mbtn hide" id="instBtn"><span class="big">📲</span><span>Install app<small>Add to your device and use it offline</small></span></button>
     <p class="sub hide" id="instNote" style="text-align:center;margin:6px 0"></p>
   </div>
@@ -228,6 +244,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
   <label class="opt" id="optL"><input type="checkbox" id="trace"> Trace mode (show faint guide)</label>
 </section>
 
+<section class="screen hide" id="sWT">
+  <button class="back" data-back>← Back</button>
+  <h1>Written Test</h1>
+  <p class="sub">Tick what to include. Everything is random every time.</p>
+  <div id="wtResume" class="prompt hide" style="padding:12px"></div>
+  <div id="wtSel"></div>
+  <div class="prompt" style="padding:12px"><b id="wtNm" style="font-size:17px"></b></div>
+  <div class="row"><button class="pri" id="wtGo">Start test</button></div>
+</section>
+<section class="screen hide" id="sWS">
+  <div class="top"><button class="back" id="wtBack">← Save &amp; exit</button><div class="score" id="wtProg"></div></div>
+  <h1 id="wtTitle" style="font-size:20px"></h1>
+  <div id="wtSheet"></div>
+  <div class="row"><button id="wtNext">Next empty box</button><button class="pri" id="wtSubmit">Submit test</button></div>
+</section>
+<section class="screen hide" id="sWR">
+  <h1 id="wrTitle" style="font-size:22px"></h1>
+  <div class="prompt" style="padding:12px"><b id="wrScore" style="font-size:16px;line-height:1.6"></b></div>
+  <p class="sub">Tap a ✓ or ✗ to change a grade if the checker got it wrong.</p>
+  <div id="wrList"></div>
+  <div class="row"><button class="pri" id="wrHome">Home</button></div>
+</section>
+<div class="stkov hide" id="wtOv"><div class="stkcard">
+  <div class="stkhead"><b id="wtOvT"></b><button id="wtOvX" aria-label="Close">✕</button></div>
+  <div class="pad" id="wtPad"><canvas id="wtCv"></canvas></div>
+  <div class="row"><button id="wtClr">Clear</button><button class="pri" id="wtFin">Finished</button></div>
+</div></div>
 </main>
 <div class="stkov hide" id="stkOv"><div class="stkcard">
   <div class="stkhead"><b id="stkT">Stroke order</b><button id="stkX" aria-label="Close">✕</button></div>
@@ -244,13 +287,13 @@ var R="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no 
 /* word = [kana, romaji, english] */
 var WORDS={
 hira:{
-starter:[["ねこ","neko","cat"],["いぬ","inu","dog"],["さかな","sakana","fish"],["みず","mizu","water"],["やま","yama","mountain"],["はな","hana","flower"],["そら","sora","sky"],["ほし","hoshi","star"],["さくら","sakura","cherry blossom"],["つき","tsuki","moon"],["あめ","ame","rain"],["すし","sushi","sushi"],["ひと","hito","person"],["ともだち","tomodachi","friend"],["ごはん","gohan","rice / meal"],["おはよう","ohayou","good morning"],["ありがとう","arigatou","thank you"],["こんにちは","konnichiwa","hello"]],
+starter:[["やま","yama","mountain"],["そら","sora","sky"],["ほし","hoshi","star"],["さくら","sakura","cherry blossom"],["あめ","ame","rain"],["ひと","hito","person"],["ごはん","gohan","rice / meal"],["おはよう","ohayou","good morning"],["ありがとう","arigatou","thank you"],["こんにちは","konnichiwa","hello"]],
 d1:[["あい","ai","love"],["あお","ao","blue"],["いえ","ie","house"],["うえ","ue","above / up"],["えき","eki","station"],["かお","kao","face"],["かさ","kasa","umbrella"],["かき","kaki","persimmon / oyster"],["くつ","kutsu","shoes"],["ここ","koko","here"],["すし","sushi","sushi"],["たこ","tako","octopus"],["つき","tsuki","moon"],["ねこ","neko","cat"],["いぬ","inu","dog"]],
 d2:[["さかな","sakana","fish"],["つくえ","tsukue","desk"],["ちかてつ","chikatetsu","subway"],["とけい","tokei","clock / watch"],["おかし","okashi","sweets / snacks"]],
 d3:[["くるま","kuruma","car"],["ひこうき","hikouki","airplane"],["せんせい","sensei","teacher"],["はな","hana","flower"],["きもの","kimono","kimono"],["あたま","atama","head"],["さいふ","saifu","wallet"]],
 d4:[["たまご","tamago","egg"],["かばん","kaban","bag"],["めがね","megane","glasses"],["みず","mizu","water"],["でんわ","denwa","telephone"],["ぶどう","budou","grapes"],["げんき","genki","healthy / energetic"],["かぜ","kaze","cold / wind"],["くだもの","kudamono","fruit"],["てんぷら","tenpura","tempura"]],
-d5:[["ともだち","tomodachi","friend"],["たべもの","tabemono","food"],["ぼうし","boushi","hat"],["じしょ","jisho","dictionary"],["びょういん","byouin","hospital"],["きょうしつ","kyoushitsu","classroom"],["じゅぎょう","jugyou","class / lesson"],["ちゅうしゃじょう","chuushajou","parking lot"]]},
-kata:{starter:[["コーヒー","koohii","coffee"],["テレビ","terebi","television"],["ケーキ","keeki","cake"],["ピアノ","piano","piano"],["カメラ","kamera","camera"],["パン","pan","bread"],["ミルク","miruku","milk"],["ホテル","hoteru","hotel"],["バナナ","banana","banana"],["アイス","aisu","ice cream"],["ラジオ","rajio","radio"],["タクシー","takushii","taxi"],["ギター","gitaa","guitar"],["サッカー","sakkaa","soccer"],["ノート","nooto","notebook"],["スマホ","sumaho","smartphone"],["ピザ","piza","pizza"]]}};
+d5:[["ともだち","tomodachi","friend"],["たべもの","tabemono","food"],["ぼうし","boushi","hat"],["しゃしん","shashin","photograph"],["じしょ","jisho","dictionary"],["びょういん","byouin","hospital"],["きょうしつ","kyoushitsu","classroom"],["じゅぎょう","jugyou","class / lesson"],["ちゅうしゃじょう","chuushajou","parking lot"]]},
+kata:{starter:[["テレビ","terebi","television"],["ピアノ","piano","piano"],["カメラ","kamera","camera"],["パン","pan","bread"],["ホテル","hoteru","hotel"],["バナナ","banana","banana"],["アイス","aisu","ice cream"],["ラジオ","rajio","radio"],["ギター","gitaa","guitar"],["サッカー","sakkaa","soccer"],["スマホ","sumaho","smartphone"],["ピザ","piza","pizza"]],d10:[["タオル","taoru","towel"],["ミルク","miruku","milk"],["バス","basu","bus"],["サラダ","sarada","salad"],["ペン","pen","pen"],["コーヒー","koohii","coffee"],["ケーキ","keeki","cake"],["オレンジ","orenji","orange"],["ノート","nooto","notebook"],["コンビニ","konbini","convenience store"],["パソコン","pasokon","personal computer"],["ノートパソコン","nootopasokon","laptop"],["ジュース","juusu","juice"],["タクシー","takushii","taxi"],["ベッド","beddo","bed"],["バッグ","baggu","bag"],["シャツ","shatsu","shirt"],["レストラン","resutoran","restaurant"],["チョコレート","chokoreeto","chocolate"],["ハンバーガー","hanbaagaa","hamburger"],["アイスクリーム","aisukuriimu","ice cream"],["タイヤ","taiya","tire"],["エンジン","enjin","engine"],["ブレーキ","bureeki","brake"],["バッテリー","batterii","battery"],["ガソリン","gasorin","gasoline"],["ディーゼル","diizeru","diesel"]]}};
 var SETS=[["starter","Starter words","★"],["d1","Day 1 Vocabulary","D1"],["d2","Day 2 Vocabulary","D2"],["d3","Day 3 Vocabulary","D3"],["d4","Day 4 Vocabulary","D4"],["d5","Day 5 Vocabulary","D5"],["all","All days (1–5)","∞"],["days","Day 1–5 words in kanji","日"]];
 var DIRN={re:"Romaji → English",ke:"Kana → English",kr:"Kana → Romaji",rk:"Romaji → Kana"};
 
@@ -388,7 +431,7 @@ var sample=null,busy=false,scored=false,lastOK=false;
 var stack=[],scr="sHome",chT=0,chAns=false;
 function $(i){return document.getElementById(i)}
 var cv=$("cv"),ctx=cv.getContext("2d"),ghost=$("ghost"),trace=$("trace"),pad=$("pad");
-var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart"];
+var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart","sWT","sWS","sWR"];
 function show(id){SCREENS.forEach(function(s){$(s).classList.toggle("hide",s!==id)});scr=id}
 function go(id){stack.push(scr);show(id)}
 function back(){clearTimeout(chT);chT=0;show(stack.pop()||"sHome")}
@@ -414,7 +457,7 @@ function bank(sc){
   if(BANK[sc])return BANK[sc];
   var src;
   if(sc==="hira")src=[].concat(WORDS.hira.starter,WORDS.hira.d1,WORDS.hira.d2,WORDS.hira.d3,WORDS.hira.d4,WORDS.hira.d5,LCH,MORE.hira);
-  else if(sc==="kata")src=[].concat(WORDS.kata.starter,LCK,LVK,MORE.kata);
+  else if(sc==="kata")src=[].concat(WORDS.kata.starter,WORDS.kata.d10,LCK,LVK,MORE.kata);
   else src=[].concat(WORDS.kanji.starter,WORDS.kanji.days,WORDS.kanji.n4);
   var seen={},out=[];
   src.forEach(function(w){if(!seen[w[0]]){seen[w[0]]=1;out.push(w)}});
@@ -809,11 +852,12 @@ $("check").onclick=function(){
 /* ---------- chart ---------- */
 var chartTab="hira";
 var GR=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[25,26,27,28,29],[30,31,32,33,34],[35,null,36,null,37],[38,39,40,41,42],[43,null,null,null,44],[45,null,null,null,null]];
-var cBody=null,cShut={},cCntEl=null,cN=0;
+var cBody=null,cShut={},cCntEl=null,cN=0,cGB=null,cGT="",cGCnt=null,cGN=0;
 function cTgt(){return cBody||$("chartBody")}
 function cSec(t){
-  var key=chartTab+"|"+t,h=document.createElement("div"),sp=document.createElement("span"),ar=document.createElement("span"),b=document.createElement("div");
+  var key=chartTab+"|"+cGT+"|"+t,h=document.createElement("div"),sp=document.createElement("span"),ar=document.createElement("span"),b=document.createElement("div");
   h.className="ch chh";h.setAttribute("role","button");h.tabIndex=0;
+  if(chartTab==="vocab"&&!(key in cShut))cShut[key]=true;
   var left=document.createElement("span"),cn=document.createElement("span");
   sp.textContent=t;cn.className="cnt";cn.textContent="0";left.appendChild(sp);left.appendChild(cn);
   ar.className="ar";ar.textContent="▼";h.appendChild(left);h.appendChild(ar);cCntEl=cn;cN=0;
@@ -821,7 +865,18 @@ function cSec(t){
   function sync(){var shut=!!cShut[key];h.classList.toggle("shut",shut);b.classList.toggle("hide",shut);h.setAttribute("aria-expanded",shut?"false":"true")}
   function tog(){cShut[key]=!cShut[key];sync()}
   h.onclick=tog;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
-  sync();$("chartBody").appendChild(h);$("chartBody").appendChild(b);cBody=b;
+  sync();var host=cGB||$("chartBody");host.appendChild(h);host.appendChild(b);cBody=b;
+}
+function cGrp(t){
+  var key=chartTab+"|grp|"+t,h=document.createElement("div"),sp=document.createElement("span"),ar=document.createElement("span"),b=document.createElement("div"),left=document.createElement("span"),cn=document.createElement("span");
+  h.className="ch chh grp";h.setAttribute("role","button");h.tabIndex=0;
+  sp.textContent=t;cn.className="cnt";cn.textContent="0";left.appendChild(sp);left.appendChild(cn);
+  ar.className="ar";ar.textContent="▼";h.appendChild(left);h.appendChild(ar);
+  b.className="gbody";cGT=t;cGCnt=cn;cGN=0;cCntEl=null;cBody=null;
+  function sync(){var shut=!!cShut[key];h.classList.toggle("shut",shut);b.classList.toggle("hide",shut);h.setAttribute("aria-expanded",shut?"false":"true")}
+  function tog(){cShut[key]=!cShut[key];sync()}
+  h.onclick=tog;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
+  sync();$("chartBody").appendChild(h);$("chartBody").appendChild(b);cGB=b;
 }
 function cGrid(cells,cols){
   var g=document.createElement("div");g.className="cg";g.style.gridTemplateColumns="repeat("+cols+",1fr)";
@@ -836,7 +891,7 @@ function cGrid(cells,cols){
     g.appendChild(d);
   });
   cTgt().appendChild(g);
-  if(cCntEl){cells.forEach(function(c){if(c)cN++});cCntEl.textContent=cN}
+  if(cCntEl){cells.forEach(function(c){if(c)cN++;if(c&&cGCnt)cGN++});cCntEl.textContent=cN;if(cGCnt)cGCnt.textContent=cGN}
 }
 function cNote(t){var d=document.createElement("div");d.className="cn";t.split("\n").forEach(function(l){var p=document.createElement("p");p.textContent=l;d.appendChild(p)});cTgt().appendChild(d)}
 var SND=true;try{SND=localStorage.getItem("snd")!=="0"}catch(e){}
@@ -855,15 +910,20 @@ $("snd").onchange=function(){SND=this.checked;try{localStorage.setItem("snd",SND
 var EXT="イェ ye|ウィ wi|ウェ we|ウォ wo|ヴァ va|ヴィ vi|ヴ vu|ヴェ ve|ヴォ vo|クァ kwa|クィ kwi|クェ kwe|クォ kwo|グァ gwa|ツァ tsa|ツィ tsi|ツェ tse|ツォ tso|シェ she|ジェ je|チェ che|スィ si|ズィ zi|ティ ti|トゥ tu|ディ di|ドゥ du|テュ tyu|デュ dyu|ファ fa|フィ fi|フェ fe|フォ fo|フュ fyu".split("|").map(function(x){x=x.split(" ");return{k:x[0],r:x[1]}});
 function wl(a){return a.map(function(w){return{k:w[0],r:w[1],e:w[2]}})}
 function renderChart(){
-  $("chartTip").classList.add("hide");$("chartBody").textContent="";cBody=null;cCntEl=null;
+  $("chartTip").classList.add("hide");$("chartBody").textContent="";cBody=null;cCntEl=null;cGB=null;cGT="";cGCnt=null;cGN=0;
   document.querySelectorAll("[data-ct]").forEach(function(b){b.classList.toggle("on",b.dataset.ct===chartTab)});
   if(chartTab==="kanji"){cSec("Kanji (N5 starter)");cGrid(wl(KJ),3);cSec("Kanji (N4)");cGrid(wl(KJ4),3);return}
   if(chartTab==="vocab"){
-    var H=WORDS.hira;
-    cSec("Day 1");cGrid(wl(H.d1),2);cSec("Day 2");cGrid(wl(H.d2),2);cSec("Day 3");cGrid(wl(H.d3),2);cSec("Day 4");cGrid(wl(H.d4),2);cSec("Day 5");cGrid(wl(H.d5),2);
-    cSec("Starter words (hiragana)");cGrid(wl(H.starter),2);
-    cSec("Starter words (katakana)");cGrid(wl(WORDS.kata.starter),2);
-    cSec("Kanji words");cGrid(wl(WORDS.kanji.starter),2);cSec("Kanji words (N4)");cGrid(wl(WORDS.kanji.n4),2);
+    var H=WORDS.hira,K=WORDS.kanji,ks={};K.starter.forEach(function(w){ks[w[0]]=1});
+    cGrp("Hiragana");
+    cSec("Starter");cGrid(wl(H.starter),2);
+    ["d1","d2","d3","d4","d5"].forEach(function(d,i){cSec("Day "+(i+1));cGrid(wl(H[d]),2)});
+    cGrp("Katakana");
+    cSec("Starter");cGrid(wl(WORDS.kata.starter),2);cSec("Day 10");cGrid(wl(WORDS.kata.d10),2);
+    cGrp("Kanji");
+    cSec("Starter");cGrid(wl(K.starter),2);
+    cSec("N5");cGrid(wl(K.days.filter(function(w){return !ks[w[0]]})),2);
+    cSec("N4");cGrid(wl(K.n4),2);
     return;
   }
   var kt=chartTab==="kata";
@@ -978,6 +1038,158 @@ window.addEventListener("resize",function(){if(scr==="sDrill"){size();next(true)
     });
   }
 })();
+
+/* ---------- Written Test ---------- */
+var WK="dojoWT",WPT={hira:[["basic","Basic"],["dk","Dakuten"],["yo","Combinations"]],kata:[["basic","Basic"],["dk","Dakuten"],["yo","Combinations"],["ex","Extended"]],kanji:[["n5","Starter"],["n4","N4"]]},
+WN={hira:"Hiragana",kata:"Katakana",kanji:"Kanji"},wsel={hira:{basic:1},kata:{},kanji:{},wh:0,wk:0,n:10,wa:0,ms:{hira:1,kata:1}},WT=null,wcur=-1,wstk=[],wdraw=false;
+var wcv=$("wtCv"),wctx=wcv.getContext("2d");
+function wtCb(t,on,fn){var l=document.createElement("label"),c=document.createElement("input"),x=document.createElement("span");l.className="sr"+(on?" on":"");c.type="checkbox";c.checked=!!on;x.className="t";x.textContent=t;l.appendChild(c);l.appendChild(x);c.onchange=function(){l.classList.toggle("on",c.checked);fn(c.checked);wtNm()};return l}
+function wtFull(sc){return sc!=="kanji"&&["basic","dk","yo"].every(function(i){return wsel[sc][i]})}
+function wtBank(sc){var H=WORDS.hira;return sc==="hira"?[].concat(H.starter,H.d1,H.d2,H.d3,H.d4,H.d5):[].concat(WORDS.kata.starter,WORDS.kata.d10)}
+function wtWords(sc){return wtBank(sc).length}
+function wtRender(){
+  var b=$("wtSel");b.textContent="";
+  ["hira","kata","kanji"].forEach(function(sc){
+    var h=document.createElement("div");h.className="ch";h.textContent=WN[sc];b.appendChild(h);
+    WPT[sc].forEach(function(p){b.appendChild(wtCb(p[1]+" · "+kanaSet(sc,p[0]).length,wsel[sc][p[0]],function(v){wsel[sc][p[0]]=v?1:0;wtRender()}))});
+    if(wtFull(sc)){var tn=kanaSet(sc,"basic").length+kanaSet(sc,"dk").length+kanaSet(sc,"yo").length;
+      b.appendChild(wtCb(tn>90?"Find missing letters (show 90, write the other "+(tn-90)+")":"Find missing letters",wsel.ms[sc],function(v){wsel.ms[sc]=v?1:0}))}});
+  var h=document.createElement("div");h.className="ch";h.textContent="Words (romaji → write the word → English meaning)";b.appendChild(h);
+  b.appendChild(wtCb("Hiragana words · "+wtWords("hira"),wsel.wh,function(v){wsel.wh=v?1:0}));
+  b.appendChild(wtCb("Katakana words · "+wtWords("kata"),wsel.wk,function(v){wsel.wk=v?1:0}));
+  b.appendChild(wtCb("All words in the ticked lists",wsel.wa,function(v){wsel.wa=v?1:0;wtRender()}));
+  var l=document.createElement("label");l.className="sr";l.innerHTML='<span class="t">Or choose how many words</span>';
+  var n=document.createElement("input");n.type="number";n.min=1;n.max=200;n.value=wsel.n;n.disabled=!!wsel.wa;l.style.opacity=wsel.wa?.5:1;n.style.cssText="width:80px;margin-left:auto;padding:8px;font-size:16px";
+  n.oninput=function(){wsel.n=Math.max(1,parseInt(n.value,10)||1);wtNm()};l.appendChild(n);b.appendChild(l);
+  var sv=null;try{sv=JSON.parse(localStorage.getItem(WK))}catch(e){}
+  var r=$("wtResume");r.classList.toggle("hide",!sv);r.textContent="";
+  if(sv){var d=Object.keys(sv.ans).length,t=document.createElement("div");t.innerHTML="<b>Unfinished: "+sv.name+"</b><br><small>"+d+" of "+sv.items.length+" boxes done</small>";r.appendChild(t);
+    var w=document.createElement("div");w.className="row";
+    var c=document.createElement("button");c.className="pri";c.textContent="Continue";c.onclick=function(){WT=sv;wtOpen()};
+    var x=document.createElement("button");x.textContent="Discard";x.onclick=function(){try{localStorage.removeItem(WK)}catch(e){}r.classList.add("hide")};
+    w.appendChild(c);w.appendChild(x);r.appendChild(w)}
+  wtNm();
+}
+function wtNameOf(){
+  var a=[],ws=[];
+  ["hira","kata","kanji"].forEach(function(sc){
+    var ids=WPT[sc].filter(function(p){return wsel[sc][p[0]]});if(!ids.length)return;
+    a.push((sc==="kanji"?ids.length===2:wtFull(sc))?WN[sc]:WN[sc]+" "+ids.map(function(p){return p[1]}).join(" and "))});
+  if(wsel.wh)ws.push("Hiragana");if(wsel.wk)ws.push("Katakana");
+  if(ws.length)a.push((wsel.wa?"All":wsel.n)+" "+ws.join(" and ")+" Words");
+  if(!a.length)return"";
+  return(a.length>1?a.slice(0,-1).join(", ")+" and "+a[a.length-1]:a[0])+" Test";
+}
+function wtNm(){$("wtNm").textContent=wtNameOf()||"Tick something to start"}
+function wtBuild(){
+  var it=[],ms={},seen={};
+  function add(o){var k=o.k+o.sc+o.t;if(seen[k])return;seen[k]=1;o.i=it.length;it.push(o)}
+  ["hira","kata","kanji"].forEach(function(sc){
+    var ids=WPT[sc].map(function(p){return p[0]}).filter(function(i){return wsel[sc][i]});if(!ids.length)return;
+    var full=wtFull(sc),rest=[];
+    if(full&&wsel.ms[sc]){var core=shuffle([].concat(kanaSet(sc,"basic"),kanaSet(sc,"dk"),kanaSet(sc,"yo")));
+      core.slice(0,90).forEach(function(x){add({sc:sc,k:"c",t:x.k,r:x.r})});
+      ms[sc]=core.slice(90).map(function(x){return x.k});ms[sc].forEach(function(t){add({sc:sc,k:"m",t:t})});
+      if(wsel[sc].ex)rest=kanaSet(sc,"ex")}
+    else ids.forEach(function(i){rest=rest.concat(kanaSet(sc,i))});
+    shuffle(rest).forEach(function(x){add({sc:sc,k:"c",t:x.k,r:x.r})})});
+  var wp=[];["hira","kata"].forEach(function(sc){if(wsel[sc==="hira"?"wh":"wk"])wtBank(sc).forEach(function(w){wp.push({sc:sc,k:"w",t:w[0],r:w[1],e:w[2]})})});
+  shuffle(wp).slice(0,wsel.wa?wp.length:wsel.n).forEach(add);
+  return{name:wtNameOf(),items:it,ms:ms,ans:{},mean:{},sec:0,t0:Date.now()};
+}
+function wtPaint(c,d){
+  c.width=d.w;c.height=d.h;var x=c.getContext("2d");x.lineCap=x.lineJoin="round";x.lineWidth=Math.max(5,Math.min(d.w,d.h)/26);x.strokeStyle=x.fillStyle=ink();
+  d.s.forEach(function(st){x.beginPath();x.arc(st[0][0],st[0][1],x.lineWidth/2,0,7);x.fill();x.beginPath();st.forEach(function(p,j){j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()});
+}
+function wtSave(){if(!WT)return;WT.sec+=(Date.now()-WT.t0)/1000;WT.t0=Date.now();try{localStorage.setItem(WK,JSON.stringify(WT))}catch(e){}}
+function wtOpen(){WT.t0=Date.now();wtSheet();go("sWS")}
+function wtSheet(){
+  var B=$("wtSheet");B.textContent="";$("wtTitle").textContent=WT.name;
+  function box(o,wide){
+    var b=document.createElement("div");b.className="wtb"+(WT.ans[o.i]?" done":"");b.dataset.i=o.i;
+    if(WT.ans[o.i]){var c=document.createElement("canvas");wtPaint(c,WT.ans[o.i]);b.appendChild(c)}
+    b.onclick=function(){wtPad(o.i)};return b}
+  ["hira","kata","kanji"].forEach(function(sc){
+    var cs=WT.items.filter(function(o){return o.sc===sc&&o.k==="c"}),ms=WT.items.filter(function(o){return o.sc===sc&&o.k==="m"});
+    if(!cs.length&&!ms.length)return;
+    var h=document.createElement("div");h.className="ch";h.textContent=WN[sc]+" ("+cs.length+")";B.appendChild(h);
+    var g=document.createElement("div");g.className="wtg";
+    cs.forEach(function(o){var w=document.createElement("div"),l=document.createElement("div");l.className="wtc";l.textContent=o.r;w.appendChild(l);w.appendChild(box(o));g.appendChild(w)});B.appendChild(g);
+    if(ms.length){var left=ms.filter(function(o){return!WT.ans[o.i]}).length;
+      var m=document.createElement("div");m.className="ch";m.textContent=WN[sc]+": "+ms.length+" missing ("+left+" left) – write the "+WN[sc].toLowerCase()+" not on the sheet above";B.appendChild(m);
+      var g2=document.createElement("div");g2.className="wtg";ms.forEach(function(o){g2.appendChild(box(o))});B.appendChild(g2)}});
+  var ws=WT.items.filter(function(o){return o.k==="w"});
+  if(ws.length){var h=document.createElement("div");h.className="ch";h.textContent="Words ("+ws.length+")";B.appendChild(h);
+    ws.forEach(function(o){var w=document.createElement("div");w.className="wtwi";
+      var l=document.createElement("div");l.className="wtc";l.style.textAlign="left";l.textContent=(o.sc==="hira"?"Hiragana":"Katakana")+" word · "+o.r;
+      var i=document.createElement("input");i.placeholder="English meaning";i.value=WT.mean[o.i]||"";i.autocapitalize="off";i.oninput=function(){WT.mean[o.i]=i.value;wtSave()};
+      w.appendChild(l);w.appendChild(box(o));w.appendChild(i);B.appendChild(w)})}
+  wtProg();
+}
+function wtProg(){var n=Object.keys(WT.ans).length;$("wtProg").textContent=n+" / "+WT.items.length+" done"}
+function wtPad(i){
+  wcur=i;var o=WT.items[i],w=o.k==="w";wstk=WT.ans[i]?JSON.parse(JSON.stringify(WT.ans[i].s)):[];
+  $("wtOvT").textContent=o.k==="m"?"Which "+WN[o.sc]+" is missing?":(o.sc==="hira"?"Hiragana":o.sc==="kata"?"Katakana":"Kanji")+" · "+o.r;
+  $("wtPad").style.aspectRatio=w?"2/1":"1/1";$("wtOv").classList.remove("hide");wtSize();wtRedraw();
+}
+function wtSize(){var r=wcv.getBoundingClientRect();wcv.width=r.width;wcv.height=r.height}
+function wtRedraw(){var r={w:wcv.width,h:wcv.height};wctx.clearRect(0,0,r.w,r.h);if(wstk.length)wtPaint(wcv,{w:r.w,h:r.h,s:wstk})}
+function wtXY(e){var r=wcv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+wcv.addEventListener("pointerdown",function(e){e.preventDefault();wcv.setPointerCapture(e.pointerId);wdraw=true;wstk.push([wtXY(e)]);wtRedraw()});
+wcv.addEventListener("pointermove",function(e){if(!wdraw)return;e.preventDefault();wstk[wstk.length-1].push(wtXY(e));wtRedraw()});
+["pointerup","pointercancel"].forEach(function(n){wcv.addEventListener(n,function(){wdraw=false})});
+$("wtClr").onclick=function(){wstk=[];wtRedraw()};
+$("wtOvX").onclick=function(){$("wtOv").classList.add("hide")};
+$("wtFin").onclick=function(){
+  if(wstk.length){WT.ans[wcur]={w:wcv.width,h:wcv.height,s:wstk}}else delete WT.ans[wcur];
+  $("wtOv").classList.add("hide");wtSave();wtSheet();
+};
+$("wtNext").onclick=function(){var o=WT.items.filter(function(o){return!WT.ans[o.i]})[0];if(!o){alert("All boxes are filled. Submit when ready.");return}var b=document.querySelector('.wtb[data-i="'+o.i+'"]');if(b)b.scrollIntoView({block:"center",behavior:"smooth"})};
+$("wtBack").onclick=function(){wtSave();back()};
+$("wtBtn").onclick=function(){wtRender();go("sWT")};
+$("wtGo").onclick=function(){var t=wtBuild();if(!t.items.length){$("wtNm").focus();return}WT=t;wtSave();wtOpen()};
+$("wrHome").onclick=function(){stack=[];show("sHome")};
+function wtNorm(s){return(s||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9 \/]/g," ").replace(/\b(to|a|an|the)\b/g," ").replace(/\s+/g," ").trim()}
+function wtMean(o,t){var u=wtNorm(t);return!!u&&wtNorm(o.e).split("/").some(function(a){return a.trim()===u})}
+$("wtSubmit").onclick=function(){
+  var n=Object.keys(WT.ans).length;
+  if(n<WT.items.length&&!confirm((WT.items.length-n)+" boxes are empty. Submit anyway?"))return;
+  wtSave();$("wtSubmit").disabled=true;$("wtSubmit").textContent="Checking…";
+  var res={},used={},q=WT.items.filter(function(o){return WT.ans[o.i]}),k=0,st=script,sm=mode,sa=curAns;
+  (function step(){
+    var t0=performance.now();
+    while(k<q.length&&performance.now()-t0<25){
+      var o=q[k++],tg=o.k==="m"?WT.ms[o.sc][0]:o.t,r=null;
+      script=o.sc;mode=o.k==="w"?"word":"alpha";curAns=tg;
+      var d=dimsFor(tg);GW=d[0];GH=d[1];
+      try{var c=document.createElement("canvas");wtPaint(c,WT.ans[o.i]);var u=grid(c);if(u)r=judge(u)}catch(e){r=null}
+      var ok=false,g="?";
+      if(r){if(o.k==="m"){ok=WT.ms[o.sc].indexOf(r.read)>-1&&!used[o.sc+r.read];if(ok)used[o.sc+r.read]=1;g=ok?"correct":"wrong"}else{g=r.grade;ok=g!=="wrong"}}
+      res[o.i]={ok:ok,g:g,read:r?r.read:"",m:o.k==="w"?wtMean(o,WT.mean[o.i]):false};
+    }
+    if(k<q.length){$("wtSubmit").textContent="Checking "+k+"/"+q.length;setTimeout(step,0)}
+    else{script=st;mode=sm;curAns=sa;$("wtSubmit").disabled=false;$("wtSubmit").textContent="Submit test";WT.res=res;wtResult()}
+  })();
+};
+function wtResult(){
+  $("wrTitle").textContent=WT.name;var L=$("wrList");L.textContent="";
+  function upd(){
+    var s=[],tot={};
+    ["hira","kata","kanji"].forEach(function(sc){
+      var c=WT.items.filter(function(o){return o.sc===sc&&o.k==="c"}),m=WT.items.filter(function(o){return o.sc===sc&&o.k==="m"});
+      if(c.length)s.push(WN[sc]+": "+c.filter(function(o){return WT.res[o.i]&&WT.res[o.i].ok}).length+" / "+c.length);
+      if(m.length)s.push(WN[sc]+" missing: "+m.filter(function(o){return WT.res[o.i]&&WT.res[o.i].ok}).length+" / "+m.length)});
+    var w=WT.items.filter(function(o){return o.k==="w"});
+    if(w.length){s.push("Words written: "+w.filter(function(o){return WT.res[o.i]&&WT.res[o.i].ok}).length+" / "+w.length);s.push("Meanings: "+w.filter(function(o){return WT.res[o.i]&&WT.res[o.i].m}).length+" / "+w.length)}
+    s.push("Time: "+Math.round(WT.sec/60*10)/10+" min");$("wrScore").innerHTML=s.join("<br>")}
+  WT.items.forEach(function(o){
+    var r=WT.res[o.i]||{ok:false,g:"empty",read:"",m:false},row=document.createElement("div");row.className="wrr";
+    var c=document.createElement("canvas");if(WT.ans[o.i]){wtPaint(c,WT.ans[o.i])}else{c.width=c.height=64}row.appendChild(c);
+    var k=document.createElement("div");k.className="k";k.textContent=o.k==="m"?"?":o.t;row.appendChild(k);
+    var d=document.createElement("div");d.innerHTML=(o.k==="m"?"Missing "+WN[o.sc]:o.r)+"<small>"+(o.k==="m"?(WT.ans[o.i]?"you wrote "+(r.read||"?"):"left empty"):o.k==="w"?"Meaning: "+(WT.mean[o.i]||"–")+" → "+o.e+" "+(r.m?"✓":"✗"):(r.g==="empty"?"left empty":r.g==="close"?"close":""))+"</small>";row.appendChild(d);
+    var b=document.createElement("button");b.textContent=r.ok?"✓":"✗";b.onclick=function(){r.ok=!r.ok;WT.res[o.i]=r;b.textContent=r.ok?"✓":"✗";upd()};row.appendChild(b);L.appendChild(row)});
+  upd();try{localStorage.removeItem(WK)}catch(e){}go("sWR");
+}
 </script>
 </body>
 </html>
