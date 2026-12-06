@@ -256,6 +256,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 <section class="screen hide" id="sWS">
   <div class="top"><button class="back" id="wtBack">← Save &amp; exit</button><div class="score" id="wtProg"></div></div>
   <h1 id="wtTitle" style="font-size:20px"></h1>
+  <div id="wtTm" style="font-weight:700;font-size:16px;margin:0 0 6px;font-variant-numeric:tabular-nums"></div>
   <div id="wtSheet"></div>
   <div class="row"><button id="wtNext">Next empty box</button><button class="pri" id="wtSubmit">Submit test</button></div>
 </section>
@@ -1102,7 +1103,11 @@ function wtPaint(c,d){
   d.s.forEach(function(st){x.beginPath();x.arc(st[0][0],st[0][1],x.lineWidth/2,0,7);x.fill();x.beginPath();st.forEach(function(p,j){j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.stroke()});
 }
 function wtSave(){if(!WT)return;WT.sec+=(Date.now()-WT.t0)/1000;WT.t0=Date.now();try{localStorage.setItem(WK,JSON.stringify(WT))}catch(e){}}
-function wtOpen(){WT.t0=Date.now();wtSheet();go("sWS")}
+var wti=0,WLIM=3600;
+function wtFmt(t){t=Math.floor(Math.abs(t));var s=t%60;return Math.floor(t/60)+":"+(s<10?"0":"")+s}
+function wtDur(t){var m=Math.floor(t/60),s=Math.floor(t%60);return(m?m+" min ":"")+s+" sec"}
+function wtTick(){var r=WLIM-(WT.sec+(Date.now()-WT.t0)/1000),x=$("wtTm");x.textContent=r>=0?"⏱ "+wtFmt(r)+" left (1 hour)":"⏱ +"+wtFmt(r)+" over the 1 hour";x.style.color=r<0?"var(--acc)":""}
+function wtOpen(){WT.t0=Date.now();wtSheet();clearInterval(wti);wti=setInterval(wtTick,1000);wtTick();go("sWS")}
 function wtSheet(){
   var B=$("wtSheet");B.textContent="";$("wtTitle").textContent=WT.name;
   function box(o,wide){
@@ -1145,7 +1150,7 @@ $("wtFin").onclick=function(){
   $("wtOv").classList.add("hide");wtSave();wtSheet();
 };
 $("wtNext").onclick=function(){var o=WT.items.filter(function(o){return!WT.ans[o.i]})[0];if(!o){alert("All boxes are filled. Submit when ready.");return}var b=document.querySelector('.wtb[data-i="'+o.i+'"]');if(b)b.scrollIntoView({block:"center",behavior:"smooth"})};
-$("wtBack").onclick=function(){wtSave();back()};
+$("wtBack").onclick=function(){wtSave();clearInterval(wti);back()};
 $("wtBtn").onclick=function(){wtRender();go("sWT")};
 $("wtGo").onclick=function(){var t=wtBuild();if(!t.items.length){$("wtNm").focus();return}WT=t;wtSave();wtOpen()};
 $("wrHome").onclick=function(){stack=[];show("sHome")};
@@ -1154,7 +1159,7 @@ function wtMean(o,t){var u=wtNorm(t);return!!u&&wtNorm(o.e).split("/").some(func
 $("wtSubmit").onclick=function(){
   var n=Object.keys(WT.ans).length;
   if(n<WT.items.length&&!confirm((WT.items.length-n)+" boxes are empty. Submit anyway?"))return;
-  wtSave();$("wtSubmit").disabled=true;$("wtSubmit").textContent="Checking…";
+  wtSave();clearInterval(wti);$("wtSubmit").disabled=true;$("wtSubmit").textContent="Checking…";
   var res={},used={},q=WT.items.filter(function(o){return WT.ans[o.i]}),k=0,st=script,sm=mode,sa=curAns;
   (function step(){
     var t0=performance.now();
@@ -1181,7 +1186,7 @@ function wtResult(){
       if(m.length)s.push(WN[sc]+" missing: "+m.filter(function(o){return WT.res[o.i]&&WT.res[o.i].ok}).length+" / "+m.length)});
     var w=WT.items.filter(function(o){return o.k==="w"});
     if(w.length){s.push("Words written: "+w.filter(function(o){return WT.res[o.i]&&WT.res[o.i].ok}).length+" / "+w.length);s.push("Meanings: "+w.filter(function(o){return WT.res[o.i]&&WT.res[o.i].m}).length+" / "+w.length)}
-    s.push("Time: "+Math.round(WT.sec/60*10)/10+" min");$("wrScore").innerHTML=s.join("<br>")}
+    s.push("Time used: "+wtDur(WT.sec));s.push(WT.sec>WLIM?"Over the 1 hour limit by "+wtDur(WT.sec-WLIM):"Finished with "+wtDur(WLIM-WT.sec)+" left");$("wrScore").innerHTML=s.join("<br>")}
   WT.items.forEach(function(o){
     var r=WT.res[o.i]||{ok:false,g:"empty",read:"",m:false},row=document.createElement("div");row.className="wrr";
     var c=document.createElement("canvas");if(WT.ans[o.i]){wtPaint(c,WT.ans[o.i])}else{c.width=c.height=64}row.appendChild(c);
