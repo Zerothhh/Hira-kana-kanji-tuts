@@ -524,7 +524,15 @@ function poolFor(al){
 }
 function pool(){return(!isAl()&&wlPick())?wlPool():poolFor(isAl())}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function buildQueue(n){var q=[];while(q.length<n){q=q.concat(shuffle(pool()))}return q.slice(0,n)}
+function buildQueue(n){
+  var q=[];
+  while(q.length<n){
+    var b=shuffle(pool().slice()),l=q[q.length-1];
+    if(l&&b.length>1&&b[0].k===l.k&&b[0].sc===l.sc){var j=1+Math.floor(Math.random()*(b.length-1)),t=b[0];b[0]=b[j];b[j]=t}
+    q=q.concat(b);
+  }
+  return q.slice(0,n);
+}
 
 /* ---------- menus ---------- */
 var MODEL=[["alpha","Writing Alphabets Practice","か","Write one character at a time"],["word","Writing Words Practice","ねこ","Romaji → kana: draw the whole word"],["choice","Flash & Choose","④","See a character, pick the answer from 4"]];
@@ -718,6 +726,7 @@ function pickChoice(btn,t){
   else{say("✗ Not quite","Correct answer: "+curAns);$("r3").classList.remove("hide")}
 }
 function next(keep){
+  if(!keep&&mode!=="choice"&&curKind!=="kana"&&scored&&Date.now()-lastChk<400)return;
   if(mode==="choice"){if(keep)return;if(!queue.length){showResult();return}cur=queue.shift();script=cur.sc;tBegin();renderChoice();return}
   if(!keep){if(!queue.length){showResult();return}cur=queue.shift();tBegin()}
   script=cur.sc;tipSet(mode==="alpha"?cur.k:"",true);
@@ -1051,6 +1060,7 @@ function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=0;j<=b.len
 function normEn(s){return s.toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim().replace(/^(a|an|the) /,"")}
 function normRo(s){return s.toLowerCase().replace(/ā/g,"aa").replace(/ī/g,"ii").replace(/ū/g,"uu").replace(/ē/g,"ee").replace(/[ōô]/g,"oo").replace(/['’\- ]/g,"").replace(/ou/g,"oo")}
 function typedCheck(){
+  if(scored)return;
   var inp=$("typed"),v=inp.value;
   if(!v.trim()){say("Type your answer first ⌨️","");inp.focus();return}
   tDone=tStop();
@@ -1060,14 +1070,15 @@ function typedCheck(){
   var exact=opts.indexOf(u)>-1;
   var near=!exact&&opts.some(function(o){return o.length>=4&&lev(o,u)===1});
   lastOK=exact||near;scored=true;total++;if(lastOK)right++;score();rec(lastOK);
-  inp.readOnly=true;inp.blur();
+  inp.readOnly=true;inp.blur();lastChk=Date.now();
   if(exact)say("✓ Correct!","");
   else if(near)say("✓ Close — counted!","Note to improve: check your spelling. Correct: "+curAns);
   else say("✗ Not quite","Correct answer: "+curAns);
   $("r1").classList.add("hide");$("r3").classList.remove("hide");
 }
-function typedEnter(){if(!$("r3").classList.contains("hide"))next();else typedCheck()}
-$("typed").addEventListener("keydown",function(e){if(e.key==="Enter"||e.keyCode===13){e.preventDefault();typedEnter()}});
+var lastEnter=0,lastChk=0;
+function typedEnter(){var n=Date.now();if(n-lastEnter<500)return;lastEnter=n;if(!$("r3").classList.contains("hide"))next();else typedCheck()}
+$("typed").addEventListener("keydown",function(e){if(e.key==="Enter"||e.keyCode===13){e.preventDefault();if(!e.repeat)typedEnter()}});
 $("tform").addEventListener("submit",function(e){e.preventDefault();typedEnter()});
 ["check","nxt","clear"].forEach(function(id){$(id).addEventListener("mousedown",function(e){e.preventDefault()})});
 $("nxt").onclick=function(){next()};
@@ -1088,7 +1099,13 @@ $("clear").onclick=function(){if(curKind!=="kana"){$("typed").value="";$("typed"
 $("got").onclick=function(){right++;total++;score();rec(true);next()};
 $("miss").onclick=function(){total++;score();rec(false);next()};
 trace.onchange=function(){if(!$("r1").classList.contains("hide"))ghost.className="ghost"+(trace.checked?" show":"")};
-window.addEventListener("resize",function(){if(scr==="sDrill"){size();next(true)}});
+var lastW=window.innerWidth;
+window.addEventListener("resize",function(){
+  if(scr!=="sDrill")return;
+  var w=window.innerWidth;
+  if(w===lastW)return;            /* keyboard or browser bar changed the height only: keep the question as it is */
+  lastW=w;size();if(curKind==="kana"||mode==="choice")next(true);
+});
 
 /* ---------- install + offline (PWA) ---------- */
 (function(){
