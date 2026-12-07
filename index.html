@@ -142,31 +142,54 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 .wrr canvas{width:64px;height:64px;flex:none;border:1px solid var(--line);border-radius:8px}
 .wrr .k{font-size:28px;min-width:40px;text-align:center}.wrr small{display:block;color:var(--mute)}
 .wrr button{margin-left:auto;font-size:20px;padding:4px 10px}
+button{touch-action:manipulation}
+.mbtn.on{outline:3px solid var(--acc);outline-offset:-3px}
+@keyframes bellp{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 </style>
 </head>
 <body>
 <main>
 
 <section class="screen" id="sHome">
-  <h1>Japanese Dojo</h1>
+  <h1 style="display:flex;align-items:center;justify-content:space-between;gap:8px">Japanese Dojo <button id="bellBtn" aria-label="What's new" style="position:relative;background:none;border:0;padding:2px 6px;font-size:22px;line-height:1;cursor:pointer">🔔<span id="bellDot" class="hide" style="position:absolute;top:-1px;right:0;width:13px;height:13px;border-radius:50%;background:#e02020;border:2px solid var(--bg,#fff);animation:bellp 1.6s infinite"></span></button></h1>
   <p class="sub">Learn Japanese: read, write and speak. What do you want to practice?</p>
   <div class="menu">
+    <div class="ch chrow"><span>Chart</span></div>
     <button class="mbtn" id="chartBtn"><span class="big">表</span><span>Character Chart<small>Kana, kanji and words · tap to hear</small></span></button>
-    <div class="ch chrow"><span>Test</span></div>
-    <button class="mbtn" id="wtBtn"><span class="big">筆</span><span>Written Test<small>Mock test: write kana, words and meanings from romaji</small></span></button>
+    <div class="ch chrow"><span>Writing Practice</span></div>
+    <button class="mbtn" id="waBtn"><span class="big">か</span><span>Writing Alphabets<small>Write one character at a time</small></span></button>
+    <button class="mbtn" id="wwBtn"><span class="big">ねこ</span><span>Writing Words<small>Romaji → kana: draw the whole word</small></span></button>
+    <div class="ch chrow"><span>Drill Exercise</span></div>
+    <button class="mbtn" id="fcBtn"><span class="big">④</span><span>Flash &amp; Choose<small>See a character, pick the answer from 4</small></span></button>
     <button class="mbtn" id="gtBtn"><span class="big">?</span><span>Guess the Word<small>Type the English meaning or the romaji</small></span></button>
-    <div class="ch chrow"><span>Practice · choose a script</span><button class="chip" data-s="multi" aria-label="Multiple select: mix hiragana, katakana and kanji"><span class="bx">☐</span>Multiple select</button></div>
-    <button class="mbtn" data-s="hira"><span class="big">あ</span><span>Hiragana<small>Basic kana, dakuten, combination, long consonant</small></span></button>
-    <button class="mbtn" data-s="kata"><span class="big">ア</span><span>Katakana<small>Basic kana, dakuten, combination, extended, long consonant, long vowels</small></span></button>
-    <button class="mbtn" data-s="kanji"><span class="big">漢</span><span>Kanji<small>N5 starter and N4</small></span></button>
+    <div class="ch chrow"><span>Exam</span></div>
+    <button class="mbtn" id="wtBtn"><span class="big">筆</span><span>Written Test<small>Mock test: write kana, words and meanings from romaji</small></span></button>
     <button class="mbtn hide" id="instBtn"><span class="big">📲</span><span>Install app<small>Add to your device and use it offline</small></span></button>
     <p class="sub hide" id="instNote" style="text-align:center;margin:6px 0"></p>
   </div>
 </section>
 
+<section class="screen hide" id="sNew">
+  <button class="back" data-back>← Back</button>
+  <h1>What's new</h1>
+  <div id="newBody"></div>
+</section>
+
+<section class="screen hide" id="sScr">
+  <button class="back" data-back>← Back</button>
+  <h1 style="margin-bottom:4px">Which script?</h1>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><span class="sub" id="scrSub" style="margin:0"></span><label class="msw" id="scrMix"><input type="checkbox" id="scrMixCb"><span>Multiple select</span></label></div>
+  <div class="menu">
+    <button class="mbtn" data-s="hira"><span class="big">あ</span><span>Hiragana<small>Basic kana, dakuten, combination, long consonant</small></span></button>
+    <button class="mbtn" data-s="kata"><span class="big">ア</span><span>Katakana<small>Basic kana, dakuten, combination, extended, long consonant, long vowels</small></span></button>
+    <button class="mbtn" data-s="kanji"><span class="big">漢</span><span>Kanji<small>N5 starter and N4</small></span></button>
+  </div>
+  <div class="row hide" id="scrRow"><button class="pri" id="scrGo">Continue →</button></div>
+</section>
+
 <section class="screen hide" id="sSel">
   <button class="back" data-back>← Back</button>
-  <div class="selhead">
+  <div class="selhead" style="flex-direction:column-reverse;align-items:flex-start;gap:6px">
     <h1 id="selTitle">Customize</h1>
     <label class="msw" id="mixRow"><input type="checkbox" id="mixCb"><span>Multiple select</span></label>
   </div>
@@ -246,7 +269,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
   <div class="prompt"><span class="sbadge hide" id="sbadge"></span><small id="plabel"></small><b id="pmain"></b><em id="psub"></em></div>
   <div class="tiprow"><button class="tipbtn hide" id="stkBtn">✍ Stroke order</button><button class="tipbtn hide" id="tipBtn">💡 Memory tip</button></div><div class="tip hide" id="tipBox"></div>
   <div class="pad" id="pad"><div class="ghost" id="ghost"></div><canvas id="cv"></canvas></div>
-  <div class="typebox hide" id="tbox"><input id="typed" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"></div>
+  <div class="typebox hide" id="tbox"><form id="tform" action="javascript:void(0)" style="margin:0"><input id="typed" type="text" enterkeyhint="go" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your answer"></form></div>
   <div class="choices hide" id="choices"></div>
   <div class="row" id="r1"><button id="clear">Clear</button><button class="pri" id="check">Check</button></div>
   <div class="row hide" id="r2"><button id="miss">✗ Missed</button><button class="ok" id="got">✓ Got it</button></div>
@@ -443,7 +466,7 @@ var sample=null,busy=false,scored=false,lastOK=false;
 var stack=[],scr="sHome",chT=0,chAns=false;
 function $(i){return document.getElementById(i)}
 var cv=$("cv"),ctx=cv.getContext("2d"),ghost=$("ghost"),trace=$("trace"),pad=$("pad");
-var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart","sWT","sWS","sWR","sWL"];
+var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart","sWT","sWS","sWR","sWL","sScr","sNew"];
 function show(id){SCREENS.forEach(function(s){$(s).classList.toggle("hide",s!==id)});scr=id}
 function go(id){stack.push(scr);show(id)}
 function back(){clearTimeout(chT);chT=0;show(stack.pop()||"sHome")}
@@ -529,7 +552,7 @@ function renderSel(){
       }else{
         lab.onclick=function(){
           CATS[sc].forEach(function(x){SEL[sc][x[0]]=(x[0]===id)?1:0});
-          buildModes();go("sMode");
+          afterSel();
         };
       }
       lab.appendChild(g);lab.appendChild(t);
@@ -547,7 +570,21 @@ function selSetAll(v){scList.forEach(function(sc){CATS[sc].forEach(function(c){S
 $("mixCb").onchange=function(){msel=$("mixCb").checked;renderSel()};
 $("selAll").onclick=function(){selSetAll(1)};
 $("selNone").onclick=function(){selSetAll(0)};
-$("selGo").onclick=function(){if(!$("selGo").disabled){buildModes();go("sMode")}};
+var pm="alpha";
+function afterSel(){
+  if(!poolFor(true).length){$("selNote").textContent="No characters in this selection.";return}
+  mode=pm;afterMode();
+}
+$("selGo").onclick=function(){if(!$("selGo").disabled)afterSel()};
+function listFlow(m){gtw=true;multi=true;msel=false;baseSc="hira";scList=["hira","kata","kanji"];script="hira";mode=m;wlSeen=false;renderWL();go("sWL")}
+var SCRSEL={};
+function scrUpd(){document.querySelectorAll("#sScr [data-s]").forEach(function(x){x.classList.toggle("on",!!SCRSEL[x.dataset.s])});$("scrRow").classList.toggle("hide",!$("scrMixCb").checked);$("scrGo").disabled=!["hira","kata","kanji"].some(function(k){return SCRSEL[k]})}
+$("scrMixCb").onchange=function(){SCRSEL={};scrUpd()};
+$("scrGo").onclick=function(){var l=["hira","kata","kanji"].filter(function(k){return SCRSEL[k]});if(!l.length)return;multi=l.length>1;msel=l.length===1;baseSc=l[0];scList=l;script=baseSc;renderSel();go("sSel")};
+function scrFlow(m,t){gtw=false;pm=m;SCRSEL={};$("scrMixCb").checked=false;scrUpd();$("scrSub").textContent=t;go("sScr")}
+$("waBtn").onclick=function(){scrFlow("alpha","Writing Alphabets")};
+$("fcBtn").onclick=function(){scrFlow("choice","Flash & Choose")};
+$("wwBtn").onclick=function(){listFlow("word")};
 function buildModes(){
   wlSeen=false;
   $("modeSub").textContent=selText();
@@ -588,11 +625,11 @@ function renderWL(){
   wlUpd();
 }
 function wlUpd(){$("wlCnt").textContent=wlPick()?wlPool().length+" words selected":gtw?"Tick at least one list":"No list ticked: using your character selection ("+poolFor(false).length+" words)";$("wlGo").disabled=gtw&&!wlPick()}
-function ctxText(){return gtw?"Guess the Word · "+wlPool().length+" words":selText()}
-$("gtBtn").onclick=function(){gtw=true;multi=true;msel=false;baseSc="hira";scList=["hira","kata","kanji"];script="hira";mode="quiz";wlSeen=false;renderWL();go("sWL")};
+function ctxText(){return gtw?(mode==="quiz"?"Guess the Word":"Writing Words")+" · "+wlPool().length+" words":selText()}
+$("gtBtn").onclick=function(){listFlow("quiz")};
 function wlSet(v){scList.forEach(function(sc){WLL[sc].forEach(function(p){WLSEL[sc][p[0]]=v})});renderWL()}
 $("wlAll").onclick=function(){wlSet(1)};$("wlNone").onclick=function(){wlSet(0)};
-$("wlGo").onclick=function(){if($("wlGo").disabled)return;wlSeen=true;if(gtw){prepDir();go("sDir")}else toCount()};
+$("wlGo").onclick=function(){if($("wlGo").disabled)return;wlSeen=true;if(mode==="quiz"&&gtw){prepDir();go("sDir")}else{if(mode==="word")wdir="rk";toCount()}};
 function toCount(){
   if(!isAl()&&!wlSeen){renderWL();go("sWL");return}
   $("countSub").textContent=ctxText()+(isAl()?"":" · "+dname(wdir));
@@ -600,6 +637,7 @@ function toCount(){
   $("custRow").classList.add("hide");go("sCount");
 }
 document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){
+  if($("scrMixCb").checked&&b.closest("#sScr")){SCRSEL[b.dataset.s]=!SCRSEL[b.dataset.s];scrUpd();return}
   var v=b.dataset.s;gtw=false;multi=v==="multi";msel=false;baseSc=multi?"hira":v;scList=multi?["hira","kata","kanji"]:[v];script=baseSc;
   renderSel();go("sSel");
 }});
@@ -1022,13 +1060,16 @@ function typedCheck(){
   var exact=opts.indexOf(u)>-1;
   var near=!exact&&opts.some(function(o){return o.length>=4&&lev(o,u)===1});
   lastOK=exact||near;scored=true;total++;if(lastOK)right++;score();rec(lastOK);
-  inp.readOnly=true;
+  inp.readOnly=true;inp.blur();
   if(exact)say("✓ Correct!","");
   else if(near)say("✓ Close — counted!","Note to improve: check your spelling. Correct: "+curAns);
   else say("✗ Not quite","Correct answer: "+curAns);
   $("r1").classList.add("hide");$("r3").classList.remove("hide");
 }
-$("typed").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(!$("r3").classList.contains("hide"))next();else typedCheck()}});
+function typedEnter(){if(!$("r3").classList.contains("hide"))next();else typedCheck()}
+$("typed").addEventListener("keydown",function(e){if(e.key==="Enter"||e.keyCode===13){e.preventDefault();typedEnter()}});
+$("tform").addEventListener("submit",function(e){e.preventDefault();typedEnter()});
+["check","nxt","clear"].forEach(function(id){$(id).addEventListener("mousedown",function(e){e.preventDefault()})});
 $("nxt").onclick=function(){next()};
 document.addEventListener("keydown",function(e){
   if(scr!=="sDrill"||mode!=="choice"||paused)return;
@@ -1228,6 +1269,26 @@ function wtResult(){
     var b=document.createElement("button");b.textContent=r.ok?"✓":"✗";b.onclick=function(){r.ok=!r.ok;WT.res[o.i]=r;b.textContent=r.ok?"✓":"✗";upd()};row.appendChild(b);L.appendChild(row)});
   upd();try{localStorage.removeItem(WK)}catch(e){}go("sWR");
 }
+
+/* ---------- What's new ---------- */
+var APPV="2.0",PATCH=[{v:"2.0",d:"7 Dec 2026",n:[
+"New home menu with four groups: Chart, Writing Practice, Drill Exercise and Exam.",
+"New Written Test (Exam): write kana and words from romaji, with a 1 hour timer, a missing letters option, auto-save and results.",
+"Guess the Word and Writing Words: pick word lists (Starter, Day 1-5, Day 10, kanji) in any mix.",
+"Katakana Day 10: 27 new words, shared with the exam. Duplicates removed from Starter and some romaji fixed.",
+"Multiple select is now a checkbox on the script screen.",
+"Words tab: Hiragana, Katakana and Kanji open by default, lists inside closed.",
+"Fixed Guess the Word not moving to the next word on Android."]}];
+function newSeen(){try{return localStorage.getItem("dojoSeen")===APPV}catch(e){return false}}
+function newUpd(){$("bellDot").classList.toggle("hide",newSeen())}
+function newOpen(){
+  var b=$("newBody");b.textContent="";
+  PATCH.forEach(function(x){var h=document.createElement("div");h.className="ch";h.textContent="v"+x.v+" · "+x.d;b.appendChild(h);
+    x.n.forEach(function(t){var p=document.createElement("p");p.style.cssText="margin:6px 0;line-height:1.45";p.textContent="• "+t;b.appendChild(p)})});
+  try{localStorage.setItem("dojoSeen",APPV)}catch(e){}
+  newUpd();go("sNew");
+}
+$("bellBtn").onclick=newOpen;newUpd();
 </script>
 </body>
 </html>
