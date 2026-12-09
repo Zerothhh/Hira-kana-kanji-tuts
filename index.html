@@ -69,6 +69,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 .trow i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);opacity:.14}
 .trow span{position:relative}
 .ch{font-size:15px;margin:18px 0 8px;color:var(--mute);font-weight:600}
+.rmrow{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px}
+.rmrow .k{font-size:26px;min-width:52px;text-align:center;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+.rmrow .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.rmrow .t small{display:block;color:var(--mute);font-size:13px}
+.rmrow .n{color:var(--acc);font-size:13px;white-space:nowrap}
 .cg{display:grid;gap:6px}
 .chrow{display:flex;align-items:center;justify-content:space-between;gap:6px 12px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
@@ -114,6 +119,24 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 #chartBody.nor .cc span,#chartBody.nor .cc small{visibility:hidden}
 .hide{display:none!important}
 .cc{cursor:pointer;-webkit-tap-highlight-color:transparent}.cc:active{transform:scale(.96)}.cn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px;line-height:1.5;color:var(--mute)}.cn p{margin:4px 0}
+.ctabs{flex-wrap:wrap}.ctabs button{flex:1 1 auto;font-size:13px;padding:8px 6px}
+#chartBody.dict .cc b{font-size:20px}
+.vb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.vb h4{margin:0 0 4px;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.vb h4 small{font-size:12px;color:var(--mute);font-weight:400;text-align:right}
+.vr{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px;-webkit-tap-highlight-color:transparent}
+.vr i{font-style:normal;color:var(--mute);font-size:12px;flex:0 0 36%}
+.vr span{text-align:right}.vr em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+#chartBody.nor .vr em,#chartBody.nor .vr i{visibility:hidden}
+.vh{display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vh b{font-size:18px;font-weight:500}.vh em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.vh .rt{display:flex;align-items:center;gap:8px;text-align:right}.vh small{font-size:12px;color:var(--mute)}
+.vh .ar{font-size:11px;color:var(--mute);transition:transform .15s}.vb.open .vh .ar{transform:rotate(180deg)}
+.vs{display:flex;gap:6px;margin-top:6px}
+.vs>div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vs i{display:block;font-style:normal;font-size:11px;color:var(--mute)}.vs b{font-size:15px;font-weight:500}.vs em{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.vd{display:none;margin-top:6px}.vb.open .vd{display:block}.vb.open .vs{display:none}
+#chartBody.nor .vs em,#chartBody.nor .vs i,#chartBody.nor .vh em,#chartBody.nor .vh small{visibility:hidden}
 .cc.nosnd{cursor:default}.cc.nosnd:active{transform:none}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .choices button{padding:18px 8px;font-size:20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:62px;word-break:break-word}
@@ -145,17 +168,33 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-inde
 button{touch-action:manipulation}
 .mbtn.on{outline:3px solid var(--acc);outline-offset:-3px}
 @keyframes bellp{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.seg{display:flex;gap:6px;margin:6px 0 12px}.seg button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.vgl{font-size:13px;color:var(--mute);margin-top:8px}
+.vq{text-align:center;margin:10px 0}.vq b{display:block;font-size:38px;font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.3}.vq small{color:var(--mute);font-size:14px}
+.vo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.vo.c3{grid-template-columns:1fr 1fr 1fr}
+.vo button,.vbk{padding:14px 6px;font-size:17px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+.vo button.ok,.vbk.ok{background:var(--ok);border-color:var(--ok);color:#fff}.vo button.bad,.vbk.bad{background:var(--acc);border-color:var(--acc);color:#fff}
+.vfall{position:relative;height:200px;border:2px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin:8px 0}
+.vcard{position:absolute;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:24px;white-space:nowrap;text-align:center}.vcard small{display:block;font-size:12px;color:var(--mute)}
+.vmem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.vmem button{height:72px;font-size:18px;border-radius:12px;border:1px solid var(--line);background:var(--acc);color:#fff}.vmem button.up{background:var(--card);color:var(--ink)}.vmem button.te.up{border-color:#2f7dd1}.vmem button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.atc{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0}.atc b{display:block}.atc span{color:var(--mute);font-size:14px;line-height:1.4}
+.vo.one{grid-template-columns:1fr}.vo.one button{text-align:left;font-size:14px;line-height:1.35}
+.fcard{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;margin-top:10px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-size:22px;font-weight:600;cursor:pointer}.fcard small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:6px}
+.ttl{padding:6px 0}.swz{touch-action:pan-y;user-select:none;-webkit-user-select:none}h1.swz{cursor:grab}
+.swR{animation:swR .25s}.swL{animation:swL .25s}@keyframes swR{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}@keyframes swL{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 <main>
 
 <section class="screen" id="sHome">
-  <h1 style="display:flex;align-items:center;justify-content:space-between;gap:8px">Japanese Dojo <button id="bellBtn" aria-label="What's new" style="position:relative;background:none;border:0;padding:2px 6px;font-size:22px;line-height:1;cursor:pointer">🔔<span id="bellDot" class="hide" style="position:absolute;top:-1px;right:0;width:13px;height:13px;border-radius:50%;background:#e02020;border:2px solid var(--bg,#fff);animation:bellp 1.6s infinite"></span></button></h1>
+  <h1 id="ttlJ" class="ttl" style="display:flex;align-items:center;justify-content:space-between;gap:8px">Japanese Dojo <button id="bellBtn" aria-label="What's new" style="position:relative;background:none;border:0;padding:2px 6px;font-size:22px;line-height:1;cursor:pointer">🔔<span id="bellDot" class="hide" style="position:absolute;top:-1px;right:0;width:13px;height:13px;border-radius:50%;background:#e02020;border:2px solid var(--bg,#fff);animation:bellp 1.6s infinite"></span></button></h1>
   <p class="sub">Learn Japanese: read, write and speak. What do you want to practice?</p>
+  <p class="sub" style="margin:-8px 0 12px;font-size:12px">Tip: swipe the title “Japanese Dojo” to the left for Automotive.</p>
   <div class="menu">
     <div class="ch chrow"><span>Chart</span></div>
     <button class="mbtn" id="chartBtn"><span class="big">表</span><span>Character Chart<small>Kana, kanji and words · tap to hear</small></span></button>
+    <button class="mbtn" id="dictBtn"><span class="big">辞</span><span>Dictionary<small>Numbers, dates, verbs and words from the chart</small></span></button>
     <div class="ch chrow"><span>Writing Practice</span></div>
     <button class="mbtn" id="waBtn"><span class="big">か</span><span>Writing Alphabets<small>Write one character at a time</small></span></button>
     <button class="mbtn" id="wwBtn"><span class="big">ねこ</span><span>Writing Words<small>Romaji → kana: draw the whole word</small></span></button>
@@ -163,11 +202,65 @@ button{touch-action:manipulation}
     <button class="mbtn" id="fcBtn"><span class="big">④</span><span>Flash &amp; Choose<small>See a character, pick the answer from 4</small></span></button>
     <button class="mbtn" id="gcBtn"><span class="big">し</span><span>Guess the Character<small>See a character, type its romaji</small></span></button>
     <button class="mbtn" id="gtBtn"><span class="big">?</span><span>Guess the Word<small>Type the English meaning or the romaji</small></span></button>
+    <button class="mbtn" id="rmBtn"><span class="big">🔁</span><span>Review Missed<small id="rmSub"></small></span></button>
+    <div class="ch chrow"><span>Verb Practice</span></div>
+    <button class="mbtn" id="vgBtn"><span class="big">動</span><span>Verb Games<small>Groups, て-form, conjugation · hiragana or romaji</small></span></button>
     <div class="ch chrow"><span>Exam</span></div>
     <button class="mbtn" id="wtBtn"><span class="big">筆</span><span>Written Test<small>Mock test: write kana, words and meanings from romaji</small></span></button>
     <button class="mbtn hide" id="instBtn"><span class="big">📲</span><span>Install app<small>Add to your device and use it offline</small></span></button>
     <p class="sub hide" id="instNote" style="text-align:center;margin:6px 0"></p>
   </div>
+</section>
+
+<section class="screen hide" id="sVG">
+  <button class="back" data-back>← Back</button>
+  <h1>Verb Games</h1>
+  <p class="sub">Learn verb groups, ます forms and the て-form.</p>
+  <div class="vgl">Show verbs as</div>
+  <div class="seg" id="vgFmt"><button data-f="hira">ひらがな</button><button data-f="romaji">Romaji</button></div>
+  <div class="vgl">Verbs to include</div>
+  <div class="seg" id="vgGrp"><button data-g="1">Group 1</button><button data-g="2">Group 2</button><button data-g="3">Group 3</button></div>
+  <div class="menu" style="margin-top:12px">
+    <button class="mbtn" data-game="group"><span class="big">1 2 3</span><span>Group Sort<small>Pick Group 1, 2 or 3 and see why</small></span></button>
+    <button class="mbtn" data-game="te"><span class="big">て</span><span>て-form Pick<small>Choose the right て-form from 4</small></span></button>
+    <button class="mbtn" data-game="conj"><span class="big">✎</span><span>Conjugation Typing<small>Type the form you are asked for</small></span></button>
+    <button class="mbtn" data-game="sort"><span class="big">⏱</span><span>Sorting Game<small>Tap the group before the verb drops · combo</small></span></button>
+    <button class="mbtn" data-game="mem"><span class="big">🃏</span><span>Memory Pairs<small>Match dictionary form with て-form</small></span></button>
+    <button class="mbtn" data-game="fill"><span class="big">（　）</span><span>Fill-in Sentences<small>Use the right verb form in context</small></span></button>
+    <button class="mbtn" data-game="rev"><span class="big">🔁</span><span>Review Mistakes<small id="vgRev"></small></span></button>
+  </div>
+</section>
+
+<section class="screen hide" id="sVP">
+  <button class="back" data-back>← Back</button>
+  <div class="top"><h1 id="vgTitle" style="margin:0;font-size:20px"></h1><span class="score" id="vgScore"></span></div>
+  <div id="vgBody"></div>
+</section>
+
+<section class="screen hide" id="sAuto">
+  <h1 id="ttlA" class="ttl">Automotive</h1>
+  <p class="sub">How cars work: parts, fluids, warning lights and EVs.</p>
+  <p class="sub" style="margin:-8px 0 12px;font-size:12px">Tip: swipe the title “Automotive” to the right to go back to Japanese Dojo.</p>
+  <div class="menu">
+    <div class="ch chrow"><span>Learn</span></div>
+    <button class="mbtn" id="alBtn"><span class="big">🔧</span><span>Glossary<small>51 terms in 8 groups, with plain-English meanings</small></span></button>
+    <div class="ch chrow"><span>Practice</span></div>
+    <button class="mbtn" data-auto="quiz"><span class="big">④</span><span>Quiz<small>Match terms and meanings, pick from 4</small></span></button>
+    <button class="mbtn" data-auto="flash"><span class="big">🗂</span><span>Flashcards<small>Flip the card, mark Got it or Again</small></span></button>
+    <button class="mbtn" data-auto="rev"><span class="big">🔁</span><span>Review Missed<small id="aRev"></small></span></button>
+  </div>
+</section>
+
+<section class="screen hide" id="sAL">
+  <button class="back" data-back>← Back</button>
+  <h1>Automotive Glossary</h1>
+  <div id="alBody"></div>
+</section>
+
+<section class="screen hide" id="sAP">
+  <button class="back" data-back>← Back</button>
+  <div class="top"><h1 id="apTitle" style="margin:0;font-size:20px"></h1><span class="score" id="apScore"></span></div>
+  <div id="apBody"></div>
 </section>
 
 <section class="screen hide" id="sNew">
@@ -254,10 +347,26 @@ button{touch-action:manipulation}
   <div id="tlist"></div>
 </section>
 
+<section class="screen hide" id="sRM">
+  <button class="back" data-back>← Back</button>
+  <h1>Review Missed</h1>
+  <p class="sub" id="rmInfo"></p>
+  <div class="menu" id="rmModes">
+    <button class="mbtn" data-rv="choice"><span class="big">④</span><span>Flash &amp; Choose<small>Pick the answer from 4</small></span></button>
+    <button class="mbtn" data-rv="guess"><span class="big">し</span><span>Type the answer<small>Type the romaji of what you see</small></span></button>
+    <button class="mbtn" data-rv="word"><span class="big">か</span><span>Write it<small>See the romaji, draw the character or word</small></span></button>
+  </div>
+  <div class="ch">Your missed list</div>
+  <div id="rmList"></div>
+  <div class="row"><button id="rmClear">Clear list</button></div>
+</section>
+
 <section class="screen hide" id="sChart">
   <button class="back" data-back>← Back</button>
-  <h1>Character Chart</h1>
-  <div class="ctabs"><button data-ct="hira">ひらがな</button><button data-ct="kata">カタカナ</button><button data-ct="kanji">漢字</button><button data-ct="vocab">Words</button></div>
+  <h1 id="chTitle">Character Chart</h1>
+  <div class="ctabs" id="ctabs"><button data-ct="hira">ひらがな</button><button data-ct="kata">カタカナ</button><button data-ct="kanji">漢字</button></div>
+  <div class="ctabs hide" id="dtabs"><button data-dt="words">Words</button><button data-dt="num">Numbers</button><button data-dt="date">Dates</button><button data-dt="verb">Verbs</button></div>
+  <div class="ctabs hide" id="vtabs"><button data-vg="1">Group 1</button><button data-vg="2">Group 2</button><button data-vg="3">Group 3</button></div>
   <label class="opt" style="justify-content:flex-start;margin:0 0 4px"><input type="checkbox" id="hideRo"> Hide romaji / meaning (self-test)</label>
   <label class="opt" style="justify-content:flex-start;margin:0 0 4px"><input type="checkbox" id="snd" checked> 🔊 Tap a character to hear it <small style="opacity:.7">(off = tap to see stroke order)</small></label>
   <div class="sub" id="sndNote" style="font-size:12px;margin:0 0 6px"></div>
@@ -468,7 +577,7 @@ var sample=null,busy=false,scored=false,lastOK=false;
 var stack=[],scr="sHome",chT=0,chAns=false;
 function $(i){return document.getElementById(i)}
 var cv=$("cv"),ctx=cv.getContext("2d"),ghost=$("ghost"),trace=$("trace"),pad=$("pad");
-var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart","sWT","sWS","sWR","sWL","sScr","sNew"];
+var SCREENS=["sHome","sSel","sMode","sDir","sCount","sResult","sDrill","sChart","sWT","sWS","sWR","sWL","sScr","sNew","sRM"];
 function show(id){SCREENS.forEach(function(s){$(s).classList.toggle("hide",s!==id)});scr=id}
 function go(id){stack.push(scr);show(id)}
 function back(){clearTimeout(chT);chT=0;show(stack.pop()||"sHome")}
@@ -527,6 +636,7 @@ function poolFor(al){
 function pool(){return(!isAl()&&wlPick())?wlPool():poolFor(isAl())}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function buildQueue(n){
+  if(rvOn)return rvQueue(n);
   var q=[];
   while(q.length<n){
     var b=shuffle(pool().slice()),l=q[q.length-1];
@@ -586,12 +696,12 @@ function afterSel(){
   mode=pm;afterMode();
 }
 $("selGo").onclick=function(){if(!$("selGo").disabled)afterSel()};
-function listFlow(m){gtw=true;multi=true;msel=false;baseSc="hira";scList=["hira","kata","kanji"];script="hira";mode=m;wlSeen=false;renderWL();go("sWL")}
+function listFlow(m){rvOn=false;gtw=true;multi=true;msel=false;baseSc="hira";scList=["hira","kata","kanji"];script="hira";mode=m;wlSeen=false;renderWL();go("sWL")}
 var SCRSEL={};
 function scrUpd(){document.querySelectorAll("#sScr [data-s]").forEach(function(x){x.classList.toggle("on",!!SCRSEL[x.dataset.s])});$("scrRow").classList.toggle("hide",!$("scrMixCb").checked);$("scrGo").disabled=!["hira","kata","kanji"].some(function(k){return SCRSEL[k]})}
 $("scrMixCb").onchange=function(){SCRSEL={};scrUpd()};
 $("scrGo").onclick=function(){var l=["hira","kata","kanji"].filter(function(k){return SCRSEL[k]});if(!l.length)return;multi=l.length>1;msel=l.length===1;baseSc=l[0];scList=l;script=baseSc;renderSel();go("sSel")};
-function scrFlow(m,t){gtw=false;pm=m;SCRSEL={};$("scrMixCb").checked=false;scrUpd();$("scrSub").textContent=t;go("sScr")}
+function scrFlow(m,t){rvOn=false;gtw=false;pm=m;SCRSEL={};$("scrMixCb").checked=false;scrUpd();$("scrSub").textContent=t;go("sScr")}
 $("waBtn").onclick=function(){scrFlow("alpha","Writing Alphabets")};
 $("fcBtn").onclick=function(){scrFlow("choice","Flash & Choose")};
 $("gcBtn").onclick=function(){scrFlow("guess","Guess the Character")};
@@ -657,7 +767,7 @@ document.querySelectorAll("[data-back]").forEach(function(b){b.onclick=back});
 document.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){var v=b.dataset.n;start(v==="all"?pool().length:parseInt(v,10))}});
 $("custBtn").onclick=function(){$("custRow").classList.toggle("hide");$("cNum").focus()};
 $("cGo").onclick=function(){var v=parseInt($("cNum").value,10);if(!v||v<1){$("cNum").focus();return}start(Math.min(v,200))};
-$("again").onclick=function(){start(lastN)};
+$("again").onclick=function(){if(rvOn){stack=[];show("sHome");rmOpen();return}start(lastN)};
 $("toMenu").onclick=function(){clearTimeout(chT);chT=0;stack=[];show("sHome")};
 
 /* ---------- drawing ---------- */
@@ -703,7 +813,7 @@ function setBadge(){
 }
 function renderChoice(){
   var kj=script==="kanji",ans=kj?cur.e:cur.r;curAns=ans;chAns=false;
-  var P=shuffle(pool().filter(function(x){return (x.sc==="kanji")===kj})),seen={},opts=[ans];seen[ans]=1;
+  var P=shuffle((rvOn?rvDist(cur.k.length>1,kj):pool()).filter(function(x){return (x.sc==="kanji")===kj})),seen={},opts=[ans];seen[ans]=1;
   for(var i=0;i<P.length&&opts.length<4;i++){var t=kj?P[i].e:P[i].r;if(!seen[t]){seen[t]=1;opts.push(t)}}
   shuffle(opts);
   $("plabel").textContent=kj?"What does this kanji mean?":"Which sound is this?";setBadge();
@@ -739,11 +849,11 @@ function next(keep){
   pad.classList.toggle("wide",mode!=="alpha"||cur.k.length>1);size();
   var d=mode==="alpha"?"alpha":mode==="guess"?"gc":wdir,label,main,sub="",jp=false;
   if(d==="alpha"){var kj=script==="kanji";label=multi?"Write the "+snameOf(cur.sc).toLowerCase()+(kj?"":" character")+" for:":"Write the character for:";main=kj?cur.e:cur.r;sub=kj?"reading: "+cur.r:"";curAns=cur.k;curKind="kana"}
-  else if(d==="gc"){label=cur.sc==="kanji"?"Type the reading (romaji) of this kanji:":"Type the romaji of this character:";main=cur.k;curAns=cur.r;curKind="rom";jp=true}
+  else if(d==="gc"){label=cur.sc==="kanji"?"Type the reading (romaji) of this kanji:":cur.k.length>1?"Type the romaji of this word:":"Type the romaji of this character:";main=cur.k;curAns=cur.r;curKind="rom";jp=true}
   else if(d==="re"){label="Type the English meaning of:";main=cur.r;curAns=cur.e;curKind="en"}
   else if(d==="ke"){label="Type the English meaning of:";main=cur.k;curAns=cur.e;curKind="en";jp=true}
   else if(d==="kr"){label="Type this in romaji:";main=cur.k;curAns=cur.r;curKind="rom";jp=true}
-  else{label="Draw this word in "+snameOf(cur.sc).toLowerCase()+":";main=cur.r;sub=cur.e;curAns=cur.k;curKind="kana"}
+  else{label=(rvOn&&cur.k.length===1?"Draw this character in ":"Draw this word in ")+snameOf(cur.sc).toLowerCase()+":";main=cur.r;sub=cur.e;curAns=cur.k;curKind="kana"}
   $("plabel").textContent=label;setBadge();$("pmain").textContent=main;$("psub").textContent=sub;
   $("pmain").className=jp?"jp":"";
   $("pmain").style.fontSize=d==="gc"?(cur.k.length>1?"56px":"84px"):d==="alpha"?"44px":(jp?"40px":"30px");
@@ -760,7 +870,7 @@ function next(keep){
 function score(){$("score").textContent=total+" / "+N+" · ✓ "+right}
 function showResult(){
   $("resText").textContent=right+" / "+total;
-  $("resSub").textContent=total?Math.round(right/total*100)+"% correct":"";
+  $("resSub").textContent=(total?Math.round(right/total*100)+"% correct":"")+(rvOn?" · "+Object.keys(MISS).length+" still to review":"");
   var sum=times.reduce(function(a,x){return a+x.ms},0),n=times.length;
   $("timeSum").textContent=n?"⏱️ Total "+tFmt(sum)+" · Average "+tFmt(sum/n)+" per item":"";
   sortSlow=false;$("sortT").textContent="Sort: slowest first";renderTimes();
@@ -859,7 +969,8 @@ function allCands(){
   var o=[],s0=setId;
   if(mode==="alpha"){setId="full";aList().forEach(function(x){o.push(x.k)});setId=s0;
     if(script==="kanji")Object.keys(WORDS.kanji).forEach(function(k){WORDS.kanji[k].forEach(function(w){if(w[0].length===1)o.push(w[0])})})}
-  else bank(script).forEach(function(w){o.push(w[0])});
+  else{bank(script).forEach(function(w){o.push(w[0])});
+    if(rvOn)kanaSet(script,"full").forEach(function(x){o.push(x.k)})}
   return o;
 }
 function judge(u){
@@ -994,23 +1105,151 @@ $("snd").checked=SND;
 $("snd").onchange=function(){SND=this.checked;try{localStorage.setItem("snd",SND?"1":"0")}catch(e){}if(!SND&&window.speechSynthesis)speechSynthesis.cancel()};
 var EXT="イェ ye|ウィ wi|ウェ we|ウォ wo|ヴァ va|ヴィ vi|ヴ vu|ヴェ ve|ヴォ vo|クァ kwa|クィ kwi|クェ kwe|クォ kwo|グァ gwa|ツァ tsa|ツィ tsi|ツェ tse|ツォ tso|シェ she|ジェ je|チェ che|スィ si|ズィ zi|ティ ti|トゥ tu|ディ di|ドゥ du|テュ tyu|デュ dyu|ファ fa|フィ fi|フェ fe|フォ fo|フュ fyu".split("|").map(function(x){x=x.split(" ");return{k:x[0],r:x[1]}});
 function wl(a){return a.map(function(w){return{k:w[0],r:w[1],e:w[2]}})}
+
+/* ---------- dictionary: numbers, dates, verbs ---------- */
+var KRM={};"あ a い i う u え e お o か ka き ki く ku け ke こ ko さ sa し shi す su せ se そ so た ta ち chi つ tsu て te と to な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho ま ma み mi む mu め me も mo や ya ゆ yu よ yo ら ra り ri る ru れ re ろ ro わ wa を o ん n が ga ぎ gi ぐ gu げ ge ご go ざ za じ ji ず zu ぜ ze ぞ zo だ da ぢ ji づ zu で de ど do ば ba び bi ぶ bu べ be ぼ bo ぱ pa ぴ pi ぷ pu ぺ pe ぽ po".split(" ").forEach(function(x,i,a){if(i%2===0)KRM[x]=a[i+1]});
+function k2r(s){
+  var o="",i,c,n,r,v,dbl=false;
+  for(i=0;i<s.length;i++){
+    c=s.charAt(i);
+    if(c==="っ"){dbl=true;continue}
+    r=KRM[c];if(r===undefined){o+=c;continue}
+    n=s.charAt(i+1);
+    if(n==="ゃ"||n==="ゅ"||n==="ょ"){v=n==="ゃ"?"a":n==="ゅ"?"u":"o";r=/^(sh|ch|j)i$/.test(r)?r.slice(0,-1)+v:r.slice(0,-1)+"y"+v;i++}
+    if(dbl){r=(r.charAt(0)==="c"?"t":r.charAt(0))+r;dbl=false}
+    o+=r;
+  }
+  return o;
+}
+function dl(a){return a.map(function(w){return{k:w[0],r:k2r(w[0]).replace(/\|/g,""),e:w[1]}})}
+/* numbers: [kana, number, optional note]; * = special sound change */
+var NUM1=[["いち","1"],["に","2"],["さん","3"],["よん","4","also し"],["ご","5"],["ろく","6"],["なな","7","also しち"],["はち","8"],["きゅう","9","also く"],["じゅう","10"]];
+var NUM10=[["にじゅう","20"],["さんじゅう","30"],["よんじゅう","40"],["ごじゅう","50"],["ろくじゅう","60"],["ななじゅう","70"],["はちじゅう","80"],["きゅうじゅう","90"]];
+var NUM100=[["ひゃく","100"],["にひゃく","200"],["さんびゃく","300 ★","not sanhyaku"],["よんひゃく","400"],["ごひゃく","500"],["ろっぴゃく","600 ★","not rokuhyaku"],["ななひゃく","700"],["はっぴゃく","800 ★","not hachihyaku"],["きゅうひゃく","900"]];
+var NUM1000=[["せん","1,000"],["にせん","2,000"],["さんぜん","3,000 ★","not sansen"],["よんせん","4,000"],["ごせん","5,000"],["ろくせん","6,000"],["ななせん","7,000"],["はっせん","8,000 ★","not hachisen"],["きゅうせん","9,000"],["いちまん","10,000"],["じゅうまん","100,000"],["ひゃくまん","1,000,000"]];
+function nl(a){return a.map(function(w){return{k:w[0],r:k2r(w[0]),e:w[1]+(w[2]?" · "+w[2]:"")}})}
+var DAYS=["ついたち","ふつか","みっか","よっか","いつか","むいか","なのか","ようか","ここのか","とおか","じゅういちにち","じゅうににち","じゅうさんにち","じゅうよっか","じゅうごにち","じゅうろくにち","じゅうしちにち","じゅうはちにち","じゅうくにち","はつか","にじゅういちにち","にじゅうににち","にじゅうさんにち","にじゅうよっか","にじゅうごにち","にじゅうろくにち","にじゅうしちにち","にじゅうはちにち","にじゅうくにち","さんじゅうにち","さんじゅういちにち"];
+var MONTHS=["いちがつ","にがつ","さんがつ","しがつ","ごがつ","ろくがつ","しちがつ","はちがつ","くがつ","じゅうがつ","じゅういちがつ","じゅうにがつ"];
+var DSP={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,14:1,20:1,24:1};
+/* verbs: [dictionary form, group, meaning, kanji] */
+var VERBS={
+1:[["いく",1,"go","行く"],["のむ",1,"drink","飲む"],["かく",1,"write","書く"],["きく",1,"listen / ask","聞く"],["はなす",1,"speak","話す"],["よむ",1,"read","読む"],["かう",1,"buy","買う"],["まつ",1,"wait","待つ"],["あそぶ",1,"play","遊ぶ"],["のる",1,"ride","乗る"],["かえる",1,"go home / return","帰る"],["はいる",1,"enter","入る"],["あう",1,"meet","会う"],["すわる",1,"sit","座る"],["およぐ",1,"swim","泳ぐ"],["あるく",1,"walk","歩く"],["つかう",1,"use","使う"],["はたらく",1,"work","働く"],["やすむ",1,"rest / be absent","休む"],["わかる",1,"understand","分かる"],["もつ",1,"hold","持つ"],["すむ",1,"live (reside)","住む"],["うたう",1,"sing","歌う"],["あらう",1,"wash","洗う"],["うる",1,"sell","売る"],["とぶ",1,"fly / jump","飛ぶ"],["しぬ",1,"die","死ぬ"],["かす",1,"lend","貸す"],["だす",1,"take out / send","出す"],["けす",1,"turn off / erase","消す"],["いそぐ",1,"hurry","急ぐ"],["よぶ",1,"call (someone)","呼ぶ"],["とる",1,"take","取る"],["きる",1,"cut","切る"],["しる",1,"know (しっています)","知る"],["はしる",1,"run","走る"],["ある",1,"exist (things)","ある"]],
+2:[["たべる",2,"eat","食べる"],["みる",2,"see / watch","見る"],["ねる",2,"sleep","寝る"],["おきる",2,"wake up","起きる"],["あける",2,"open","開ける"],["しめる",2,"close","閉める"],["おしえる",2,"teach / tell","教える"],["あびる",2,"take a shower","浴びる"],["でる",2,"go out / leave","出る"],["おぼえる",2,"memorize","覚える"],["いる",2,"be (people / animals)","居る"],["きる",2,"wear (top)","着る"],["かりる",2,"borrow","借りる"],["わすれる",2,"forget","忘れる"],["おりる",2,"get off","降りる"],["はじめる",2,"begin","始める"],["みせる",2,"show","見せる"],["かける",2,"hang / make (a call)","掛ける"],["つける",2,"turn on","付ける"],["やめる",2,"quit / stop","辞める"],["つかれる",2,"get tired","疲れる"],["しらべる",2,"look up / investigate","調べる"],["こたえる",2,"answer","答える"],["かんがえる",2,"think","考える"]],
+3:[["くる",3,"come","来る"],["する",3,"do","する"],["べんきょうする",3,"study","勉強する"],["さんぽする",3,"take a walk","散歩する"],["りょこうする",3,"travel","旅行する"],["そうじする",3,"clean","掃除する"],["かいものする",3,"go shopping","買い物する"],["せんたくする",3,"do laundry","洗濯する"],["けっこんする",3,"marry","結婚する"],["でんわする",3,"phone","電話する"]]};
+var VIM={"う":"い","つ":"ち","る":"り","む":"み","ぶ":"び","ぬ":"に","く":"き","ぐ":"ぎ","す":"し"};
+function vConj(v){
+  var d=v[0],g=v[1],last=d.slice(-1),base=d.slice(0,-1),st,te;
+  if(g===3){st=d.slice(-2)==="くる"?d.slice(0,-2)+"き":d.slice(0,-2)+"し";te=st+"て"}
+  else if(g===2){st=base;te=base+"て"}
+  else{
+    st=base+VIM[last];
+    if(d==="いく")te="いって";
+    else if("うつる".indexOf(last)>-1)te=base+"って";
+    else if("むぶぬ".indexOf(last)>-1)te=base+"んで";
+    else if(last==="く")te=base+"いて";
+    else if(last==="ぐ")te=base+"いで";
+    else te=base+"して";
+  }
+  return[["ます","present / future",st+"ます"],["ません","negative",st+"ません"],["ました","past",st+"ました"],["ませんでした","past negative",st+"ませんでした"],["て-form","te form",te]];
+}
+function cVerbs(list){
+  var host=cTgt();
+  list.forEach(function(v){
+    var card=document.createElement("div"),h=document.createElement("div"),t=document.createElement("span"),sm=document.createElement("small"),ar=document.createElement("span");
+    card.className="vb";h.className="vh";h.setAttribute("role","button");h.tabIndex=0;
+    var b=document.createElement("b");b.textContent=v[0]+(v[3]&&v[3]!==v[0]?"（"+v[3]+"）":"");t.appendChild(b);
+    var ro=document.createElement("em");ro.textContent=k2r(v[0]);t.appendChild(ro);
+    sm.textContent=v[2];ar.className="ar";ar.textContent="▼";
+    var rt=document.createElement("span");rt.className="rt";rt.appendChild(sm);rt.appendChild(ar);
+    h.appendChild(t);h.appendChild(rt);card.appendChild(h);
+    var f=vConj(v),sum=document.createElement("div"),det=document.createElement("div");
+    sum.className="vs";det.className="vd";
+    function chip(lab,form){
+      var c=document.createElement("div"),l=document.createElement("i"),x=document.createElement("b"),em=document.createElement("em");
+      l.textContent=lab;x.textContent=form;em.textContent=k2r(form);c.appendChild(l);c.appendChild(x);c.appendChild(em);
+      c.onclick=function(e){e.stopPropagation();speak(form)};sum.appendChild(c);
+    }
+    chip("ます masu",f[0][2]);chip("て te",f[4][2]);
+    f.forEach(function(x){
+      var r=document.createElement("div"),l=document.createElement("i"),sp=document.createElement("span"),em=document.createElement("em");
+      r.className="vr";l.textContent=x[0]+" · "+x[1];
+      sp.appendChild(document.createTextNode(x[2]));em.textContent=k2r(x[2]);sp.appendChild(em);
+      r.appendChild(l);r.appendChild(sp);r.onclick=function(){speak(x[2])};det.appendChild(r);
+    });
+    function tog(){card.classList.toggle("open");h.setAttribute("aria-expanded",card.classList.contains("open")?"true":"false")}
+    h.onclick=tog;h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();tog()}};
+    h.setAttribute("aria-expanded","false");
+    card.appendChild(sum);card.appendChild(det);host.appendChild(card);
+  });
+  if(cCntEl){cCntEl.textContent=list.length;if(cGCnt){cGN+=list.length;cGCnt.textContent=cGN}}
+}
+var dictMode=false,dictTab="words",verbGrp=1;
+function renderDictPart(t){
+  if(t==="num"){
+    cSec("Basic 1–10");cGrid(nl(NUM1),3);
+    cNote("4 = yon or shi, 7 = nana or shichi, 9 = kyuu or ku. Use yon, nana and kyuu for most things.");
+    cSec("Tens 20–90");cGrid(nl(NUM10),3);
+    cSec("Hundreds (★ = sound changes)");cGrid(nl(NUM100),3);
+    cNote("★ Special: 300 = sanbyaku, 600 = roppyaku, 800 = happyaku.\nThe word is hyaku (not hakyu). It turns into byaku or pyaku after some numbers.");
+    cSec("Thousands and more (★ = sound changes)");cGrid(nl(NUM1000),3);
+    cNote("★ Special: 3,000 = sanzen, 8,000 = hassen.\n1,000 is just sen (issen is also fine). 10,000 is ichiman: Japanese counts in groups of 10,000.");
+  }else if(t==="date"){
+    cSec("Months (〜月 gatsu)");
+    cGrid(MONTHS.map(function(m,i){return{k:m,r:k2r(m),e:(i+1)+"月"+((i===3||i===6||i===8)?" · special":"")}}),2);
+    cNote("Just number + がつ. Watch 4 = しがつ shigatsu, 7 = しちがつ shichigatsu, 9 = くがつ kugatsu.");
+    cSec("Days of the month 1–31 (〜日)");
+    cGrid(DAYS.map(function(m,i){return{k:m,r:k2r(m),e:(i+1)+"日"+(DSP[i+1]?" · special":"")}}),2);
+    cNote("1–10, 14, 20 and 24 have their own readings (ついたち, ふつか, みっか, はつか…). From 11 on, most are number + にち. 17 = しち, 19 = く.");
+  }else if(t==="verb"){
+    var g=verbGrp;
+    if(g===1){
+      cNote("Group 1 (I-line): the sound before ます ends in the い line, like いきます ikimasu, のみます nomimasu, かきます kakimasu.\nて-form (te form) depends on that sound:\nき ki → いて ite (かきます kakimasu → かいて kaite)\nぎ gi → いで ide (およぎます oyogimasu → およいで oyoide)\nい i・ち chi・り ri → って tte (かいます kaimasu → かって katte, まちます machimasu → まって matte, のります norimasu → のって notte)\nみ mi・び bi・に ni → んで nde (のみます nomimasu → のんで nonde, あそびます asobimasu → あそんで asonde, しにます shinimasu → しんで shinde)\nし shi → して shite (はなします hanashimasu → はなして hanashite)\nException: いきます ikimasu → いって itte (not いいて).");
+      var B=[["き ki → いて ite",["き"]],["ぎ gi → いで ide",["ぎ"]],["い i・ち chi・り ri → って tte",["い","ち","り"]],["み mi・び bi・に ni → んで nde",["み","び","に"]],["し shi → して shite",["し"]]],ex=[];
+      B.forEach(function(b){
+        var l=VERBS[1].filter(function(v){var c=vConj(v)[0][2].slice(-3,-2);return v[0]!=="いく"&&b[1].indexOf(c)>-1});
+        if(l.length){cSec("Group 1 · "+b[0]);cVerbs(l)}
+      });
+      cSec("Group 1 · Exception: いく iku → いって itte");cVerbs(VERBS[1].filter(function(v){return v[0]==="いく"}));
+    }else if(g===2){
+      cNote("Group 2 (E-line): drop ます and add て, like たべます tabemasu → たべて tabete, ねます nemasu → ねて nete. Most end in え e, like たべます tabemasu, ねます nemasu, あけます akemasu. A few end in い i, like みます mimasu, おきます okimasu, あびます abimasu.\nTo get ます from the dictionary form, drop る ru: たべる taberu → たべます tabemasu.");
+      var iL="いきしちにひみりぎじび",lst=VERBS[2];
+      cSec("Group 2 · E-line: え e + ます → て te (たべます tabemasu → たべて tabete)");cVerbs(lst.filter(function(v){return iL.indexOf(vConj(v)[0][2].slice(-3,-2))<0}));
+      cSec("Group 2 · I-line: い i + ます → て te (みます mimasu → みて mite)");cVerbs(lst.filter(function(v){return iL.indexOf(vConj(v)[0][2].slice(-3,-2))>-1}));
+    }else{
+      cNote("Group 3 (irregular): only a few.\nきます kimasu (come) → きて kite\nします shimasu (do) → して shite\nnoun + します → noun + して, like べんきょうします benkyou shimasu → べんきょうして benkyou shite.");
+      cSec("Group 3 · くる kuru → きます kimasu → きて kite");cVerbs(VERBS[3].filter(function(v){return v[0]==="くる"}));
+      cSec("Group 3 · する suru → します shimasu → して shite");cVerbs(VERBS[3].filter(function(v){return v[0]==="する"}));
+      cSec("Group 3 · noun + する → noun + して");cVerbs(VERBS[3].filter(function(v){return v[0]!=="くる"&&v[0]!=="する"}));
+    }
+    cNote("ます masu = present / future, ません masen = negative, ました mashita = past, ませんでした masen deshita = past negative. Tap any form to hear it.\nCareful: きる kiru 切る (cut) is Group 1, きる kiru 着る (wear) is Group 2. しる shiru (know) is mostly used as しっています shitte imasu / しりません shirimasen.");
+  }
+}
+function renderVocab(){
+  var H=WORDS.hira,K=WORDS.kanji,ks={};K.starter.forEach(function(w){ks[w[0]]=1});
+  cGrp("Hiragana");
+  cSec("Starter");cGrid(wl(H.starter),2);
+  ["d1","d2","d3","d4","d5"].forEach(function(d,i){cSec("Day "+(i+1));cGrid(wl(H[d]),2)});
+  cGrp("Katakana");
+  cSec("Starter");cGrid(wl(WORDS.kata.starter),2);cSec("Day 10");cGrid(wl(WORDS.kata.d10),2);
+  cGrp("Kanji");
+  cSec("Starter");cGrid(wl(K.starter),2);
+  cSec("N5");cGrid(wl(K.days.filter(function(w){return !ks[w[0]]})),2);
+  cSec("N4");cGrid(wl(K.n4),2);
+}
 function renderChart(){
   $("chartTip").classList.add("hide");$("chartBody").textContent="";cBody=null;cCntEl=null;cGB=null;cGT="";cGCnt=null;cGN=0;
   document.querySelectorAll("[data-ct]").forEach(function(b){b.classList.toggle("on",b.dataset.ct===chartTab)});
-  if(chartTab==="kanji"){cSec("Kanji (N5 starter)");cGrid(wl(KJ),3);cSec("Kanji (N4)");cGrid(wl(KJ4),3);return}
-  if(chartTab==="vocab"){
-    var H=WORDS.hira,K=WORDS.kanji,ks={};K.starter.forEach(function(w){ks[w[0]]=1});
-    cGrp("Hiragana");
-    cSec("Starter");cGrid(wl(H.starter),2);
-    ["d1","d2","d3","d4","d5"].forEach(function(d,i){cSec("Day "+(i+1));cGrid(wl(H[d]),2)});
-    cGrp("Katakana");
-    cSec("Starter");cGrid(wl(WORDS.kata.starter),2);cSec("Day 10");cGrid(wl(WORDS.kata.d10),2);
-    cGrp("Kanji");
-    cSec("Starter");cGrid(wl(K.starter),2);
-    cSec("N5");cGrid(wl(K.days.filter(function(w){return !ks[w[0]]})),2);
-    cSec("N4");cGrid(wl(K.n4),2);
+  $("ctabs").classList.toggle("hide",dictMode);$("vtabs").classList.toggle("hide",!(dictMode&&dictTab==="verb"));document.querySelectorAll("[data-vg]").forEach(function(b){b.classList.toggle("on",+b.dataset.vg===verbGrp)});$("dtabs").classList.toggle("hide",!dictMode);
+  $("chTitle").textContent=dictMode?"Dictionary":"Character Chart";
+  $("chartBody").classList.toggle("dict",dictMode&&dictTab!=="words");
+  if(dictMode){
+    chartTab=dictTab==="words"?"vocab":"dict";
+    document.querySelectorAll("[data-dt]").forEach(function(b){b.classList.toggle("on",b.dataset.dt===dictTab)});
+    if(dictTab==="words")renderVocab();else renderDictPart(dictTab);
     return;
   }
+  if(chartTab==="kanji"){cSec("Kanji (N5 starter)");cGrid(wl(KJ),3);cSec("Kanji (N4)");cGrid(wl(KJ4),3);return}
+  if(chartTab==="vocab"){renderVocab();return}
   var kt=chartTab==="kata";
   function cv(k){return kt?toKata(k):k}
   var B=KANA[chartTab].map(function(c,i){return{k:c,r:R[i]}}),cells=[];
@@ -1032,7 +1271,10 @@ function renderChart(){
     cNote("Used mostly for foreign loan sounds that Japanese did not have: ティ ti, ファ fa, ヴ v, ウィ wi.\nWrite the second kana small, like the combinations.");
   }
 }
-$("chartBtn").onclick=function(){renderChart();go("sChart")};
+$("chartBtn").onclick=function(){dictMode=false;if(chartTab==="dict"||chartTab==="vocab")chartTab="hira";renderChart();go("sChart")};
+$("dictBtn").onclick=function(){dictMode=true;renderChart();go("sChart")};
+document.querySelectorAll("[data-vg]").forEach(function(b){b.onclick=function(){verbGrp=+b.dataset.vg;renderChart();window.scrollTo(0,0)}});
+document.querySelectorAll("[data-dt]").forEach(function(b){b.onclick=function(){dictTab=b.dataset.dt;renderChart();window.scrollTo(0,0)}});
 document.querySelectorAll("[data-ct]").forEach(function(b){b.onclick=function(){chartTab=b.dataset.ct;renderChart();window.scrollTo(0,0)}});
 $("hideRo").onchange=function(){$("chartBody").classList.toggle("nor",$("hideRo").checked)};
 
@@ -1042,7 +1284,7 @@ function tFmt(ms){if(ms>=60000)return Math.floor(ms/60000)+"m "+Math.round((ms%6
 function tNow(){return tAcc+(tRun?performance.now()-tStart:0)}
 function tBegin(){tAcc=0;tStart=performance.now();tRun=true}
 function tStop(){if(tRun){tAcc+=performance.now()-tStart;tRun=false}return tAcc}
-function rec(ok){times.push({k:cur.k,r:cur.r,e:cur.e,ms:tDone,ok:ok})}
+function rec(ok){times.push({k:cur.k,r:cur.r,e:cur.e,ms:tDone,ok:ok});missApply(cur,ok)}
 setInterval(function(){if(scr==="sDrill"&&!paused)$("timer").textContent=tFmt(tNow())},100);
 function pause(){if(paused)return;if(chT){clearTimeout(chT);chT=0;$("r3").classList.remove("hide")}wasRun=tRun;tStop();paused=true;$("timer").textContent=tFmt(tAcc);$("pauseOv").classList.remove("hide");$("typed").blur()}
 function resume(){if(!paused)return;paused=false;if(wasRun){tStart=performance.now();tRun=true}$("pauseOv").classList.add("hide");if(!$("tbox").classList.contains("hide")&&!$("r1").classList.contains("hide"))$("typed").focus()}
@@ -1114,6 +1356,7 @@ $("flip").onclick=function(){
   if(!scored)return;
   if(lastOK){right--}else{right++}
   lastOK=!lastOK;score();if(times.length)times[times.length-1].ok=lastOK;
+  if(lastMiss&&lastMiss.key===missKey(cur)){var cc=cur;missUndo();missApply(cc,lastOK)}
   if(curKind==="kana")ghost.className=lastOK?"ghost":"ghost answer";
   say(lastOK?"✓ Marked correct":"✗ Marked wrong",lastOK?"":"Correct answer: "+curAns);
 };
@@ -1310,7 +1553,25 @@ function wtResult(){
 }
 
 /* ---------- What's new ---------- */
-var BUILD="2.2.1",APPV="2.2",PATCH=[{v:"2.2",d:"7 Dec 2026",n:[
+var BUILD="2.5.0",APPV="2.5.0",PATCH=[{v:"2.5",d:"9 Dec 2026",n:[
+"New Review Missed in Drill Exercise on the home screen. Every character or word you get wrong in Writing Alphabets, Writing Words, Flash & Choose, Guess the Character and Guess the Word is saved on your device.",
+"Review Missed shows your list (grouped by Hiragana, Katakana and Kanji), then lets you practice it as Flash & Choose, Type the answer or Write it.",
+"Items you miss come up again until you get them right. Each correct answer lowers an item's weight, and it leaves the list when it reaches zero. Clear list empties it."]},{v:"2.4",d:"9 Dec 2026",n:[
+"New Verb Practice on the home screen: Verb Games with 7 games. Group Sort, て-form Pick, Conjugation Typing, Sorting Game (timer and combo), Memory Pairs, Fill-in Sentences and Review Mistakes.",
+"Show verbs as hiragana or romaji with one toggle. Typing answers accept either script. You can also choose which verb groups (1, 2, 3) to practise.",
+"Verbs you get wrong come back more often in every game until you stop missing them. Review Mistakes now shows the list of verbs you missed (with their forms) before you start the quiz. The list is saved on your device.",
+"New subject: Automotive. Swipe the “Japanese Dojo” title right to left to switch. Swipe the “Automotive” title left to right to come back.",
+"Automotive has a Glossary of 51 terms (engine, brakes, wheels, gearbox, fluids, warning lights, EV and hybrid, driving and safety), a Quiz, Flashcards and Review Missed (shows the terms you missed, then quizzes you).","Swipe fix: the swipe now works on the title and the two lines under it."]},{v:"2.3",d:"9 Dec 2026",n:[
+"New Dictionary button on the home screen, with four tabs: Words, Numbers, Dates and Verbs.",
+"Words: all the hiragana, katakana and kanji words from the chart. The Words tab is now removed from the Character Chart.",
+"Numbers: 1–10, tens, hundreds, thousands and 10,000+. Special sounds are marked: sanbyaku 300, roppyaku 600, happyaku 800, sanzen 3,000, hassen 8,000.",
+"Dates: months (ichigatsu to juunigatsu, with shigatsu, shichigatsu and kugatsu) and days 1–31 (tsuitachi, futsuka, mikka, hatsuka and more).",
+"Verbs: 71 verbs in Group 1 (I-line), Group 2 (E-line) and Group 3 (irregular), each with ます, ません, ました, ませんでした and て-form, plus romaji.",
+"Verbs are grouped by te-form rule. Group 1: ki→ite, gi→ide, i/chi/ri→tte, mi/bi/ni→nde, shi→shite, and the exception iku→itte. Group 2: E-line and I-line. Group 3: kuru, suru and noun + suru.",
+"Each verb is a collapsed card showing the root word, then the ます and て forms. Tap it to open all five forms. Tap any form to hear it.",
+"The \"Hide romaji / meaning\" checkbox also works in the Dictionary.",
+"Check for update is now a button at the top right of this screen, next to What's new.",
+"Fixed: Enter now moves to the next item after checking an answer in Guess the Character and Guess the Word."]},{v:"2.2",d:"7 Dec 2026",n:[
 "New Guess the Character (Drill Exercise): a character is shown and you type its romaji. Works for hiragana, katakana and kanji readings, in any mix.",
 "Common alternate spellings are accepted, such as si, ti, tu, hu and zi.",
 "After a wrong answer you can open the memory tip and the stroke order for that character.",
@@ -1345,6 +1606,289 @@ function newOpen(){
   newUpd();go("sNew");
 }
 $("bellBtn").onclick=newOpen;newUpd();
+
+/* ===== REVIEW MISSED (kana, kanji and words) ===== */
+var MISS={},rvOn=false,lastMiss=null,rmArm=0;
+try{var mj=JSON.parse(localStorage.getItem("dojoMiss")||"{}");if(mj&&typeof mj==="object")MISS=mj}catch(e){}
+function missSave(){try{localStorage.setItem("dojoMiss",JSON.stringify(MISS))}catch(e){}}
+function missKey(x){return x.sc+"|"+x.k}
+function missApply(x,ok){
+  if(!x||!x.k||!x.sc)return;
+  var key=missKey(x),o=MISS[key];
+  lastMiss={key:key,prev:o?{k:o.k,r:o.r,e:o.e,sc:o.sc,m:o.m}:null};
+  if(ok){if(o){o.m--;if(o.m<=0)delete MISS[key]}}
+  else{if(!o)o=MISS[key]={k:x.k,r:x.r||"",e:x.e||"",sc:x.sc,m:0};o.m=Math.min(5,o.m+1)}
+  missSave();missHome();
+}
+function missUndo(){if(!lastMiss)return;if(lastMiss.prev)MISS[lastMiss.key]=lastMiss.prev;else delete MISS[lastMiss.key];lastMiss=null}
+function missHome(){var n=Object.keys(MISS).length;$("rmSub").textContent=n?n+" item"+(n>1?"s":"")+" to review":"Characters and words you miss come back here"}
+function rvQueue(n){
+  var list=Object.keys(MISS).map(function(k){var o=MISS[k];return{k:o.k,r:o.r,e:o.e,sc:o.sc,m:o.m}}),out=[];
+  n=Math.min(n,list.length);
+  while(out.length<n){var t=0,w=list.map(function(x){t+=x.m;return x.m}),r=Math.random()*t,i=0;while(i<list.length-1&&(r-=w[i])>=0)i++;out.push(list.splice(i,1)[0])}
+  return out;
+}
+function rvDist(w,kj){
+  var o=[];
+  if(kj)o=kanaSet("kanji","all").concat(bank("kanji").map(function(x){return{k:x[0],r:x[1],e:x[2],sc:"kanji"}}));
+  else["hira","kata"].forEach(function(sc){o=o.concat(w?bank(sc).map(function(x){return{k:x[0],r:x[1],e:x[2],sc:sc}}):kanaSet(sc,"all"))});
+  Object.keys(MISS).forEach(function(k){var x=MISS[k];if((x.sc==="kanji")===kj&&(x.k.length>1)===w)o.push(x)});
+  return o;
+}
+function rmRender(){
+  var keys=Object.keys(MISS),n=keys.length,box=$("rmList");box.textContent="";
+  $("rmInfo").textContent=n?n+" item"+(n>1?"s":"")+" to review. Get one right and it counts down; at zero it leaves the list.":"Nothing to review yet. Characters and words you miss in the drills are saved here.";
+  document.querySelectorAll("#rmModes [data-rv]").forEach(function(b){b.disabled=!n});
+  $("rmClear").disabled=!n;$("rmClear").textContent="Clear list";rmArm=0;
+  ["hira","kata","kanji"].forEach(function(sc){
+    var a=keys.map(function(k){return MISS[k]}).filter(function(x){return x.sc===sc}).sort(function(x,y){return y.m-x.m});
+    if(!a.length)return;
+    var h=document.createElement("div");h.className="ch";h.textContent=snameOf(sc)+" · "+a.length;box.appendChild(h);
+    a.forEach(function(x){
+      var r=document.createElement("div");r.className="rmrow";
+      var k=document.createElement("span");k.className="k";k.textContent=x.k;
+      var t=document.createElement("span");t.className="t";t.textContent=x.r;
+      if(x.e){var sm=document.createElement("small");sm.textContent=x.e;t.appendChild(sm)}
+      var c=document.createElement("span");c.className="n";c.textContent="✗ "+x.m;
+      r.appendChild(k);r.appendChild(t);r.appendChild(c);box.appendChild(r);
+    });
+  });
+}
+function rmOpen(){rmRender();go("sRM")}
+function rvStart(m){
+  var n=Object.keys(MISS).length;if(!n)return;
+  rvOn=true;gtw=false;multi=true;msel=false;baseSc="hira";scList=["hira","kata","kanji"];script="hira";
+  mode=m;if(m==="word")wdir="rk";
+  start(n);
+}
+var _showRM=show;show=function(id){_showRM(id);if(id==="sRM")rmRender()};
+$("rmBtn").onclick=rmOpen;
+document.querySelectorAll("#rmModes [data-rv]").forEach(function(b){b.onclick=function(){rvStart(b.dataset.rv)}});
+$("rmClear").onclick=function(){
+  var b=this;
+  if(!rmArm){rmArm=1;b.textContent="Tap again to clear the list";setTimeout(function(){if(rmArm){rmArm=0;b.textContent="Clear list"}},3000);return}
+  MISS={};lastMiss=null;missSave();missHome();rmRender();
+};
+missHome();
+
+/* ===== VERB GAMES ===== */
+(function(){
+var VG={fmt:"hira",grp:{1:1,2:1,3:1},miss:{}},R=null;
+try{var mm=JSON.parse(localStorage.getItem("vgMiss")||"{}");if(mm&&typeof mm==="object")VG.miss=mm;if(localStorage.getItem("vgFmt")==="romaji")VG.fmt="romaji"}catch(e){}
+function save(){try{localStorage.setItem("vgMiss",JSON.stringify(VG.miss));localStorage.setItem("vgFmt",VG.fmt)}catch(e){}}
+function F(s){return VG.fmt==="romaji"?k2r(s):s}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function vAll(){var a=[];[1,2,3].forEach(function(g){if(VG.grp[g])VERBS[g].forEach(function(v){a.push(v)})});return a}
+function every(){return[].concat(VERBS[1],VERBS[2],VERBS[3])}
+function pick(n,list){list=(list||vAll()).slice();var o=[];n=Math.min(n,list.length);while(o.length<n){var t=0,w=list.map(function(v){var x=1+3*(VG.miss[v[0]]||0);t+=x;return x}),r=Math.random()*t,i=0;while(i<list.length-1&&(r-=w[i])>=0)i++;o.push(list.splice(i,1)[0])}return o}
+function mark(v,ok){var m=VG.miss[v[0]]||0;if(ok){if(m>0)m--}else m=Math.min(5,m+1);if(m)VG.miss[v[0]]=m;else delete VG.miss[v[0]];save()}
+function nm(s){return k2r(s.toLowerCase().replace(/[\s'・]/g,"")).replace(/si/g,"shi").replace(/ti/g,"chi").replace(/tu/g,"tsu").replace(/hu/g,"fu").replace(/zi/g,"ji")}
+function vow(c){var r=KRM[c];return r?r.slice(-1):""}
+function why(v){var d=v[0],g=v[1];
+  if(g===3)return d==="くる"?"くる is irregular → Group 3":"ends in する (irregular) → Group 3";
+  if(d.slice(-1)!=="る")return "ends in "+d.slice(-1)+", not る → Group 1";
+  var b=vow(d.slice(-2,-1)),s="ends in る, sound before it is "+b;
+  if(g===2)return s+" → Group 2";
+  return(b==="i"||b==="e")?s+", but this one is an exception → Group 1":s+" (a/u/o) → Group 1"}
+var TR={"う":"う・つ・る → って","つ":"う・つ・る → って","る":"う・つ・る → って","む":"む・ぶ・ぬ → んで","ぶ":"む・ぶ・ぬ → んで","ぬ":"む・ぶ・ぬ → んで","く":"く → いて","ぐ":"ぐ → いで","す":"す → して"};
+function teWhy(v){var d=v[0];if(v[1]===3)return"Group 3 is irregular ("+(d.slice(-2)==="くる"?"くる → きて":"する → して")+")";if(v[1]===2)return"Group 2: drop る, add て";if(d==="いく")return"いく is the exception: いって, not いいて";return"Group 1, "+TR[d.slice(-1)]}
+function wrong(v){var d=v[0],c=vConj(v),te=c[4][2],st=c[0][2].slice(0,-2),b,p;
+  if(v[1]===3){if(d.slice(-2)==="くる")p=["くて","きって","こて","くって"];else{b=d.slice(0,-2);p=[b+"すて",b+"すって",b+"しんで",b+"さて"]}}
+  else{b=d.slice(0,-1);p=[b+"いて",st+"て",b+"んで",b+"って",b+"して",b+"いで"]}
+  var o=[];p.forEach(function(x){if(x!==te&&o.indexOf(x)<0)o.push(x)});return o}
+/* question makers */
+function qGroup(v){return{v:v,head:F(v[0]),sub:v[2],opts:["Group 1","Group 2","Group 3"],ans:v[1]-1,why:why(v)}}
+function qTe(v){var te=vConj(v)[4][2],o=shuffle(wrong(v).slice(0,3).concat(te));return{v:v,head:F(vConj(v)[0][2]),sub:v[2]+" → て-form?",opts:o.map(F),ans:o.indexOf(te),why:teWhy(v)+" → "+F(te)}}
+function qConj(v,fi){var c=vConj(v)[fi];return{v:v,head:F(v[0])+" → "+c[1],sub:v[2],ans:c[2],why:""}}
+var SENT=[["すしを（　）ます",["たべる",2],0,"I eat sushi.",[["のむ",1],["いく",1]]],["みずを（　）ます",["のむ",1],0,"I drink water.",[["たべる",2],["かく",1]]],["がっこうへ（　）ます",["いく",1],0,"I go to school.",[["よむ",1],["ねる",2]]],["ほんを（　）ます",["よむ",1],0,"I read a book.",[["のる",1],["ねる",2]]],["てがみを（　）ました",["かく",1],0,"I wrote a letter.",[["たべる",2],["いく",1]]],["てれびを（　）ません",["みる",2],0,"I don't watch TV.",[["のむ",1],["かく",1]]],["ともだちと（　）ました",["あそぶ",1],0,"I played with a friend.",[["かう",1],["おきる",2]]],["しちじに（　）ます",["おきる",2],0,"I wake up at seven.",[["かう",1],["きく",1]]],["ばすに（　）ます",["のる",1],0,"I ride the bus.",[["たべる",2],["かく",1]]],["ともだちを（　）ます",["まつ",1],0,"I wait for a friend.",[["のむ",1],["たべる",2]]],["ここで（　）ください",["まつ",1],4,"Please wait here.",[["たべる",2],["かく",1]]],["ほんを（　）ください",["よむ",1],4,"Please read the book.",[["たべる",2],["ねる",2]]],["ごはんを（　）ください",["たべる",2],4,"Please eat.",[["のる",1],["いく",1]]],["あした（　）ください",["くる",3],4,"Please come tomorrow.",[["ねる",2],["かく",1]]],["ここになまえを（　）ください",["かく",1],4,"Please write your name here.",[["のむ",1],["まつ",1]]]];
+function sF(t){return VG.fmt==="romaji"?k2r(t.replace(/へ/g,"え")):t}
+function fm(v,f){var c=vConj(v);return f===4?c[4][2]:c[0][2].slice(0,-2)}
+function qFill(s){var vs=[s[1]].concat(s[4]),o=shuffle(vs.map(function(v){return fm(v,s[2])})),a=fm(s[1],s[2]);
+  return{v:s[1],head:sF(s[0]),sub:s[3],opts:o.map(F),ans:o.indexOf(a),why:sF(s[0].replace("（　）",a))}}
+/* quiz runner */
+function open(title){$("vgTitle").textContent=title;$("vgScore").textContent="";if(scr!=="sVP")go("sVP");$("vgBody").innerHTML=""}
+function end(big,small,again){R={again:again};var b=$("vgBody");b.innerHTML="";var q=el("div","vq");q.appendChild(el("b",null,big));q.appendChild(el("small",null,small));b.appendChild(q);
+  var r=el("div","row"),a=el("button","pri","Play again"),c=el("button",null,"Back to games");a.onclick=again;c.onclick=back;r.appendChild(a);r.appendChild(c);b.appendChild(r)}
+function quiz(title,qs,again){open(title);if(!qs.length){end("Nothing here","No verbs to practise yet.",again);return}R={qs:qs,i:0,ok:0};ask(again)}
+function ask(again){
+  var q=R.qs[R.i],b=$("vgBody"),n=R.qs.length;b.innerHTML="";$("vgScore").textContent=(R.i+1)+" / "+n+" · ✓ "+R.ok;
+  var p=el("div","vq");p.appendChild(el("b",null,q.head));if(q.sub)p.appendChild(el("small",null,q.sub));b.appendChild(p);
+  var fb=el("div","verdict hide"),nx=el("div","row hide"),nb=el("button","pri",R.i+1<n?"Next →":"See result");nx.appendChild(nb);
+  nb.onclick=function(){R.i++;if(R.i<n)ask(again);else end(R.ok+" / "+n,Object.keys(VG.miss).length?"Verbs you missed will come back more often.":"No mistakes to review. 🎉",again)};
+  function done(ok,msg){if(ok)R.ok++;mark(q.v,ok);fb.innerHTML="";fb.appendChild(el("b",null,ok?"✓ Correct":"✗ Not quite"));fb.appendChild(el("span",null,msg));fb.classList.remove("hide");nx.classList.remove("hide");$("vgScore").textContent=(R.i+1)+" / "+n+" · ✓ "+R.ok;nb.focus()}
+  if(q.opts){var g=el("div","vo"+(q.opts.length===3?" c3":""));
+    q.opts.forEach(function(o,i){var bt=el("button",null,o);bt.onclick=function(){if(g.dataset.d)return;g.dataset.d="1";g.children[q.ans].classList.add("ok");if(i!==q.ans)bt.classList.add("bad");done(i===q.ans,q.why)};g.appendChild(bt)});b.appendChild(g)}
+  else{var r=el("div","row"),inp=document.createElement("input"),ck=el("button","pri","Check");
+    inp.placeholder=VG.fmt==="romaji"?"type in romaji":"hiragana or romaji";inp.autocapitalize="off";inp.autocomplete="off";inp.setAttribute("autocorrect","off");r.appendChild(inp);r.appendChild(ck);b.appendChild(r);
+    function chk(){if(inp.disabled||!inp.value.trim())return;inp.disabled=true;ck.disabled=true;done(nm(inp.value)===nm(q.ans),"Answer: "+q.ans+" ("+k2r(q.ans)+")")}
+    ck.onclick=chk;inp.onkeydown=function(e){if(e.key==="Enter")chk()};setTimeout(function(){inp.focus()},50)}
+  b.appendChild(fb);b.appendChild(nx)}
+/* games */
+var G={
+group:function(){quiz("Group Sort",pick(10).map(qGroup),G.group)},
+te:function(){quiz("て-form Pick",pick(10).map(qTe),G.te)},
+conj:function(){quiz("Conjugation Typing",pick(10).map(function(v){return qConj(v,Math.floor(Math.random()*5))}),G.conj)},
+fill:function(){var a=SENT.filter(function(s){return VG.grp[s[1][1]]});if(!a.length)a=SENT;
+  a=a.map(function(s){return[s,Math.random()+(VG.miss[s[1][0]]||0)*.7]}).sort(function(x,y){return y[1]-x[1]}).slice(0,10).map(function(x){return x[0]});quiz("Fill-in Sentences",a.map(qFill),G.fill)},
+revq:function(){var l=every().filter(function(v){return VG.miss[v[0]]});quiz("Review Mistakes",pick(10,l).map(function(v){var t=Math.floor(Math.random()*3);return t===0?qGroup(v):t===1?qTe(v):qConj(v,Math.floor(Math.random()*5))}),G.revq)},
+rev:function(){var l=every().filter(function(v){return VG.miss[v[0]]}).sort(function(x,y){return VG.miss[y[0]]-VG.miss[x[0]]});open("Review Mistakes");var b=$("vgBody");
+  if(!l.length){end("All clear","You have no mistakes to review yet. Play some games first!",G.rev);return}
+  b.appendChild(el("div","sub",l.length+" verb"+(l.length>1?"s":"")+" you missed, most missed first."));
+  l.forEach(function(v){var c=vConj(v),d=el("div","atc");d.appendChild(el("b",null,F(v[0])+" · "+v[2]));d.appendChild(el("span",null,"Group "+v[1]+" · "+F(c[0][2])+" · て: "+F(c[4][2])+" · missed ×"+VG.miss[v[0]]));b.appendChild(d)});
+  var r=el("div","row"),a=el("button","pri","Start review"),x=el("button",null,"Clear list");a.onclick=G.revq;x.onclick=function(){VG.miss={};save();G.rev()};r.appendChild(a);r.appendChild(x);b.appendChild(r)},
+sort:function(){open("Sorting Game");var b=$("vgBody"),S={sort:1,t:60,score:0,combo:0,best:0,n:0,q:[],y:0,v:null,sp:1.6,end:Date.now()+60000};R=S;
+  var info=el("div","top"),tm=el("span","score"),sc=el("span","score");info.appendChild(tm);info.appendChild(sc);b.appendChild(info);
+  var area=el("div","vfall"),card=el("div","vcard"),cm=el("span"),cs=el("small");card.appendChild(cm);card.appendChild(cs);area.appendChild(card);b.appendChild(area);
+  var bk=el("div","vo c3");[1,2,3].forEach(function(g){var x=el("button","vbk","Group "+g);x.onclick=function(){hit(g,x)};bk.appendChild(x)});b.appendChild(bk);
+  var fl=el("div","sub","Tap a group (or press 1 / 2 / 3).");fl.style.marginTop="10px";b.appendChild(fl);
+  function upd(){tm.textContent="⏱ "+Math.max(0,Math.ceil((S.end-Date.now())/1000))+"s";sc.textContent="Score "+S.score+" · Combo ×"+S.combo}
+  function drop(){if(!S.q.length)S.q=pick(20);S.v=S.q.shift();S.y=0;cm.textContent=F(S.v[0]);cs.textContent=S.v[2];card.style.top="0px"}
+  function hit(g,x){if(R!==S||!S.v)return;var ok=g===S.v[1];S.n++;
+    if(ok){S.combo++;S.best=Math.max(S.best,S.combo);S.score+=10+Math.min(S.combo,10)*2;S.sp=Math.min(4,1.6+S.n*.05);fl.textContent="✓ "+F(S.v[0])+": "+why(S.v)}
+    else{S.combo=0;fl.textContent="✗ "+F(S.v[0])+": "+why(S.v)}
+    mark(S.v,ok);if(x){x.classList.add(ok?"ok":"bad");setTimeout(function(){x.classList.remove("ok","bad")},250)}drop();upd()}
+  S.key=function(e){if(R===S&&scr==="sVP"&&"123".indexOf(e.key)>-1&&e.key)hit(+e.key,bk.children[+e.key-1])};
+  document.addEventListener("keydown",S.key);
+  var iv=setInterval(function(){
+    if(R!==S||scr!=="sVP"){clearInterval(iv);document.removeEventListener("keydown",S.key);return}
+    if(Date.now()>=S.end){clearInterval(iv);document.removeEventListener("keydown",S.key);end("Score "+S.score,"Best combo ×"+S.best+" · "+S.n+" verbs sorted",G.sort);return}
+    S.y+=S.sp;card.style.top=S.y+"px";
+    if(S.y>=area.clientHeight-card.offsetHeight){S.combo=0;mark(S.v,false);fl.textContent="⏳ Too slow: "+F(S.v[0])+": "+why(S.v);drop()}
+    upd()},40);
+  drop();upd()},
+mem:function(){open("Memory Pairs");var b=$("vgBody"),vs=pick(6),cs=[];
+  vs.forEach(function(v,i){cs.push({i:i,t:v[0],te:0});cs.push({i:i,t:vConj(v)[4][2],te:1})});shuffle(cs);
+  var S={moves:0,left:vs.length,o:[],lock:false};R=S;
+  var info=el("div","sub","Match each dictionary form with its て-form. Blue-edged cards are て-forms.");b.appendChild(info);
+  var g=el("div","vmem");b.appendChild(g);$("vgScore").textContent="Moves 0";
+  cs.forEach(function(c){var x=el("button",c.te?"te":"","?");
+    x.onclick=function(){if(S.lock||x.classList.contains("up")||x.classList.contains("done"))return;x.classList.add("up");x.textContent=F(c.t);S.o.push([c,x]);
+      if(S.o.length<2)return;S.moves++;$("vgScore").textContent="Moves "+S.moves;var a=S.o[0],d=S.o[1];S.o=[];
+      if(a[0].i===d[0].i&&a[0].te!==d[0].te){[a[1],d[1]].forEach(function(y){y.classList.add("done")});if(!--S.left)setTimeout(function(){if(R===S)end("Done in "+S.moves+" moves","Perfect would be "+vs.length+" moves.",G.mem)},500)}
+      else{S.lock=true;setTimeout(function(){[a[1],d[1]].forEach(function(y){y.classList.remove("up");y.textContent="?"});S.lock=false},800)}};
+    g.appendChild(x)})}
+};
+/* hub */
+function hub(){
+  document.querySelectorAll("#vgFmt button").forEach(function(b){b.classList.toggle("on",b.dataset.f===VG.fmt)});
+  document.querySelectorAll("#vgGrp button").forEach(function(b){b.classList.toggle("on",!!VG.grp[b.dataset.g])});
+  var n=Object.keys(VG.miss).length;$("vgRev").textContent=n?n+" verb"+(n>1?"s":"")+" to review":"Verbs you miss come back here"}
+document.querySelectorAll("#vgFmt button").forEach(function(b){b.onclick=function(){VG.fmt=b.dataset.f;save();hub()}});
+document.querySelectorAll("#vgGrp button").forEach(function(b){b.onclick=function(){var g=b.dataset.g;if(VG.grp[g]&&Object.keys(VG.grp).length<2)return;if(VG.grp[g])delete VG.grp[g];else VG.grp[g]=1;hub()}});
+document.querySelectorAll("[data-game]").forEach(function(b){b.onclick=function(){G[b.dataset.game]()}});
+SCREENS.push("sVG","sVP");
+var _show=show;show=function(id){_show(id);if(id==="sVG")hub()};
+$("vgBtn").onclick=function(){hub();go("sVG")};
+})();
+
+/* ===== AUTOMOTIVE SUBJECT ===== */
+(function(){
+var AT=[
+["Engine","Piston","Moves up and down inside a cylinder, turning the push of burning fuel into motion."],
+["Engine","Crankshaft","Turns the pistons' up-and-down motion into rotation."],
+["Engine","Camshaft","Opens and closes the engine valves at exactly the right moments."],
+["Engine","Spark plug","Makes the spark that ignites the fuel and air in a petrol engine."],
+["Engine","Radiator","Cools the engine coolant by passing it through thin fins in the airflow."],
+["Engine","Turbocharger","Uses exhaust gas to spin a fan that forces extra air into the engine for more power."],
+["Engine","Alternator","Makes electricity while the engine runs and keeps the battery charged."],
+["Engine","Timing belt","Keeps the crankshaft and camshaft turning in step. If it snaps, the engine can be wrecked."],
+["Brakes & steering","Brake pads","Press against the brake disc to slow the wheel."],
+["Brakes & steering","Brake disc (rotor)","The metal disc the pads squeeze to stop the wheel."],
+["Brakes & steering","ABS","Stops wheels locking up in hard braking so you can still steer."],
+["Brakes & steering","Handbrake","A mechanical brake, usually on the rear wheels, used when parked."],
+["Brakes & steering","Master cylinder","Turns the force of your foot on the pedal into hydraulic pressure."],
+["Brakes & steering","Power steering","Helps you turn the wheel with little effort."],
+["Wheels & suspension","Shock absorber","Damps the springs so the car does not keep bouncing."],
+["Wheels & suspension","Tyre tread","The grooves that grip the road and push water out from under the tyre."],
+["Wheels & suspension","Wheel alignment","The angles of the wheels, set so the car drives straight and tyres wear evenly."],
+["Wheels & suspension","Tyre pressure","Air pressure in the tyre, in PSI or bar. Too low wastes fuel and wears the edges."],
+["Wheels & suspension","Differential","Lets the left and right wheels turn at different speeds in a corner."],
+["Wheels & suspension","CV joint","Lets a drive shaft keep spinning while the wheel steers and moves up and down."],
+["Gearbox","Clutch","In a manual car, joins and separates the engine and gearbox so you can change gear."],
+["Gearbox","Gearbox (transmission)","Selects the gear ratio that passes engine power to the wheels."],
+["Gearbox","Torque converter","A fluid coupling in an automatic that does the clutch's job."],
+["Gearbox","CVT","A gearbox with no fixed gears. It changes ratio smoothly and continuously."],
+["Gearbox","Flywheel","A heavy wheel on the crankshaft that smooths out the engine's pulses."],
+["Fluids & maintenance","Engine oil","Lubricates moving parts and carries heat away. Change it on schedule."],
+["Fluids & maintenance","Coolant (antifreeze)","Carries engine heat to the radiator and stops freezing and boiling."],
+["Fluids & maintenance","Brake fluid","Hydraulic fluid that carries pedal force to the brakes. It absorbs water, so replace it every couple of years."],
+["Fluids & maintenance","Air filter","Stops dust and dirt entering the engine."],
+["Fluids & maintenance","Oil filter","Catches metal and dirt particles in the engine oil."],
+["Fluids & maintenance","Octane rating","A fuel's resistance to knocking (igniting too early). Use what the maker recommends."],
+["Fluids & maintenance","Car battery (12 V)","Starts the engine and powers the electrics when the engine is off."],
+["Warning lights","Oil pressure light","Red oil can. Stop driving soon: low oil pressure can destroy the engine."],
+["Warning lights","Battery / charging light","The charging system has a fault, often the alternator or its belt."],
+["Warning lights","Coolant temperature light","The engine is overheating. Pull over safely and switch off."],
+["Warning lights","Check engine light (MIL)","The engine management system has stored a fault. A scanner reads the codes through the OBD port."],
+["Warning lights","ABS light","The anti-lock brake system has a fault. Normal brakes still work."],
+["Warning lights","Airbag light","The airbag system has a fault, so the airbags may not deploy."],
+["Warning lights","TPMS light","One or more tyres are low on pressure."],
+["Electric & hybrid","Regenerative braking","Turns the motor into a generator when slowing, sending energy back to the battery."],
+["Electric & hybrid","Kilowatt-hour (kWh)","The unit for battery energy. A bigger number means more range."],
+["Electric & hybrid","Inverter","Converts DC power from the battery into AC power for the motor."],
+["Electric & hybrid","Hybrid (HEV)","Uses a petrol engine and an electric motor together. It cannot be plugged in."],
+["Electric & hybrid","Plug-in hybrid (PHEV)","A hybrid with a bigger battery you can charge from the mains."],
+["Electric & hybrid","On-board charger","Converts AC from a home or public charger into DC to fill the battery."],
+["Driving & safety","Understeer","The front tyres lose grip and the car runs wide in a corner."],
+["Driving & safety","Oversteer","The rear tyres lose grip and the back of the car swings out."],
+["Driving & safety","Traction control","Cuts power or brakes a spinning wheel to restore grip."],
+["Driving & safety","ESC (stability control)","Brakes individual wheels to stop the car skidding sideways."],
+["Driving & safety","Cruise control","Holds a set speed without you pressing the accelerator."],
+["Driving & safety","Aquaplaning","Tyres ride on a film of water and lose grip. Ease off the throttle and do not brake hard."]];
+var CATS=[];AT.forEach(function(t){if(CATS.indexOf(t[0])<0)CATS.push(t[0])});
+var MS={},R=null;
+try{var m=JSON.parse(localStorage.getItem("autoMiss")||"{}");if(m&&typeof m==="object")MS=m}catch(e){}
+function sv(){try{localStorage.setItem("autoMiss",JSON.stringify(MS))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function mark(t,ok){var n=MS[t[1]]||0;if(ok){if(n>0)n--}else n=Math.min(5,n+1);if(n)MS[t[1]]=n;else delete MS[t[1]];sv()}
+function pick(n,list){list=(list||AT).slice();var o=[];n=Math.min(n,list.length);while(o.length<n){var tot=0,w=list.map(function(t){var x=1+3*(MS[t[1]]||0);tot+=x;return x}),r=Math.random()*tot,i=0;while(i<list.length-1&&(r-=w[i])>=0)i++;o.push(list.splice(i,1)[0])}return o}
+function open(title){$("apTitle").textContent=title;$("apScore").textContent="";if(scr!=="sAP")go("sAP");$("apBody").innerHTML=""}
+function end(big,small,again){var b=$("apBody");b.innerHTML="";var q=el("div","vq");q.appendChild(el("b",null,big));q.appendChild(el("small",null,small));b.appendChild(q);
+  var r=el("div","row"),a=el("button","pri","Play again"),c=el("button",null,"Back");a.onclick=again;c.onclick=back;r.appendChild(a);r.appendChild(c);b.appendChild(r)}
+function qMake(t){var rev=Math.random()<.5,same=shuffle(AT.filter(function(x){return x[0]===t[0]&&x!==t})),oth=shuffle(AT.filter(function(x){return x[0]!==t[0]})),d=same.concat(oth).slice(0,3),all=shuffle(d.concat([t]));
+  return rev?{t:t,head:t[2],sub:"Which term is this?",opts:all.map(function(x){return x[1]}),ans:all.indexOf(t),one:0}
+            :{t:t,head:t[1],sub:"What is it?",opts:all.map(function(x){return x[2]}),ans:all.indexOf(t),one:1}}
+function quiz(title,list,again){open(title);if(!list.length){end("All clear","Nothing to review yet. Try the Quiz first!",again);return}
+  var qs=pick(10,list).map(qMake);R={i:0,ok:0};
+  (function ask(){var q=qs[R.i],b=$("apBody"),n=qs.length;b.innerHTML="";$("apScore").textContent=(R.i+1)+" / "+n+" · ✓ "+R.ok;
+    var p=el("div","vq");var h=el("b",null,q.head);if(q.one===0)h.style.fontSize="18px";p.appendChild(h);p.appendChild(el("small",null,q.sub));b.appendChild(p);
+    var g=el("div","vo"+(q.one?" one":"")),fb=el("div","verdict hide"),nx=el("div","row hide"),nb=el("button","pri",R.i+1<n?"Next →":"See result");nx.appendChild(nb);
+    nb.onclick=function(){R.i++;if(R.i<n)ask();else end(R.ok+" / "+n,Object.keys(MS).length?"Terms you missed will come back more often.":"No missed terms. 🎉",again)};
+    q.opts.forEach(function(o,i){var bt=el("button",null,o);bt.onclick=function(){if(g.dataset.d)return;g.dataset.d="1";var ok=i===q.ans;g.children[q.ans].classList.add("ok");if(!ok)bt.classList.add("bad");if(ok)R.ok++;mark(q.t,ok);
+      fb.appendChild(el("b",null,ok?"✓ Correct":"✗ Not quite"));fb.appendChild(el("span",null,q.t[1]+": "+q.t[2]));fb.classList.remove("hide");nx.classList.remove("hide");$("apScore").textContent=(R.i+1)+" / "+n+" · ✓ "+R.ok;nb.focus()};g.appendChild(bt)});
+    b.appendChild(g);b.appendChild(fb);b.appendChild(nx)})()}
+function flash(){open("Flashcards");var q=pick(12),tot=q.length,got=0;
+  (function show(){var b=$("apBody");b.innerHTML="";if(!q.length){end("Done","You went through "+tot+" cards.",flash);return}
+    var t=q[0],up=false;$("apScore").textContent=got+" / "+tot+" known";
+    var c=el("div","fcard");c.appendChild(document.createTextNode(t[1]));c.appendChild(el("small",null,t[0]+" · tap to flip"));b.appendChild(c);
+    var r=el("div","row hide"),a=el("button",null,"Again"),k=el("button","ok","Got it");r.appendChild(a);r.appendChild(k);b.appendChild(r);
+    c.onclick=function(){up=!up;c.textContent="";if(up){c.appendChild(document.createTextNode(t[2]));c.style.fontSize="16px";r.classList.remove("hide")}else{c.appendChild(document.createTextNode(t[1]));c.appendChild(el("small",null,t[0]+" · tap to flip"));c.style.fontSize=""}};
+    a.onclick=function(){mark(t,false);q.push(q.shift());show()};
+    k.onclick=function(){mark(t,true);got++;q.shift();show()}})()}
+function learn(){var b=$("alBody");b.innerHTML="";CATS.forEach(function(c){b.appendChild(el("div","ch",c));AT.filter(function(t){return t[0]===c}).forEach(function(t){var d=el("div","atc");d.appendChild(el("b",null,t[1]));d.appendChild(el("span",null,t[2]));b.appendChild(d)})});go("sAL")}
+function hub(){var n=Object.keys(MS).length;$("aRev").textContent=n?n+" term"+(n>1?"s":"")+" to review":"Terms you miss come back here"}
+var G={quiz:function(){quiz("Quiz",AT,G.quiz)},flash:flash,revq:function(){quiz("Review Missed",AT.filter(function(t){return MS[t[1]]}),G.revq)},
+rev:function(){var l=AT.filter(function(t){return MS[t[1]]}).sort(function(x,y){return MS[y[1]]-MS[x[1]]});open("Review Missed");var b=$("apBody");
+  if(!l.length){end("All clear","Nothing to review yet. Try the Quiz first!",G.rev);return}
+  b.appendChild(el("div","sub",l.length+" term"+(l.length>1?"s":"")+" you missed, most missed first."));
+  l.forEach(function(t){var d=el("div","atc");d.appendChild(el("b",null,t[1]+" · missed ×"+MS[t[1]]));d.appendChild(el("span",null,t[2]));b.appendChild(d)});
+  var r=el("div","row"),a=el("button","pri","Start review"),x=el("button",null,"Clear list");a.onclick=G.revq;x.onclick=function(){MS={};sv();G.rev()};r.appendChild(a);r.appendChild(x);b.appendChild(r)}
+};
+document.querySelectorAll("[data-auto]").forEach(function(b){b.onclick=function(){G[b.dataset.auto]()}});
+$("alBtn").onclick=learn;
+SCREENS.push("sAuto","sAL","sAP");
+/* subject switch: tabs + swipe */
+function subj(to){var id=to==="auto"?"sAuto":"sHome";if(scr===id)return;show(id);var e=$(id);e.classList.remove("swR","swL");void e.offsetWidth;e.classList.add(to==="auto"?"swL":"swR");window.scrollTo(0,0)}
+["ttlJ","ttlA"].forEach(function(id){var h=$(id),n=h;h.classList.add("swz");for(var i=0;i<2;i++){n=n.nextElementSibling;if(n&&n.classList.contains("sub"))n.classList.add("swz")}});
+var sx=0,sy=0,sd=0;
+function zone(t){return!!(t&&t.closest&&t.closest(".swz")&&!t.closest("button"))}
+function fin(x,y){if(!sd)return;sd=0;var dx=x-sx,dy=y-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.2)return;if(dx<0&&scr==="sHome")subj("auto");else if(dx>0&&scr==="sAuto")subj("home")}
+document.addEventListener("touchstart",function(e){var t=e.touches[0];if(e.touches.length===1&&zone(e.target)){sx=t.clientX;sy=t.clientY;sd=1}else sd=0},{passive:true});
+document.addEventListener("touchend",function(e){var t=e.changedTouches[0];fin(t.clientX,t.clientY)},{passive:true});
+document.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&zone(e.target)){sx=e.clientX;sy=e.clientY;sd=1}});
+document.addEventListener("pointerup",function(e){if(e.pointerType==="mouse")fin(e.clientX,e.clientY)});
+var _s=show;show=function(id){_s(id);if(id==="sAuto")hub()};
+})();
 </script>
 </body>
 </html>
