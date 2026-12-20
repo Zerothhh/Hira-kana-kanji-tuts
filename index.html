@@ -630,10 +630,10 @@ body:not(.hasnav) .fbar{bottom:env(safe-area-inset-bottom,0px)}
   <details class="sgrp" open><summary><span>🎤</span> Reading aloud (Roadmap)</summary>
   <div class="setcard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Audio acceptance % · reading aloud</b><b id="audV">50%</b></div>
     <input type="range" id="audR" min="20" max="100" step="5" value="50" style="width:100%;margin:10px 0 0;accent-color:var(--acc)">
-    <small>Used by Tap to speak in Roadmap Read and Speak activities. How much of the sentence the mic must hear when you read aloud before a chime plays and it counts as passed. Higher = stricter.</small></div>
+    <small>Used by Tap to speak in Roadmap Read and Listening activities. How much of the sentence the mic must hear when you read aloud before a chime plays and it counts as passed. Higher = stricter.</small></div>
   <div class="setcard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Tries before Skip · reading aloud</b><b id="audTV">3</b></div>
     <input type="range" id="audT" min="1" max="10" step="1" value="3" style="width:100%;margin:10px 0 0;accent-color:var(--acc)">
-    <small>In Roadmap Read and Speak activities, Next unlocks when you pass the audio acceptance. If you stop the mic below it this many times, a Skip button appears. If the mic is blocked or not supported, Skip shows straight away.</small></div>
+    <small>In Roadmap Read and Listening activities, Next unlocks when you pass the audio acceptance. If you stop the mic below it this many times, a Skip button appears. If the mic is blocked or not supported, Skip shows straight away.</small></div>
   <div class="setcard hide" id="ivCard"><b>iPhone model voice</b>
     <div class="sub" id="ivName" style="margin:6px 0 0">Voice in use: checking…</div>
     <div class="row" style="margin-top:10px"><button id="ivTest">🔊 Test voice</button></div>
@@ -2619,7 +2619,7 @@ function newOpen(w){
     if(x.t){var tt=document.createElement("p");tt.style.cssText="margin:6px 0;font-weight:700";tt.textContent=x.t;b.appendChild(tt)}
     if(x.g)x.g.forEach(function(g){var gh=document.createElement("p");gh.style.cssText="margin:10px 0 2px;font-weight:700;color:var(--acc)";gh.textContent=g[0];b.appendChild(gh);g[1].forEach(function(t){var p=document.createElement("p");p.style.cssText="margin:4px 0;line-height:1.45";p.textContent="• "+t;b.appendChild(p)})});
     x.n.forEach(function(t){var p=document.createElement("p");p.style.cssText="margin:6px 0;line-height:1.45";p.textContent="• "+t;b.appendChild(p)})});
-  if(!a){var v=document.createElement("div");v.innerHTML='<div class="ch">v1.0 · 1 Dec 2026</div><p>• The beginning of a quiet journey into the Japanese language.</p><p>• A small dojo opens its doors, one brush stroke at a time.</p><p>• Every master once started with あ.</p>';b.appendChild(v)}
+  if(!a){var v=document.createElement("div");v.innerHTML='<div class="ch">v1.0 · 1 Dec 2026</div><p id="begLink" style="cursor:pointer;-webkit-tap-highlight-color:transparent;padding:6px 0">• The beginning of a quiet journey into the Japanese language.</p><p>• A small dojo opens its doors, one brush stroke at a time.</p><p>• Every master once started with あ.</p>';b.appendChild(v);var bl=v.querySelector("#begLink");if(bl)bl.onclick=function(){if(window.dojoAdmin)window.dojoAdmin()}}
   $("updMsg").textContent="Version "+(a?APPV_A:APPV_J);$("updBtn").onclick=chkUpd;
   try{localStorage.setItem(a?"dojoSeenA":"dojoSeenJ",a?APPV_A:APPV_J)}catch(e){}
   newUpd();go("sNew");
@@ -3390,7 +3390,7 @@ navSync(scr);
 (function(){
 var LS="dojoRoadmap",ST={};try{ST=JSON.parse(localStorage.getItem(LS))||{}}catch(e){ST={}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
-var SK={S:"Speak",L:"Listen",R:"Read",W:"Write"},KW="Kanji Words";
+var SK={S:"Listening",L:"Listen",R:"Read",W:"Write"},KW="Kanji Words";
 /* Japanese lesson and topic titles, from the Irodori Starter contents list (入門 内容一覧) */
 var TJ={1:"おはようございます",2:"すみません、よくわかりません",3:"よろしくお願いします",4:"東京に住んでいます",5:"うどんが好きです",6:"チーズバーガーください",7:"部屋が４つあります",8:"山田さんはどこにいますか？",9:"12時から1時まで昼休みです",10:"ホチキス貸してください",11:"どんなマンガが好きですか？",12:"いっしょに飲みに行きませんか？",13:"このバスは空港に行きますか？",14:"大きな建物ですね",15:"電池がほしいんですが…",16:"これ、いくらですか？",17:"映画を見に行きました",18:"温泉に入りたいです"};
 var PJ={"Starting to Speak Japanese":"はじめての日本語","About Myself":"私のこと","My Favorite Foods":"好きな食べ物","Homes and Workplaces":"家と職場","Daily Life":"毎日の生活","What I Like to Do":"私の好きなこと","Walking around Town":"街を歩く","At Stores":"店で","Holidays":"休みの日に"};
@@ -3425,8 +3425,8 @@ var STARTER=[
    ACT[lesson]=[can-do text of Activity 1, 2, ...]; KJ[lesson]="kanji words"; GR[lesson]=["grammar point", ...]; TIP[lesson]="tips topic" */
 var DU=true;
 var ACT={1:["こんにちは","お先に失礼します","ありがとうございます","メッセージスタンプ"],2:["もういちど、お願いします","日本語、できますか？","これは日本語で何と言いますか？"],3:["はじめまして","名札","ご出身は？","申込書"],4:["夫と子どもです","25歳です","ペットのジョンです","友だちと海！"],5:["魚、好きですか？","わさびは、ちょっと…","お茶、飲みますか？","朝ご飯は、あまり食べません","今日の朝ご飯"],6:["ハンバーガー店のメニュー","こちらでおめしあがりですか？","私はカレーにします","枝豆2つください","飲食店の看板"],7:["ここは台所です","電子レンジはありますか？","ちょっとせまいです","アパートに住んでいます","洗濯機・エアコンのボタン"],8:["ここで打ち合わせをします","食堂にいます","はさみは、そこにあります","部屋の表示"],9:["何時に起きますか？","1日のスケジュールを説明します","スケジュールボード","私は日曜日がいいです"],10:["ちょっと手伝ってください","すみません、いくつですか？","仕事のメモ","スマホの充電器、ありますか？","チェックリスト"],11:["趣味は何ですか？","「ドラゴンボール」が大好きです","うちでゆっくりします","SNSのプロフィール"],12:["イベントの案内","来週、夏祭りがありますね","いっしょに行きましょう","誘いの返事"],13:["何番線ですか？","すみません、今どこですか？","1時間ぐらいかかります","市役所まで、どうやって行きますか？","駅の中の表示"],14:["トイレはどこですか？","今、改札の前にいます","ここは十条商店街です","街にある看板"],15:["どこで買えますか？","フロアガイド","カメラは何階ですか？","わあ、かっこいいですね","ショッピングセンターの表示"],16:["1,980円です","あのTシャツ、いくらですか？","ひき肉200gください","こちら、温めますか？","割引表示"],17:["週末は何をしましたか？","楽しかったです","家族で水族館に行きました","料金表","今、家に着きました"],18:["ゴールデンウィークの予定は？","日本で何がしたい？","船に乗りました","はじめて露天風呂に入りました"]},
-KJ={3:"名前　国　私",4:"父　母　子ども　日本",5:"水　食べます　飲みます",6:"魚　肉　好き（な）",7:"家　新しい　広い　古い",8:"上　下　中",9:"月　火　水　木　金　土　日　～曜日",10:"朝　昼　夜　～時　～分　～半　～枚",11:"読みます　聞きます　見ます　本　友だち　何",12:"～年　～月　～日　今日　今週　今度",13:"東　西　南　北　会社　来ます　行きます　乗ります",14:"大きい　小さい　高い　低い　前　後ろ　横",15:"入口　出口　～階　押す　引く　安い",16:"一　二　三　四　五　六　七　八　九　十",17:"百　千　万　～円　休み　映画　日本語　勉強します　買います",18:"温泉　予定　来週　会います　入ります　旅行します"},
-GR={3:["Nです","【場所】から来ました","Nは？","Sか？","Nも","Nじゃないです"],4:["N1とN2","【疑問表現】ですか？","【場所】に住んでいます","N1のN2"],5:["Nが好きです／Nは好きじゃないです","Nはちょっと…","V-ますか？／V-る？","NをV-ます","（Nは）V-ません／V-ないです","【いつも／よく】V-ます"],6:["N、お願いします／N、ください","Nにします","N、【数】お願いします","N（は）ありますか？"],7:["ここは【場所】です","【場所】にNがあります","（Nは）ありません／ないです","ナA-です／イA-いです","ナA-じゃないです／イA-くないです"],8:["【場所】でV-ます","【人】は【場所】にいます","（【人】は）いません／いないです","【もの】は【ここ／そこ／あそこ】にあります","Nの【位置】にあります"],9:["【時間】にV-ます／【時間】ごろV-ます","【時間】から【時間】まで","【日時】がいいです"],10:["V-てください／V-て／V-てくれる？","Nですね","N、貸してください／N、借りてもいいですか？"],11:["Nは何ですか？","どんなN","あまりナA-じゃないです／イA-くないです","【いつも／たいてい／よく／ときどき】V-ます","【人】と【場所】でV-ます"],12:["【日時】に【場所】で【イベント】があります","Nに行きます","V-ませんか？","V-ましょう","V-に行きます"],13:["この【乗り物】は【場所】に行きますか？","ここは【場所】ですか？","【乗り物】で来ます","【時間／期間】かかります","【場所】で【乗り物】に乗ります／降ります","【場所】から【場所】まで"],14:["【場所】にN（は）ありますか？","Nの【位置】にいます","ナA-なNですね／イA-いNですね"],15:["Nがほしいんですが","ナA-ですね／イA-いですね"],16:["【これ／それ／あれ】（は）いくらですか？","【この／その／あの】N","【数量】ずつ"],17:["V-ました／V-ませんでした","何もV-ませんでした","ナA-でした／イA-かったです","Nでした","Nじゃなかったです／ナA-じゃなかったです／イA-くなかったです"],18:["V-たいです","どこかV-ます","S1。あと、S2。","【場所】へ行きます","S1。それから、S2。","S1。それに、S2。／S1。でも、S2。"]},TIP={};
+KJ={1:"はい　いいえ　ありがとう　すみません　ごめんなさい　おねがいします　どうぞ　さようなら　おやすみなさい　どういたしまして",2:"コーヒー　ジュース　パン　ビール　テレビ　ホテル　トイレ　タクシー　バス　レストラン",3:"名前　国　私",4:"父　母　子ども　日本",5:"水　食べます　飲みます",6:"魚　肉　好き（な）",7:"家　新しい　広い　古い",8:"上　下　中",9:"月　火　水　木　金　土　日　～曜日",10:"朝　昼　夜　～時　～分　～半　～枚",11:"読みます　聞きます　見ます　本　友だち　何",12:"～年　～月　～日　今日　今週　今度",13:"東　西　南　北　会社　来ます　行きます　乗ります",14:"大きい　小さい　高い　低い　前　後ろ　横",15:"入口　出口　～階　押す　引く　安い",16:"一　二　三　四　五　六　七　八　九　十",17:"百　千　万　～円　休み　映画　日本語　勉強します　買います",18:"温泉　予定　来週　会います　入ります　旅行します"},
+GR={3:["Nです","【場所】から来ました","Nは？","Sか？","Nも","Nじゃないです"],4:["N1とN2","【疑問表現】ですか？","【場所】に住んでいます","N1のN2"],5:["Nが好きです／Nは好きじゃないです","Nはちょっと…","V-ますか？／V-る？","NをV-ます","（Nは）V-ません／V-ないです","【いつも／よく】V-ます"],6:["N、お願いします／N、ください","Nにします","N、【数】お願いします","N（は）ありますか？"],7:["ここは【場所】です","【場所】にNがあります","（Nは）ありません／ないです","ナA-です／イA-いです","ナA-じゃないです／イA-くないです"],8:["【場所】でV-ます","【人】は【場所】にいます","（【人】は）いません／いないです","【もの】は【ここ／そこ／あそこ】にあります","Nの【位置】にあります"],9:["【時間】にV-ます／【時間】ごろV-ます","【時間】から【時間】まで","【日時】がいいです"],10:["V-てください／V-て／V-てくれる？","Nですね","N、貸してください／N、借りてもいいですか？"],11:["Nは何ですか？","どんなN","あまりナA-じゃないです／イA-くないです","【いつも／たいてい／よく／ときどき】V-ます","【人】と【場所】でV-ます"],12:["【日時】に【場所】で【イベント】があります","Nに行きます","V-ませんか？","V-ましょう","V-に行きます"],13:["この【乗り物】は【場所】に行きますか？","ここは【場所】ですか？","【乗り物】で来ます","【時間／期間】かかります","【場所】で【乗り物】に乗ります／降ります","【場所】から【場所】まで"],14:["【場所】にN（は）ありますか？","Nの【位置】にいます","ナA-なNですね／イA-いNですね"],15:["Nがほしいんですが","ナA-ですね／イA-いですね"],16:["【これ／それ／あれ】（は）いくらですか？","【この／その／あの】N","【数量】ずつ"],17:["V-ました／V-ませんでした","何もV-ませんでした","ナA-でした／イA-かったです","Nでした","Nじゃなかったです／ナA-じゃなかったです／イA-くなかったです"],18:["V-たいです","どこかV-ます","S1。あと、S2。","【場所】へ行きます","S1。それから、S2。","S1。それに、S2。／S1。でも、S2。"]},TIP={"1": "A small bow goes with a greeting. A light nod is fine with people you know, and a deeper bow is more polite.\nおはようございます is for the morning. With friends you can shorten it to おはよう.\nShop staff often say いらっしゃいませ when you walk in. You don't need to answer. A small nod is enough.", "2": "すみません can mean “excuse me”, “sorry” or “thank you”, depending on the moment. It is also a good way to get someone's attention.\nIf you don't understand, say もう一度お願いします (once more, please) or ゆっくりお願いします (slowly, please). People are glad to repeat.\nSigns, menus and brand names use a lot of katakana for foreign words. Reading katakana helps you in shops and restaurants.", "3": "To introduce yourself, say はじめまして, then your name, then どうぞよろしくお願いします.\nUse family name + さん for other people. Never add さん to your own name.\nAt work, business cards (名刺) are usually given and received with both hands.", "4": "Japanese addresses go from big to small: prefecture, city, ward, then the block and building number.\nIn homes, you take your shoes off at the entrance (玄関). There is often a step up from the entrance.\nWhen you say where you live, the city or ward is enough. You don't give the exact address.", "5": "Say いただきます before you eat and ごちそうさまでした when you finish.\nSlurping noodles is normal and fine in Japan.\nDon't stand chopsticks upright in rice, and don't pass food from chopsticks to chopsticks.", "6": "Tipping is not done in Japan.\nMany restaurants bring free water and a hand towel (おしぼり) when you sit down.\nIn some restaurants you buy a ticket from a machine at the door first, then give it to the staff.", "7": "Apartments are described with codes such as 1K and 1LDK: the number is the rooms, L is the living room, D the dining area and K the kitchen.\nMany homes have separate slippers for the toilet. Change into them and back again.\nRubbish is sorted into burnable, plastic, cans and more, and each type has its own collection day. Check your local rules.", "8": "Use さん for other people, but not for the people of your own company when you talk to someone outside it.\nIn Japan the ground floor is 1階. Buildings have a floor guide near the entrance.\nTo ask for a place, say the name and then はどこですか. Staff will often point or even walk you there.", "9": "Many offices and schools take lunch around noon. Lunch boxes (お弁当) and convenience store lunches are very common.\nTimetables use the 24-hour clock, and trains run very close to the minute.\nWhen you leave before your colleagues, you can say お先に失礼します.", "10": "To borrow something, ask すみません、〜を貸してください, and thank the person when you return it.\nColleagues greet each other with お疲れさまです during the day, and it works in many situations.\nUse 〜てください for polite requests. It sounds friendly and not too strong.", "11": "Manga and anime are very popular. Books are read from right to left, starting at the back cover.\nKaraoke and game centres are popular hobbies. Asking 趣味は何ですか is a good way to start a conversation.\nManga cafés let you read and relax by the hour.", "12": "After work, friends and colleagues often go to an 飲み会. The first drink is usually with a toast: かんぱい.\nIt's polite to pour drinks for others before you pour your own.\nTo say no politely, soften it: ちょっと… is a common way to decline.", "13": "Many buses have you get on at the back and pay at the front when you get off. This changes by city, so look at the signs.\nIC cards such as Suica and PASMO work on trains and on many buses.\nKeep phone calls off on trains and buses. People speak quietly.", "14": "Adding ね at the end, as in 大きいですね, asks the other person to agree. It's very common in small talk.\nThe sign at a building's entrance lists the shops or offices on each floor.\nOn escalators, people stand on one side to let others pass. Which side depends on the region.", "15": "Convenience stores (コンビニ) are open all day and sell batteries, food, tickets and more.\nDrugstores and 100-yen shops are also good for small everyday items.\nSome shops give tourists tax-free shopping if you show your passport.", "16": "Look for 税込 on price tags. It means the tax is already included.\nAt many registers you put your money on a small tray instead of handing it over.\nCash is still common, but IC cards and credit cards are accepted in more and more shops.", "17": "To say where you went, use 〜に行きました, as in 映画に行きました.\nIn a cinema, people keep quiet during the film and wait until it ends to talk.\nGolden Week at the end of April and the start of May is very busy. Book trains and hotels early.", "18": "Wash and rinse your body before you get into a hot spring bath. The bath is only for soaking.\nSome hot springs don't allow tattoos. Check before you go.\nKeep the small towel out of the water and tie up long hair."};
 /* Original practice sentences for each activity, written for this app (not copied from the book): "Japanese|reading|English" */
 var PRD={
 1:[["おはようございます||Good morning.","こんにちは||Hello.","こんばんは||Good evening.","はじめまして||Nice to meet you.","おげんきですか||How are you?","げんきです||I'm fine."],
@@ -3474,11 +3474,13 @@ function build(){
       z:si===st.length-1?"end of L"+l[0]:"end of "+p[p.length-1].split(" · ")[0]})})});
 }
 function cnt(o){var m=ST[o.k]|0,c=0,i;for(i=0;i<o.p.length;i++)if((m>>i)&1)c++;return c}
+/* only the 0812 PIN entry sets this: every stage is open, not just the next one */
+var ALLOPEN=false;try{localStorage.removeItem("dojoRoadOpen")}catch(e){}
 function render(){
   build();var h="",tot=0,dn=0,nxt=-1;
   INFO.forEach(function(o,ix){var c=cnt(o);tot+=o.p.length;dn+=c;if(nxt<0&&c<o.p.length)nxt=ix});
   INFO.forEach(function(o,ix){
-    var full=cnt(o)===o.p.length,m=ST[o.k]|0,lock=nxt>=0&&ix>nxt;
+    var full=cnt(o)===o.p.length,m=ST[o.k]|0,lock=!ALLOPEN&&nxt>=0&&ix>nxt;
     if(o.first)h+='<div class="rban"><div class="rbi"><small>'+rbw(LM==="en"?"LESSON "+o.l[0]:LM==="jp"?"第"+o.l[0]+"課":"第"+o.l[0]+"課 · LESSON "+o.l[0])+' · '+rbw(ltop(o.l))+'</small><b>'+(LM==="both"?rbw(TJ[o.l[0]])+'<span class="rbe">'+o.l[1]+'</span>':rbw(ltit(o.l)))+'</b></div></div>';
     h+='<div class="rpn"><button class="rnode'+(full?' full':'')+(ix===nxt?' nxt':'')+(lock?' lock':'')+'" data-ix="'+ix+'" style="transform:translateX('+OFF[ix%4]+'px)" aria-label="Stage '+o.no+(lock?' (locked)':'')+'"'+(lock?' aria-disabled="true"':'')+'>'+ring(o.p.length,m,84)+'<span>'+(lock?'🔒':full?'✓':o.no)+'</span>'+(ix===nxt?'<em>START</em>':'')+'</button></div>';
   });
@@ -3590,7 +3592,17 @@ function fgSent(j,r){
 /* read-aloud: tokens of a practice sentence (display + kana reading) so spoken words can be highlighted */
 var KRX=/[\u3400-\u9fff\u3005]+/g,KKX=/^[\u3400-\u9fff\u3005]+$/,PUN="\\s、。？！?!「」…～・,.!";
 function hkN(c){return String(c).replace(/[\u30a1-\u30f6]/g,function(m){return String.fromCharCode(m.charCodeAt(0)-96)})}
-function fgTok(j,r){
+function kanaRo(c,nx,pv,first){
+  var P=/[\s、。，．？！?!「」…～・,.]/,sm={"ゃ":1,"ゅ":1,"ょ":1},r,n2,N=nx?hkN(nx):"";c=hkN(c);
+  if(sm[c])return"";
+  if(c==="っ"){n2=RMJ[N]||"";return /^ch/.test(n2)?"t":(n2?n2[0]:"")}
+  if(c==="ー"){var lv=(pv||"").match(/[aiueo](?![\s\S]*[aiueo])/);return lv?lv[0]:""}
+  if(c==="ん")return"n";
+  if((c==="は"||c==="へ")&&!first&&(!nx||P.test(nx)))return c==="は"?"wa":"e";
+  r=RMJ[c];if(r===undefined)return"";
+  if(sm[N]&&/i$/.test(r)&&r.length>1){var st=r.slice(0,-1),y=sm[N]&&{"ゃ":"a","ゅ":"u","ょ":"o"}[N];return(st==="sh"||st==="ch"||st==="j")?st+y:st+"y"+y}
+  return r}
+function fgTok(j,r,ro){
   var segs=j.match(/[\u3400-\u9fff\u3005]+|[^\u3400-\u9fff\u3005]/g)||[],re="^",i,g,m=null,ki=0,toks=[],html="",pr=new RegExp("^["+PUN+"]$");
   if(r&&/[\u3400-\u9fff]/.test(j)){
     for(i=0;i<segs.length;i++){g=segs[i];
@@ -3598,12 +3610,15 @@ function fgTok(j,r){
       else if(pr.test(g))re+="["+PUN+"]*";
       else re+=hkN(g).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
     try{m=new RegExp(re+"["+PUN+"]*$").exec(hkN(r))}catch(e){m=null}}
+  var pos=0,pv="";
   segs.forEach(function(g){
+    var gp=pos;pos+=g.length;
     if(KKX.test(g)){ki++;var rt=m?m[ki]:"";
-      html+='<span class="tk" data-i="'+toks.length+'">'+(rt?"<ruby>"+esc(g)+"<rt>"+esc(rt)+"</rt></ruby>":esc(g))+"</span>";
+      html+='<span class="tk" data-i="'+toks.length+'">'+(rt?"<ruby>"+esc(g)+"<rt>"+(ro&&toRomaji(rt)?'<span class="ro">'+esc(toRomaji(rt))+"</span><br>":"")+esc(rt)+"</rt></ruby>":esc(g))+"</span>";
       toks.push({d:hkN(g),r:rt?hkN(rt):""})}
     else if(pr.test(g))html+=esc(g);
-    else{html+='<span class="tk" data-i="'+toks.length+'">'+esc(g)+"</span>";toks.push({d:hkN(g),r:hkN(g)})}});
+    else{var kr=ro?kanaRo(g,j[gp+1],pv,gp===0):"";if(kr)pv=kr;
+      html+='<span class="tk" data-i="'+toks.length+'">'+(kr?"<ruby>"+esc(g)+'<rt class="ro">'+esc(kr)+"</rt></ruby>":esc(g))+"</span>";toks.push({d:hkN(g),r:hkN(g)})}});
   return{html:html,toks:toks};
 }
 /* audio acceptance: share of the sentence that must be heard to count as passed (Settings) */
@@ -3734,7 +3749,7 @@ function toRomaji(k){
     out+=r}
   return out.replace(/\s+/g," ").trim()}
 function paintAct(){
-  var A=AS,t=A.it[A.i],sk=A.sk,bd=document.getElementById("rpAct"),h="",n=A.it.length,lw=sk==="Listen"||sk==="Write",bc={Listen:"kata",Speak:"hira",Read:"kanji",Write:"hira"}[sk]||"hira",sp,q,nx,dn=0,tk;
+  var A=AS,t=A.it[A.i],sk=A.sk,bd=document.getElementById("rpAct"),h="",n=A.it.length,lw=sk==="Listen"||sk==="Write",bc={Listen:"kata",Listening:"hira",Read:"kanji",Write:"hira"}[sk]||"hira",sp,q,nx,dn=0,tk;
   stopRec();
   if(A.i>=n){bd.innerHTML='<div class="verdict"><b>'+(lw?"Finished · "+A.sc+" / "+n:"Finished")+'</b><span>Go again to keep practicing.</span></div><div class="row"><button id="aAg">Practice again</button></div>';bd.querySelector("#aAg").onclick=function(){A.it=shuf(A.it);A.i=0;A.sc=0;paintAct()};
     var dn2=document.getElementById("rpDone");if(dn2&&dn2.disabled){dn2.disabled=false;dn2.style.opacity="";dn2.textContent="Mark as done"};return}
@@ -3749,13 +3764,13 @@ function paintAct(){
     }else h+='<div class="typebox"><input id="aIn" autocomplete="off" placeholder="Type here"></div><div class="row"><button id="aCk">Check</button></div>';
     h+='<div class="verdict hide" id="aV"></div>';
   }else{
-    var rmj=sk==="Read"?toRomaji(t.r||t.j):"";
-    var tipT=(sk==="Speak"?"Tap 🔊 and listen, then tap to speak and say what you heard. The boxes turn green as you say each word. Show text & English is a hint. Say enough of it to unlock Next":"No audio here: read it yourself. Tap to speak and read it aloud. Say enough of it to unlock Next. The furigana and the 🔊 appear after you pass. Show romaji & English is a hint");
+    var rmj="";
+    var tipT=(sk==="Listening"?"Tap 🔊 and listen. Then tap 🎤 and say what you heard. If the mic can't hear you after your number of tries, or isn't available, a box opens so you can type it. The boxes turn green as you say each word. Show text, romaji & English is a hint. Say it or type it right to unlock Next":"No audio here: read it yourself. Tap to speak and read it aloud. Say enough of it to unlock Next. The furigana and the 🔊 appear after you pass. Show romaji & English is a hint");
     if(rmj)h+='<em class="inv rmT" id="aRm">'+esc(rmj)+'</em>';
-    h+='<div class="jrow"><b class="jp'+(sk==="Read"?' fgh':' cov')+'" id="aJ" style="font-size:30px;line-height:1.9">'+(tk=fgTok(t.j,t.r)).html+'</b><button class="spk'+(sk==="Read"?' hide':'')+'" id="aPl" aria-label="Play the model voice" title="Hear it">🔊</button><button class="bulb" id="aBulb" aria-label="How this works" title="'+esc(tipT)+'">💡</button><div class="tip hide" id="aTip">'+esc(tipT)+'</div>'+'</div>'+('<div class="rvw"><button class="rvt" id="aRv">'+(sk==="Read"?"Show romaji & English":"Show text & English")+'</button></div>');
+    h+='<div class="jrow"><b class="jp'+(sk==="Read"?' fgh':' cov')+'" id="aJ" style="font-size:30px;line-height:1.9">'+(tk=fgTok(t.j,t.r,true)).html+'</b><button class="spk'+(sk==="Read"?' hide':'')+'" id="aPl" aria-label="Play the model voice" title="Hear it">🔊</button><button class="bulb" id="aBulb" aria-label="How this works" title="'+esc(tipT)+'">💡</button><div class="tip hide" id="aTip">'+esc(tipT)+'</div>'+'</div>'+('<div class="rvw"><button class="rvt" id="aRv">'+(sk==="Read"?"Show romaji & English":"Show text, romaji & English")+'</button></div>');
     if(sk==="Read")h+=(t.e?'<em class="inv" id="aEn">'+esc(t.e)+'</em>':'');
     else h+=(t.e?'<em class="inv" id="aEn">'+esc(t.e)+'</em>':'')+(t.r?'<em class="inv" id="aRd">'+esc(t.r)+'</em>':'');
-    h+='</div><div class="row"><button class="pri" id="aMic">🎤 Tap to speak</button>'+'</div><div class="sub" id="aMicSt" style="margin-top:8px;font-size:13px">Tap to speak, then read the sentence aloud.</div>';
+    h+='</div><div class="row" style="margin-top:28px"><button class="pri" id="aMic">🎤 Tap to speak</button>'+'</div><div class="sub" id="aMicSt" style="margin-top:8px;font-size:13px">'+(sk==="Listening"?"Tap 🔊 and listen, then say it.":"Tap to speak, then read the sentence aloud.")+'</div>'+(sk==="Listening"?'<div id="aTw" class="hide"><div class="typebox"><input id="aTy" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Or type what you heard"></div><div class="row"><button id="aTc">Check</button></div><div class="sub" id="aTs" style="font-size:13px;min-height:18px"></div></div>':"");
   }
   h+='<div class="row"><button id="aNx" class="pri hide">'+(A.i===n-1?"Done ✓":"Next →")+'</button>'+(lw?'':'<button id="aSk" class="hide">Skip this one</button>')+'</div>';
   bd.innerHTML=h;q=function(i){return bd.querySelector("#"+i)};nx=function(){q("aNx").classList.remove("hide");if(q("aSk"))q("aSk").classList.add("hide")};
@@ -3764,13 +3779,19 @@ function paintAct(){
     var cl=function(){var t=document.getElementById("aTip");if(t)t.classList.add("hide");else document.removeEventListener("click",cl)};document.addEventListener("click",cl)}
   var shown=false;
   function setShown(v){shown=v;if(q("aEn"))q("aEn").classList.toggle("inv",!v);
-    if(sk==="Read"){if(q("aRm"))q("aRm").classList.toggle("inv",!v)}
-    else{var j=q("aJ");if(j)j.classList.toggle("cov",!v);if(q("aRd"))q("aRd").classList.toggle("inv",!v);if(v&&q("aPl"))q("aPl").classList.remove("hide")}
-    if(q("aRv"))q("aRv").textContent=(v?"Hide ":"Show ")+(sk==="Speak"?"text":"romaji")+" & English"}
+    if(q("aRm"))q("aRm").classList.toggle("inv",!v);
+    if(q("aJ"))q("aJ").classList.toggle("rom",v);
+    if(sk!=="Read"){var j=q("aJ");if(j)j.classList.toggle("cov",!v);if(q("aRd"))q("aRd").classList.toggle("inv",!v);if(v&&q("aPl"))q("aPl").classList.remove("hide")}
+    if(q("aRv"))q("aRv").textContent=(v?"Hide ":"Show ")+(sk==="Listening"?"text, romaji":"romaji")+" & English"}
   /* Read: the button shows the romaji above the sentence and the English; passing the mic also shows the furigana and the 🔊 */
   function rvl(){setShown(true);if(sk==="Read"){if(q("aJ"))q("aJ").classList.remove("fgh");if(q("aPl"))q("aPl").classList.remove("hide")}}
-  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aSk")&&q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY))q("aSk").classList.remove("hide")});
+  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY)){if(q("aSk"))q("aSk").classList.remove("hide");if(q("aTw")){q("aTw").classList.remove("hide");if(hard)q("aTs").textContent="The mic isn't working here. Type what you heard."}}});
   if(q("aSk"))q("aSk").onclick=function(){q("aNx").onclick()};
+  if(q("aTc")){var tyOk=function(){var u=hkN(nrm(q("aTy").value)).toLowerCase();if(!u)return;
+      var rm=function(x){return toRomaji(x).replace(/[\s,.?!']/g,"")},ok=u===hkN(nrm(t.j)).toLowerCase()||(t.r&&u===hkN(nrm(t.r)).toLowerCase())||u===rm(t.r||t.j).toLowerCase();
+      if(ok){chime(true);q("aTs").textContent="✓ Correct";nx();rvl();if(window._micReset)window._micReset()}
+      else{tries++;q("aTs").textContent="✗ Not quite. Listen again and try once more.";if(q("aSk")&&q("aNx").classList.contains("hide")&&tries>=AUDTRY)q("aSk").classList.remove("hide")}};
+    q("aTc").onclick=tyOk;q("aTy").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();tyOk()}}}
   q("aNx").onclick=function(){if(A.i===n-1){var o2=pS.o;ST[o2.k]=(ST[o2.k]|0)|(1<<pS.j);save();back();return}A.i++;paintAct()};
   function res(ok){var v=q("aV");v.classList.remove("hide");v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(t.r?t.j+" ("+t.r+")":t.j)+(t.e?"<br>"+esc(t.e):"")+'</span>';nx()}
   if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});if(ok)A.sc++;else b.classList.add("bad");res(ok)}});
@@ -3778,8 +3799,73 @@ function paintAct(){
   if(q("aRv"))q("aRv").onclick=function(){setShown(!shown)};
 }
 function openPr(o,j){pS={o:o,j:j};rp=cur;rclose();paintPr();go("sRP")}
+var KWD={"名前": ["なまえ", "name"], "国": ["くに", "country"], "私": ["わたし", "I / me"], "父": ["ちち", "(my) father"], "母": ["はは", "(my) mother"], "子ども": ["こども", "child"], "日本": ["にほん", "Japan"], "水": ["みず", "water"], "食べます": ["たべます", "to eat"], "飲みます": ["のみます", "to drink"], "魚": ["さかな", "fish"], "肉": ["にく", "meat"], "好き（な）": ["すき（な）", "to like / favorite"], "家": ["いえ", "house / home"], "新しい": ["あたらしい", "new"], "広い": ["ひろい", "wide / spacious"], "古い": ["ふるい", "old (not for people)"], "上": ["うえ", "above / up"], "下": ["した", "below / under"], "中": ["なか", "inside / middle"], "月": ["つき", "moon / month"], "火": ["ひ", "fire"], "木": ["き", "tree / wood"], "金": ["かね", "money / gold"], "土": ["つち", "earth / soil"], "日": ["ひ", "sun / day"], "～曜日": ["～ようび", "day of the week"], "朝": ["あさ", "morning"], "昼": ["ひる", "noon / daytime"], "夜": ["よる", "night"], "～時": ["～じ", "o'clock"], "～分": ["～ふん", "minutes"], "～半": ["～はん", "half past"], "～枚": ["～まい", "counter for flat things"], "読みます": ["よみます", "to read"], "聞きます": ["ききます", "to listen / to hear"], "見ます": ["みます", "to see / to watch"], "本": ["ほん", "book"], "友だち": ["ともだち", "friend"], "何": ["なに", "what"], "～年": ["～ねん", "year"], "～月": ["～がつ", "month"], "～日": ["～にち", "day of the month"], "今日": ["きょう", "today"], "今週": ["こんしゅう", "this week"], "今度": ["こんど", "this time / next time"], "東": ["ひがし", "east"], "西": ["にし", "west"], "南": ["みなみ", "south"], "北": ["きた", "north"], "会社": ["かいしゃ", "company"], "来ます": ["きます", "to come"], "行きます": ["いきます", "to go"], "乗ります": ["のります", "to ride / to get on"], "大きい": ["おおきい", "big"], "小さい": ["ちいさい", "small"], "高い": ["たかい", "tall / expensive"], "低い": ["ひくい", "low"], "前": ["まえ", "front / before"], "後ろ": ["うしろ", "behind"], "横": ["よこ", "side / beside"], "入口": ["いりぐち", "entrance"], "出口": ["でぐち", "exit"], "～階": ["～かい", "floor (counter)"], "押す": ["おす", "to push"], "引く": ["ひく", "to pull"], "安い": ["やすい", "cheap"], "一": ["いち", "one"], "二": ["に", "two"], "三": ["さん", "three"], "四": ["よん", "four"], "五": ["ご", "five"], "六": ["ろく", "six"], "七": ["なな", "seven"], "八": ["はち", "eight"], "九": ["きゅう", "nine"], "十": ["じゅう", "ten"], "百": ["ひゃく", "hundred"], "千": ["せん", "thousand"], "万": ["まん", "ten thousand"], "～円": ["～えん", "yen"], "休み": ["やすみ", "rest / holiday"], "映画": ["えいが", "movie"], "日本語": ["にほんご", "Japanese language"], "勉強します": ["べんきょうします", "to study"], "買います": ["かいます", "to buy"], "温泉": ["おんせん", "hot spring"], "予定": ["よてい", "plan / schedule"], "来週": ["らいしゅう", "next week"], "会います": ["あいます", "to meet"], "入ります": ["はいります", "to enter"], "旅行します": ["りょこうします", "to travel"], "はい": ["はい", "yes"], "いいえ": ["いいえ", "no"], "ありがとう": ["ありがとう", "thank you"], "すみません": ["すみません", "excuse me / sorry"], "ごめんなさい": ["ごめんなさい", "I'm sorry"], "おねがいします": ["おねがいします", "please (a request)"], "どうぞ": ["どうぞ", "please (go ahead)"], "さようなら": ["さようなら", "goodbye"], "おやすみなさい": ["おやすみなさい", "good night"], "どういたしまして": ["どういたしまして", "you're welcome"], "コーヒー": ["コーヒー", "coffee"], "ジュース": ["ジュース", "juice"], "パン": ["パン", "bread"], "ビール": ["ビール", "beer"], "テレビ": ["テレビ", "television"], "ホテル": ["ホテル", "hotel"], "トイレ": ["トイレ", "toilet"], "タクシー": ["タクシー", "taxi"], "バス": ["バス", "bus"], "レストラン": ["レストラン", "restaurant"]};
+var GRX={"3": [["N is …", "Says what something or someone is.", [["やまださんは せんせいです。", "Yamada-san is a teacher."], ["わたしは がくせいです。", "I am a student."]]], ["I came from [place]", "Says where you are from. Put the place before から.", [["にほんから きました。", "I came from Japan."], ["アメリカから きました。", "I came from America."]]], ["And N? / What about N?", "Asks the same question back to the other person.", [["わたしは がくせいです。 あなたは？", "I am a student. And you?"], ["たなかさんは？", "And Tanaka-san? / What about Tanaka-san?"]]], ["Question: add か", "Add か to the end of a sentence to make it a question.", [["がくせいですか？", "Are you a student?"], ["にほんじんですか？", "Are you Japanese?"]]], ["N too / also", "も takes the place of は and means “too”.", [["たなかさんも がくせいです。", "Tanaka-san is a student too."], ["わたしも にほんじんです。", "I am Japanese too."]]], ["N is not …", "じゃないです is the “not” form of です.", [["わたしは せんせいじゃないです。", "I am not a teacher."], ["たなかさんは にほんじんじゃないです。", "Tanaka-san is not Japanese."]]]], "4": [["N1 and N2", "と joins two nouns, like “and”.", [["ちちと ははです。", "It is my father and mother."], ["ともだちと わたしです。", "It is my friend and me."]]], ["Question words", "Put a question word like なに (what) or だれ (who) before ですか.", [["おなまえは なんですか？", "What is your name?"], ["この ひとは だれですか？", "Who is this person?"]]], ["I live in [place]", "に shows the place. すんでいます means “live”.", [["とうきょうに すんでいます。", "I live in Tokyo."], ["おおさかに すんでいます。", "I live in Osaka."]]], ["N1's N2", "の connects two nouns. The first noun owns or describes the second.", [["わたしの なまえは ジョンです。", "My name is John."], ["ともだちの ねこです。", "It is my friend's cat."]]]], "5": [["Like / don't like N", "が すきです means “like”. じゃないです makes it negative.", [["さかなが すきです。", "I like fish."], ["にくは すきじゃないです。", "I don't like meat."]]], ["N is a bit… (a polite no)", "A soft way to say no. Leave the sentence unfinished.", [["わさびは ちょっと…。", "Wasabi is a bit… (I would rather not.)"], ["おさけは ちょっと…。", "Alcohol is a bit… (No, thank you.)"]]], ["Do you V?", "ますか asks a question. In casual speech, use る？ instead.", [["おちゃを のみますか？", "Do you drink tea?"], ["おちゃ のむ？", "Do you drink tea? (casual)"]]], ["V + N (object)", "を marks the thing you do the verb to.", [["パンを たべます。", "I eat bread."], ["コーヒーを のみます。", "I drink coffee."]]], ["Don't V", "ません or ないです is the “don't” form of a verb.", [["あさごはんは たべません。", "I don't eat breakfast."], ["おさけは のまないです。", "I don't drink alcohol."]]], ["Always / often V", "Put いつも (always) or よく (often) before the verb.", [["いつも パンを たべます。", "I always eat bread."], ["よく おちゃを のみます。", "I often drink tea."]]]], "6": [["N, please", "Say the thing, then おねがいします or ください to ask for it.", [["コーヒー、おねがいします。", "Coffee, please."], ["みず、ください。", "Water, please."]]], ["I'll have N", "Use にします to say what you decide to order.", [["わたしは カレーにします。", "I'll have the curry."], ["ハンバーガーにします。", "I'll have a hamburger."]]], ["N, [number], please", "Say the number after the thing you order.", [["ハンバーガー、ふたつ おねがいします。", "Two hamburgers, please."], ["コーヒー、ひとつ おねがいします。", "One coffee, please."]]], ["Do you have N?", "ありますか asks if the place has something.", [["メニューは ありますか？", "Do you have a menu?"], ["みずは ありますか？", "Do you have water?"]]]], "7": [["This place is [place]", "Says what this room or place is.", [["ここは だいどころです。", "This is the kitchen."], ["ここは リビングです。", "This is the living room."]]], ["There is N at [place]", "に あります says that something (not a person) is in a place.", [["へやに テーブルが あります。", "There is a table in the room."], ["だいどころに でんしレンジが あります。", "There is a microwave in the kitchen."]]], ["There is no N", "ありません or ないです is the “there isn't” form.", [["へやに テレビは ありません。", "There is no TV in the room."], ["エアコンは ないです。", "There is no air conditioner."]]], ["Adjective + です", "い-adjectives end in い and take です. な-adjectives take です without the な.", [["へやは ひろいです。", "The room is wide."], ["へやは しずかです。", "The room is quiet."]]], ["Not + adjective", "い-adjectives: change い to くないです. な-adjectives: add じゃないです.", [["へやは ひろくないです。", "The room is not wide."], ["へやは しずかじゃないです。", "The room is not quiet."]]]], "8": [["V at [place]", "で shows where an action happens.", [["しょくどうで ひるごはんを たべます。", "I eat lunch in the cafeteria."], ["かいぎしつで うちあわせを します。", "I have a meeting in the meeting room."]]], ["[Person] is at [place]", "います means a person or an animal is in a place.", [["やまださんは しょくどうに います。", "Yamada-san is in the cafeteria."], ["ねこは へやに います。", "The cat is in the room."]]], ["[Person] is not here", "いません or いないです is the “is not here” form.", [["やまださんは いません。", "Yamada-san is not here."], ["ねこは いないです。", "The cat is not here."]]], ["[Thing] is here / there", "ここ is near me, そこ is near you, あそこ is far from both.", [["はさみは そこに あります。", "The scissors are there (near you)."], ["トイレは あそこに あります。", "The toilet is over there."]]], ["N is at the [position] of N", "Put the position word after の: うえ (on), した (under), なか (in).", [["はさみは つくえの うえに あります。", "The scissors are on the desk."], ["ペンは かばんの なかに あります。", "The pen is in the bag."]]]], "9": [["At [time] / around [time]", "に gives the exact time. ごろ means “around”.", [["ななじに おきます。", "I get up at 7:00."], ["ななじごろ おきます。", "I get up around 7:00."]]], ["From [time] to [time]", "から is “from” and まで is “until”.", [["くじから ごじまで はたらきます。", "I work from 9 to 5."], ["ひるやすみは じゅうにじから いちじまでです。", "The lunch break is from 12 to 1."]]], ["[Day / time] is good for me", "Say the day or time and add がいいです.", [["にちようびが いいです。", "Sunday is good for me."], ["ごごが いいです。", "The afternoon is good for me."]]]], "10": [["Please V / V (casual)", "て-form + ください is a polite request. The て-form alone is casual. てくれる？ asks a friend for a favor.", [["ちょっと てつだって ください。", "Please help me a little."], ["ちょっと てつだって。", "Help me a little. (casual)"]]], ["It's N, right?", "ですね checks something or agrees with it.", [["ホッチキスですね。", "It's the stapler, right?"], ["あしたですね。", "It's tomorrow, right?"]]], ["Lend me N / May I borrow N?", "かしてください asks someone to lend. かりてもいいですか asks permission to borrow.", [["ペン、かしてください。", "Please lend me a pen."], ["ペンを かりても いいですか？", "May I borrow the pen?"]]]], "11": [["What is N?", "なんですか asks what something is.", [["しゅみは なんですか？", "What is your hobby?"], ["これは なんですか？", "What is this?"]]], ["What kind of N", "どんな is put before a noun to ask what kind.", [["どんな まんがが すきですか？", "What kind of manga do you like?"], ["どんな おんがくですか？", "What kind of music is it?"]]], ["Not very + adjective", "あまり goes with the “not” form.", [["あまり しずかじゃないです。", "It is not very quiet."], ["あまり たかくないです。", "It is not very expensive."]]], ["Sometimes / usually V", "Words for how often: いつも (always), たいてい (usually), よく (often), ときどき (sometimes).", [["ときどき まんがを よみます。", "I sometimes read manga."], ["たいてい うちで ゆっくり します。", "I usually relax at home."]]], ["V with [person] at [place]", "と means “with” and で shows the place.", [["ともだちと カフェで はなします。", "I talk with a friend at a cafe."], ["かぞくと うちで ごはんを たべます。", "I eat with my family at home."]]]], "12": [["There is an event at [place] on [date]", "に gives the date, で gives the place, and があります says there is an event.", [["どようびに こうえんで なつまつりが あります。", "There is a summer festival at the park on Saturday."], ["らいしゅうの にちようびに ホールで コンサートが あります。", "There is a concert at the hall next Sunday."]]], ["Go to N", "に shows where you go. Use it with a place or an event.", [["えいがに いきます。", "I go to a movie."], ["うみに いきます。", "I go to the sea."]]], ["Won't you V?", "ませんか is a friendly invitation.", [["いっしょに いきませんか？", "Would you like to go together?"], ["おちゃを のみませんか？", "Would you like to have some tea?"]]], ["Let's V", "ましょう means “let's”.", [["いっしょに いきましょう。", "Let's go together."], ["たべましょう。", "Let's eat."]]], ["Go to V", "Take the verb without ます and add に いきます.", [["ごはんを たべに いきます。", "I go to eat a meal."], ["ともだちに あいに いきます。", "I go to meet a friend."]]]], "13": [["Does this [vehicle] go to [place]?", "Asks if a bus or train goes to a place.", [["この バスは くうこうに いきますか？", "Does this bus go to the airport?"], ["この でんしゃは しぶやに いきますか？", "Does this train go to Shibuya?"]]], ["Is this [place]?", "Asks if the place you are at is a certain place.", [["ここは とうきょうえきですか？", "Is this Tokyo Station?"], ["ここは しんじゅくですか？", "Is this Shinjuku?"]]], ["Come by [vehicle]", "で shows how you travel.", [["でんしゃで きます。", "I come by train."], ["バスで きます。", "I come by bus."]]], ["It takes [time]", "かかります says how long something takes.", [["いちじかんぐらい かかります。", "It takes about one hour."], ["ごふん かかります。", "It takes five minutes."]]], ["Get on / get off", "Use に for getting on and を for getting off.", [["しんじゅくで でんしゃに のります。", "I get on the train at Shinjuku."], ["しぶやで でんしゃを おります。", "I get off the train at Shibuya."]]], ["From [place] to [place]", "から is “from” and まで is “to”.", [["えきから がっこうまで ごふんです。", "It is five minutes from the station to school."], ["うちから えきまで あるきます。", "I walk from home to the station."]]]], "14": [["Is there N at [place]?", "Asks if there is something at a place.", [["ちかくに トイレは ありますか？", "Is there a toilet nearby?"], ["ここに コンビニは ありますか？", "Is there a convenience store here?"]]], ["[Person] is at the [position] of N", "Says where a person is, using a position word after の.", [["わたしは えきの まえに います。", "I am in front of the station."], ["やまださんは かいさつの よこに います。", "Yamada-san is beside the ticket gate."]]], ["What a [adjective] N, isn't it", "い-adjective + N, or な-adjective + な + N. ね asks the other person to agree.", [["おおきい たてものですね。", "It is a big building, isn't it."], ["しずかな まちですね。", "It is a quiet town, isn't it."]]]], "15": [["I'd like N, but…", "A polite way to ask a shop for something without saying “give me”.", [["でんちが ほしいんですが…。", "I would like some batteries… (Do you have any?)"], ["かさが ほしいんですが…。", "I would like an umbrella… (Do you have one?)"]]], ["Adjective + ですね", "A comment on something, asking the other person to agree.", [["かっこいいですね。", "That is cool, isn't it."], ["きれいですね。", "That is pretty, isn't it."]]]], "16": [["How much is this / that?", "いくらですか asks the price.", [["これは いくらですか？", "How much is this?"], ["あれは いくらですか？", "How much is that one over there?"]]], ["This / that N", "この is near me, その is near you, あの is far from both. They go before a noun.", [["この Tシャツは いくらですか？", "How much is this T-shirt?"], ["あの かばんを ください。", "That bag over there, please."]]], ["[Number] each", "ずつ means “each” or “at a time”.", [["ふたつずつ ください。", "Two of each, please."], ["ひとつずつ おねがいします。", "One of each, please."]]]], "17": [["Did / didn't V", "ました is the past of ます. ませんでした is the past of ません.", [["えいがを みました。", "I watched a movie."], ["テレビを みませんでした。", "I didn't watch TV."]]], ["Didn't V anything", "なにも goes with the “didn't” form.", [["なにも しませんでした。", "I didn't do anything."], ["きのうは なにも たべませんでした。", "I didn't eat anything yesterday."]]], ["Was + adjective", "い-adjective: change い to かったです. な-adjective: change です to でした.", [["たのしかったです。", "It was fun."], ["きれいでした。", "It was pretty."]]], ["N was", "でした is the past of です.", [["きのうは あめでした。", "Yesterday was rainy."], ["にちようびは やすみでした。", "Sunday was a day off."]]], ["Wasn't", "N and な-adjective: じゃなかったです. い-adjective: くなかったです.", [["あめじゃなかったです。", "It wasn't rainy."], ["たのしくなかったです。", "It wasn't fun."]]]], "18": [["I want to V", "Take the verb without ます and add たいです.", [["おんせんに いきたいです。", "I want to go to a hot spring."], ["ふねに のりたいです。", "I want to ride a boat."]]], ["V somewhere", "どこか means “somewhere”.", [["どこか いきますか？", "Are you going somewhere?"], ["どこか いきたいです。", "I want to go somewhere."]]], ["Sentence 1. Also, sentence 2.", "あと adds one more thing to what you just said.", [["ラーメンを たべます。 あと、ぎょうざも たべます。", "I eat ramen. Also, I eat gyoza."], ["おんせんに いきます。 あと、ふねにも のります。", "I go to a hot spring. Also, I ride a boat."]]], ["Go to [place] (へ)", "へ is read “e”. It means the same as に when you go somewhere.", [["にほんへ いきます。", "I am going to Japan."], ["おんせんへ いきます。", "I am going to a hot spring."]]], ["Sentence 1. And then, sentence 2.", "それから means “after that”.", [["あさ おんせんに いきます。 それから、ひるごはんを たべます。", "In the morning I go to a hot spring. After that, I eat lunch."], ["シャワーを あびます。 それから、ねます。", "I take a shower. Then I go to bed."]]], ["Besides / But", "それに adds a reason. でも shows a contrast.", [["ここは やすいです。 それに、おいしいです。", "This place is cheap. Besides, it is good."], ["いきたいです。 でも、おかねが ありません。", "I want to go. But I have no money."]]]]};
+function kwClean(h){return String(h).replace(/（.*?）/g,"").replace(/～/g,"")}
+function kwEnts(d){var out=[];String(d).split("　").forEach(function(w){var x=KWD[w];if(x)out.push({k:w,h:x[0],e:x[1]})});return out}
+/* Kanji / Hiragana / Katakana Words: an introduction list, then a 4-choice quiz */
+function kwRun(box,E,o,j){
+  function sub(x){return x.h!==x.k?x.h:toRomaji(x.h)}
+  function intro(){
+    box.innerHTML='<p class="sub">Look at each word and tap it to hear it. When you are ready, start the quiz.</p>'+E.map(function(x,i){return '<div class="rmrow" data-i="'+i+'" style="cursor:pointer"><span class="k" style="font-size:26px;min-width:0">'+esc(x.k)+'</span><span class="t" style="margin-left:12px;flex:1"><b style="font-size:16px">'+esc(sub(x))+'</b><small>'+esc(x.e)+'</small></span><span class="n">🔊</span></div>'}).join("")+'<div class="row" style="margin-top:14px"><button class="pri" id="kwGo">Start quiz →</button></div>';
+    box.querySelectorAll(".rmrow").forEach(function(r){r.onclick=function(){say(kwClean(E[+r.dataset.i].h))}});
+    box.querySelector("#kwGo").onclick=quiz}
+  function val(y,t){return t==="e"?y.e:t==="h"?y.h:y.k}
+  function quiz(){
+    var Q=shuf(E.slice()).map(function(x){var a=x.h!==x.k?["e","h"]:["e","j"];return{x:x,t:a[Math.random()<.5?0:1],r:0}}),i=0,n=Q.length,sc=0;
+    function paint(){
+      var c=Q[i],x=c.x,t=c.t,ans=val(x,t),pool=[],seen={};seen[ans]=1;
+      E.forEach(function(y){var v=val(y,t);if(!seen[v]){seen[v]=1;pool.push(v)}});
+      var ch=shuf([ans].concat(shuf(pool).slice(0,3))),big=t==="j"?'<b style="font-size:26px">'+esc(x.e)+'</b>':'<b style="font-size:44px">'+esc(x.k)+'</b>',
+          ask=t==="e"?"What does this mean?":t==="h"?"How do you read this?":"Which Japanese word is this?";
+      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+'</span></div><div class="prompt"><span class="sbadge kanji">Word</span>'+big+'<small>'+ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="kwV"></div><div class="row"><button class="pri hide" id="kwNx">Next →</button></div>';
+      box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
+        var ok=b.dataset.v===ans;
+        box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===ans)z.classList.add("good")});
+        if(ok){if(!c.r)sc++}else{b.classList.add("bad");if(!c.r)Q.push({x:x,t:t==="e"?(x.h!==x.k?"h":"j"):"e",r:1})}
+        var v=box.querySelector("#kwV");v.classList.remove("hide");
+        v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(x.k)+(x.h!==x.k?' · '+esc(x.h):'')+'<br>'+esc(x.e)+'</span>';
+        box.querySelector(".top .score:last-child").textContent="✓ "+sc;
+        var nx=box.querySelector("#kwNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Done ✓":"Next →";
+        say(kwClean(x.h));
+        nx.onclick=function(){if(i===Q.length-1){ST[o.k]=(ST[o.k]|0)|(1<<j);save();back();return}i++;paint()}}})}
+    paint()}
+  intro()}
+function grInfo(l,p){var a=GR[l]||[],i=a.indexOf(p),g=GRX[l];return i>=0&&g&&g[i]?{p:p,s:g[i][0],x:g[i][1],ex:g[i][2]}:null}
+function grEnts(l,d){var out=[];String(d).split("\n").forEach(function(p){var g=grInfo(l,p);if(g)out.push(g)});return out}
+/* Grammar Notes: each pattern with a plain explanation and examples, then a short quiz */
+function grRun(box,E,o,j,l){
+  var allS=[],allJ=[];Object.keys(GRX).forEach(function(k){GRX[k].forEach(function(g){allS.push(g[0]);g[2].forEach(function(e){allJ.push(e[0])})})});
+  function ro(jp){return /[A-Za-z]/.test(jp)?"":toRomaji(jp)}
+  function intro(){
+    box.innerHTML='<p class="sub">In a pattern, the letters are placeholders: N is a noun (a person, thing or place), V is a verb, and S is a whole sentence. Read each one, tap an example to hear it, then start the practice.</p>'+E.map(function(g,gi){return '<div class="atc"><b>'+esc(g.p)+'</b><span style="color:var(--acc);font-weight:600;display:block;margin-top:2px">'+esc(g.s)+'</span><span>'+esc(g.x)+'</span>'+g.ex.map(function(e,ei){var r=ro(e[0]);return '<div class="grx" data-g="'+gi+'" data-e="'+ei+'" style="cursor:pointer;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--bg)"><div style="color:var(--ink);font-size:16px">🔊 '+esc(e[0])+'</div>'+(r?'<div style="color:var(--mute);font-size:12px">'+esc(r)+'</div>':'')+'<div style="color:var(--mute);font-size:13px">'+esc(e[1])+'</div></div>'}).join("")+'</div>'}).join("")+'<div class="row" style="margin-top:14px"><button class="pri" id="grGo">Start practice →</button></div>';
+    box.querySelectorAll(".grx").forEach(function(r){r.onclick=function(){say(E[+r.dataset.g].ex[+r.dataset.e][0].replace(/[…。？]/g," "))}});
+    box.querySelector("#grGo").onclick=quiz}
+  function uniq(first,extra,ans,n){var seen={},out=[];seen[ans]=1;first.concat(shuf(extra.slice())).forEach(function(v){if(out.length<n&&!seen[v]){seen[v]=1;out.push(v)}});return out}
+  function quiz(){
+    var Q=[];
+    E.forEach(function(g){
+      Q.push({t:"m",ask:"What does this pattern do?",big:'<b style="font-size:22px">'+esc(g.p)+'</b>',ans:g.s,wr:uniq(E.map(function(y){return y.s}),allS,g.s,3),fb:g.s+' · '+g.x,r:0});
+      var e=g.ex[0],jj=[];E.forEach(function(y){y.ex.forEach(function(z){jj.push(z[0])})});
+      Q.push({t:"s",ask:"Which sentence means this?",big:'<b style="font-size:20px">'+esc(e[1])+'</b>',ans:e[0],wr:uniq(jj,allJ,e[0],3),fb:e[0]+(ro(e[0])?'\n'+ro(e[0]):''),say:e[0],r:0})});
+    Q=shuf(Q);var i=0,n=Q.length,sc=0;
+    function paint(){
+      var c=Q[i],ch=shuf([c.ans].concat(c.wr.filter(function(v){return v!==c.ans})));
+      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+'</span></div><div class="prompt"><span class="sbadge hira">Grammar</span>'+c.big+'<small>'+c.ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="grV"></div><div class="row"><button class="pri hide" id="grNx">Next →</button></div>';
+      box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
+        var ok=b.dataset.v===c.ans;
+        box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===c.ans)z.classList.add("good")});
+        if(ok){if(!c.r)sc++}else{b.classList.add("bad");if(!c.r)Q.push({t:c.t,ask:c.ask,big:c.big,ans:c.ans,wr:c.wr,fb:c.fb,say:c.say,r:1})}
+        var v=box.querySelector("#grV");v.classList.remove("hide");
+        v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(c.fb).replace(/\n/g,"<br>")+'</span>';
+        box.querySelector(".top .score:last-child").textContent="✓ "+sc;
+        var nx=box.querySelector("#grNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Done ✓":"Next →";
+        if(c.say)say(c.say.replace(/[…。？]/g," "));
+        nx.onclick=function(){if(i===Q.length-1){ST[o.k]=(ST[o.k]|0)|(1<<j);save();back();return}i++;paint()}}})}
+    paint()}
+  intro()}
 function paintPr(){
-  var o=pS.o,j=pS.j,n=o.p[j],l=o.l[0],m=/^Activity (\d+) · (\w+)/.exec(n),ti="",sk="",d=o.d[j]||"",h="",bd=document.getElementById("rpBody"),q;
+  var o=pS.o,j=pS.j,n=o.p[j],l=o.l[0],m=/^Activity (\d+) · (\w+)/.exec(n),ti="",sk="",d=o.d[j]||"",h="",bd=document.getElementById("rpBody"),q,kwOn=false,grOn=false;
   stopRec();
   document.getElementById("rpT").textContent=n;
   document.getElementById("rpS").textContent="Lesson "+l+" · "+ltit(o.l);
@@ -3787,15 +3873,21 @@ function paintPr(){
   if(!hasJa())h+='<div class="verdict"><b>No Japanese voice</b><span>This phone has no Japanese text-to-speech voice, so there is no sound. Install one in the phone\'s text-to-speech settings; it then works offline.</span></div>';
   var its=m?actItems(l,+m[1]-1,ti):[];
   if(m&&its.length){h+='<div id="rpAct"></div>';AS={it:shuf(its),i:0,sc:0,sk:sk}
-  }else if(/Kanji Words/.test(n)&&d){
+  }else if(/(Kanji|Hiragana|Katakana) Words/.test(n)&&d&&kwEnts(d).length>=2){h+='<div id="kwBox"></div>';kwOn=true
+  }else if(/(Kanji|Hiragana|Katakana) Words/.test(n)&&d){
     h+='<p class="sub">Tap a word to hear it.</p>'+d.split("　").map(function(w){return '<div class="rmrow" data-say="'+esc(w.replace(/[～（）]/g,""))+'" style="cursor:pointer"><span class="k" style="font-size:22px;min-width:0">'+esc(w)+'</span><span class="n" style="margin-left:auto">▶</span></div>'}).join("");
+  }else if(/^Tips/.test(n)&&d){
+    h+='<p class="sub">Good to know about life in Japan.</p>'+d.split("\n").map(function(x){return '<div class="atc"><span style="color:var(--ink);font-size:15px;line-height:1.5">'+esc(x)+'</span></div>'}).join("");
+  }else if(/^Grammar/.test(n)&&d&&grEnts(l,d).length){h+='<div id="grBox"></div>';grOn=true
   }else if(/^Grammar/.test(n)&&d){
     h+='<p class="sub">Patterns in this lesson. Say your own sentence with each one.</p>'+d.split("\n").map(function(x){return '<div class="atc"><b>'+esc(x)+'</b></div>'}).join("");
   }else h+='<div class="verdict"><b>Nothing to practice here yet</b><span>Use the book for this part, then mark it as done.</span></div>';
-  var isDone=(ST[o.k]|0)>>j&1,lockD=!!(m&&its.length&&!isDone);
+  var isDone=(ST[o.k]|0)>>j&1,lockD=!!(m&&its.length&&!isDone)||((kwOn||grOn)&&!isDone);
   if(!lockD)h+='<div class="row" style="margin-top:20px"><button class="'+(isDone?"ok":"pri")+'" id="rpDone">'+(isDone?"Done ✓ · tap to untick":"Mark as done")+'</button></div>';
   bd.innerHTML=h;window.scrollTo(0,0);
   q=function(i){return bd.querySelector("#"+i)};
+  if(kwOn)kwRun(q("kwBox"),kwEnts(d),o,j);
+  if(grOn)grRun(q("grBox"),grEnts(l,d),o,j,l);
   if(q("rpDone"))q("rpDone").onclick=function(){ST[o.k]=(ST[o.k]|0)^(1<<j);save();back()};
   bd.querySelectorAll("[data-say]").forEach(function(r){r.onclick=function(){say(r.dataset.say)}});
   if(m&&its.length)paintAct();
@@ -3806,13 +3898,13 @@ function rclose(){sh.classList.remove("open");rsc.classList.remove("open");cur=-
 function paintSh(){
   var o=INFO[cur],m=ST[o.k]|0;
   sh.innerHTML='<div class="mdh"><i></i></div><div class="rshh">'+ring(o.p.length,m,64)+'<div><b>Stage '+o.no+' · Lesson '+o.l[0]+'</b><div class="sub" style="margin:2px 0 0">'+rbw(ltit(o.l))+'</div><div class="sub" style="margin:2px 0 0">'+o.a+' → '+o.z+'</div></div></div>'+
-    o.p.map(function(n,j){var on=(m>>j)&1;var t=o.d[j]?'<small>'+String(o.d[j]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")+'</small>':"";return '<button class="rrow'+(on?' on':'')+'" data-i="'+j+'"><span class="rck">'+(on?'✓':'')+'</span><span class="rtt"><b>'+n+'</b>'+t+'</span></button>'}).join("")+
+    o.p.map(function(n,j){var on=(m>>j)&1,lk=!ALLOPEN&&!on&&(m&((1<<j)-1))!==((1<<j)-1);var t=o.d[j]?'<small>'+String(o.d[j]).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\n/g,"<br>")+'</small>':"";return '<button class="rrow'+(on?' on':'')+(lk?' lock':'')+'" data-i="'+j+'"'+(lk?' aria-disabled="true"':'')+'><span class="rck">'+(on?'✓':lk?'🔒':'')+'</span><span class="rtt"><b>'+n+'</b>'+t+'</span></button>'}).join("")+
     '<button class="mbtn" id="roadX" style="justify-content:center">Close</button>';
 }
 box.onclick=function(e){var b=e.target.closest(".rnode");if(!b||b.classList.contains("lock"))return;cur=+b.dataset.ix;paintSh();sh.classList.add("open");rsc.classList.add("open")};
 sh.onclick=function(e){
   if(e.target.closest("#roadX")){rclose();return}
-  var b=e.target.closest(".rrow");if(!b||cur<0)return;
+  var b=e.target.closest(".rrow");if(!b||cur<0||b.classList.contains("lock"))return;
   var o=INFO[cur];if(e.target.closest(".rck")){ST[o.k]=(ST[o.k]|0)^(1<<+b.dataset.i);save();render();paintSh();return}
   openPr(o,+b.dataset.i);
 };
@@ -3835,10 +3927,11 @@ document.getElementById("roadLang").onchange=function(){LM=this.value;try{localS
 window.dojoRoadRender=function(){render();if(rp>=0){var c=rp;rp=-1;setTimeout(function(){if(c<INFO.length){cur=c;paintSh();sh.classList.add("open");rsc.classList.add("open")}},0)}};
 /* hidden entry from the v1.0 patch note: PIN, then the Roadmap */
 window.dojoAdmin=function(){
+  if(ALLOPEN){ALLOPEN=false;stack=["sHome"];show("sRoad");return}
   var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px";
   o.innerHTML='<h1 style="margin:0">Enter PIN</h1><input id="roadPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="font-size:20px;padding:10px;text-align:center;width:160px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><p id="roadPinM" class="sub" style="margin:0;min-height:18px"></p><div style="display:flex;gap:10px"><button id="roadPinX" class="mbtn" style="justify-content:center">Cancel</button><button id="roadPinOk" class="mbtn" style="justify-content:center">Open</button></div>';
   document.body.appendChild(o);var i=o.querySelector("#roadPin");i.focus();
-  function ok(){if(i.value==="0812"){document.body.removeChild(o);DU=true;try{localStorage.setItem("dojoRoadData","1")}catch(x){}stack=["sHome"];show("sRoad")}else{o.querySelector("#roadPinM").textContent="Wrong PIN";i.value=""}}
+  function ok(){if(i.value==="0812"){document.body.removeChild(o);DU=true;ALLOPEN=true;try{localStorage.setItem("dojoRoadData","1")}catch(x){}stack=["sHome"];show("sRoad")}else{o.querySelector("#roadPinM").textContent="Wrong PIN";i.value=""}}
   o.querySelector("#roadPinOk").onclick=ok;o.querySelector("#roadPinX").onclick=function(){document.body.removeChild(o)};
   i.onkeydown=function(e){if(e.key==="Enter")ok()};
 };
@@ -3894,6 +3987,8 @@ document.getElementById("moreRev").onclick=function(){mset(false);document.getEl
 .rvt{padding:6px 16px;font-size:13px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;line-height:1.2}
 .spk:active{background:var(--line)}
 .fgh rt{visibility:hidden}
+.jp .ro{font-size:10px;font-weight:400;color:var(--mute);letter-spacing:0;visibility:hidden}
+.jp.rom .ro{visibility:visible}
 .cov{color:transparent;user-select:none;-webkit-user-select:none}
 .cov rt{visibility:hidden}
 .cov .tk{background:var(--line);border-radius:8px}
@@ -3936,6 +4031,7 @@ button.rec{background:var(--acc);color:#fff}
 .rtt small{display:block;margin-top:3px;font-size:12px;line-height:1.35;color:var(--mute);font-weight:400}
 .rshh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .rrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;margin:0 0 8px;font-size:15px;cursor:pointer}
+.rrow.lock{opacity:.5;cursor:not-allowed}
 .rrow.on{border-color:var(--acc);background:rgba(192,57,43,.08)}
 .rck{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--onacc)}
 .rrow.on .rck{background:var(--acc);border-color:var(--acc)}
