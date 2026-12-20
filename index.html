@@ -3520,7 +3520,7 @@ function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function nrm(t){return String(t).normalize("NFKC").replace(/[\s、。，．？！?!…「」・,.]/g,"")}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function hasJa(){try{var v=speechSynthesis.getVoices();return !v.length||v.some(function(x){return /^ja/i.test(x.lang.replace("_","-"))})}catch(e){return false}}
-var _sayU=null,_sayT=0;
+var _sayU=null,_sayT=0,_jaV=null,_warm=false;
 function jaVoice(){try{var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang.replace("_","-"))});if(!vs.length)return null;
   var pref=["Kyoko","Otoya","O-Ren","Hattori","Google 日本語"],i,j;for(i=0;i<pref.length;i++)for(j=0;j<vs.length;j++)if(vs[j].name.indexOf(pref[i])>-1)return vs[j];return vs[0]}catch(e){return null}}
 function say(t,hook){
@@ -3531,14 +3531,18 @@ function say(t,hook){
     clearTimeout(_sayT);if(window._folClr)_folClr();
     var busy=ss.speaking||ss.pending;if(busy)ss.cancel();
     var go=function(){
-      var u=new SpeechSynthesisUtterance(t),v=jaVoice();u.lang=v?v.lang.replace("_","-"):"ja-JP";if(v)u.voice=v;u.rate=.85;u.volume=1;_sayU=u;
+      var u=new SpeechSynthesisUtterance(t),v=_jaV||(_jaV=jaVoice());u.lang=v?v.lang.replace("_","-"):"ja-JP";if(v)u.voice=v;u.rate=.85;u.volume=1;_sayU=u;
       u.onend=u.onerror=function(){_sayU=null};if(hook)hook(u);
       ss.speak(u);try{if(ss.paused)ss.resume()}catch(e){}
     };
-    if(micWas)_sayT=setTimeout(go,350);else if(busy)_sayT=setTimeout(go,120);else go();
+    if(micWas)_sayT=setTimeout(go,200);else if(busy)_sayT=setTimeout(go,90);else go();
   }catch(e){}
 }
-if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",function(){})}catch(e){}}
+/* the Japanese voice is picked once and kept, and the speech engine is warmed up on the first touch, so the first 🔊 tap on iPhone doesn't lag */
+if(window.speechSynthesis){try{_jaV=jaVoice();speechSynthesis.addEventListener("voiceschanged",function(){_jaV=jaVoice()})}catch(e){}
+  var _wm=function(){if(_warm)return;_warm=true;try{var w=new SpeechSynthesisUtterance(" "),v=_jaV||jaVoice();w.volume=0;w.lang=v?v.lang.replace("_","-"):"ja-JP";if(v)w.voice=v;speechSynthesis.speak(w)}catch(e){}
+    document.removeEventListener("touchend",_wm,true);document.removeEventListener("click",_wm,true)};
+  document.addEventListener("touchend",_wm,true);document.addEventListener("click",_wm,true)}
 /* the model voice: the word being spoken is highlighted and follows along (word-boundary events where the phone gives them, a timed estimate where it does not) */
 function sayFollow(sp,jEl,toks){
   var els=toks.map(function(x,i){return jEl.querySelector('.tk[data-i="'+i+'"]')}),cum=[],tot=0,tm=null,cur=-1,t0=0,gotB=false;
@@ -3634,7 +3638,7 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
       if(r.res[i]){e.classList.add("said");e.classList.remove("miss","now")}
       else{e.classList.remove("said","now");if(fin&&N)e.classList.add("miss");else e.classList.remove("miss");if(!now&&!fin){now=true;e.classList.add("now")}}}
     if(N&&!passed&&pct>=AUDACC){passed=true;chime(false);if(onPass)onPass(pct)}
-    if(N&&!fullDone&&toks.length&&r.res[toks.length-1]){fullDone=true;if(pct>=AUDACC&&!passed){passed=true;if(onPass)onPass(pct)}chime(r.ok===toks.length);if(wantOn){wantOn=false;try{micRg.stop()}catch(e){}}}
+    if(N&&!fullDone&&toks.length&&r.res[toks.length-1]){fullDone=true;if(pct>=AUDACC&&!passed){passed=true;if(onPass)onPass(pct)}chime(r.ok===toks.length);if(!wantOn&&typeof dEl!=="undefined"&&dEl&&document.activeElement===dEl)dEl.blur();if(wantOn){wantOn=false;try{micRg.stop()}catch(e){}}}
     if(!N){st.textContent=fin?"Didn't hear anything. Tap to speak and try again.":"Listening… read the sentence aloud.";return}
     st.textContent=(fin?(r.ok===toks.length?"✓ Well read":pct>=AUDACC?"✓ Passed · "+pct+"%":pct+"% · below "+AUDACC+"%, try again"):"Listening… "+pct+"%")+" · heard: "+T;
   }
@@ -3659,9 +3663,25 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
       on=false;wantOn=false;btn.textContent="🎤 Tap to speak";btn.classList.remove("rec");paintT(lastT,true);if(!passed)stuck()};
     rg.start();
   }
+  var dEl=null;
+  /* iPhone home-screen apps have no speech recognition, but the keyboard's own dictation mic works in a text box: read what it types the same way */
+  function dictMode(){
+    if(!dEl){dEl=document.createElement("input");dEl.type="text";dEl.setAttribute("lang","ja");dEl.setAttribute("autocomplete","off");dEl.setAttribute("autocorrect","off");dEl.setAttribute("autocapitalize","off");dEl.spellcheck=false;
+      dEl.placeholder="Tap here, then tap the 🎤 on your keyboard";dEl.style.cssText="width:100%;margin-top:8px;font-size:18px;box-sizing:border-box";
+      st.parentNode.insertBefore(dEl,st.nextSibling);
+      dEl.oninput=function(){lastT=dEl.value;paintT(lastT,false)};
+      dEl.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();dEl.blur()}};
+      dEl.onblur=function(){if(!dEl.value)return;lastT=dEl.value;paintT(lastT,true);if(!passed)stuck(false)};
+      dEl.onfocus=function(){dEl.value="";lastT="";passed=false;fullDone=false;els.forEach(function(e){if(e)e.classList.remove("said","miss","now")});st.textContent="Tap the 🎤 on your keyboard and read the sentence. Tap Done on the keyboard when finished."}}
+    try{speechSynthesis.cancel()}catch(e){}chimeCtx();
+    dEl.focus();
+    st.textContent="Home-screen apps on iPhone can't listen directly. Use the 🎤 on your keyboard in the box below."
+  }
   btn.onclick=function(){
-    if(!SR){stuck(true);st.textContent=isIOS?"This iPhone can't listen to speech here. Open the page in Safari (iOS 14.5+), not a home-screen app, or just read it aloud yourself.":"This browser can't listen to speech. Try Chrome, or just read it aloud yourself.";return}
-    if(isIOS&&navigator.standalone){stuck(true);st.textContent="Speech recognition doesn't work in a home-screen app on iPhone. Open this page in Safari instead, or just read it aloud yourself.";return}
+    var stand=isIOS&&(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches));
+    if(!SR||stand){
+      if(isIOS){dictMode();return}
+      stuck(true);st.textContent="This browser can't listen to speech. Try Chrome, or just read it aloud yourself.";return}
     if(on){wantOn=false;try{micRg.stop()}catch(e){}return}
     chimeCtx();
     try{speechSynthesis.cancel()}catch(e){}
