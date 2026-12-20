@@ -3524,16 +3524,18 @@ var _sayU=null,_sayT=0;
 function jaVoice(){try{var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang.replace("_","-"))});if(!vs.length)return null;
   var pref=["Kyoko","Otoya","O-Ren","Hattori","Google 日本語"],i,j;for(i=0;i<pref.length;i++)for(j=0;j<vs.length;j++)if(vs[j].name.indexOf(pref[i])>-1)return vs[j];return vs[0]}catch(e){return null}}
 function say(t,hook){
-  /* iPhone needs a tiny gap after cancel, an explicit Japanese voice and a kept reference to the utterance, or it stays silent */
+  /* iPhone: speak() has to run inside the tap itself or it stays silent, so it is only delayed when something must be cancelled first */
   try{
-    var ss=speechSynthesis;try{if(micRg){micRg.onend=null;micRg.abort();micRg=null}}catch(e){}
-    ss.cancel();try{ss.resume()}catch(e){}
+    var ss=speechSynthesis,micWas=!!micRg;
+    if(micRg){try{micRg.onend=null;micRg.abort()}catch(e){}micRg=null;if(window._micReset)_micReset()}
     clearTimeout(_sayT);if(window._folClr)_folClr();
-    _sayT=setTimeout(function(){
+    var busy=ss.speaking||ss.pending;if(busy)ss.cancel();
+    var go=function(){
       var u=new SpeechSynthesisUtterance(t),v=jaVoice();u.lang=v?v.lang.replace("_","-"):"ja-JP";if(v)u.voice=v;u.rate=.85;u.volume=1;_sayU=u;
       u.onend=u.onerror=function(){_sayU=null};if(hook)hook(u);
-      ss.speak(u);try{ss.resume()}catch(e){}
-    },80);
+      ss.speak(u);try{if(ss.paused)ss.resume()}catch(e){}
+    };
+    if(micWas)_sayT=setTimeout(go,350);else if(busy)_sayT=setTimeout(go,120);else go();
   }catch(e){}
 }
 if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",function(){})}catch(e){}}
@@ -3615,6 +3617,7 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
   function stuck(hard){if(onStuck)onStuck(hard)}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,on=false,wantOn=false,lastT="",base="",els=[],passed=false,fullDone=false,restarts=0,
       isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  window._micReset=function(){wantOn=false;on=false;btn.textContent="🎤 Tap to speak";btn.classList.remove("rec")};
   toks.forEach(function(x,i){els.push(jEl.querySelector('.tk[data-i="'+i+'"]'))});
   function norm(T){return hkN(T).replace(new RegExp("["+PUN+"]","g"),"")}
   function score(N){
@@ -3631,7 +3634,7 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
       if(r.res[i]){e.classList.add("said");e.classList.remove("miss","now")}
       else{e.classList.remove("said","now");if(fin&&N)e.classList.add("miss");else e.classList.remove("miss");if(!now&&!fin){now=true;e.classList.add("now")}}}
     if(N&&!passed&&pct>=AUDACC){passed=true;chime(false);if(onPass)onPass(pct)}
-    if(N&&!fullDone&&r.ok===toks.length){fullDone=true;chime(true);if(wantOn){wantOn=false;try{micRg.stop()}catch(e){}}}
+    if(N&&!fullDone&&toks.length&&r.res[toks.length-1]){fullDone=true;if(pct>=AUDACC&&!passed){passed=true;if(onPass)onPass(pct)}chime(r.ok===toks.length);if(wantOn){wantOn=false;try{micRg.stop()}catch(e){}}}
     if(!N){st.textContent=fin?"Didn't hear anything. Tap to speak and try again.":"Listening… read the sentence aloud.";return}
     st.textContent=(fin?(r.ok===toks.length?"✓ Well read":pct>=AUDACC?"✓ Passed · "+pct+"%":pct+"% · below "+AUDACC+"%, try again"):"Listening… "+pct+"%")+" · heard: "+T;
   }
@@ -3652,7 +3655,7 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
       else{stuck(true);wantOn=false;st.textContent="Mic problem ("+er+"). You can still read it aloud yourself."}};
     rg.onend=function(){
       /* phones stop listening after a pause: keep going until the user taps Stop */
-      if(wantOn&&restarts<12&&micRg===rg){restarts++;base=lastT;try{begin();return}catch(e){}}
+      if(wantOn&&restarts<12&&micRg===rg){restarts++;base=lastT;if(isIOS){setTimeout(function(){if(wantOn&&micRg===rg){try{begin()}catch(e){wantOn=false;on=false;btn.textContent="🎤 Tap to speak";btn.classList.remove("rec");paintT(lastT,true)}}},250);return}try{begin();return}catch(e){}}
       on=false;wantOn=false;btn.textContent="🎤 Tap to speak";btn.classList.remove("rec");paintT(lastT,true);if(!passed)stuck()};
     rg.start();
   }
