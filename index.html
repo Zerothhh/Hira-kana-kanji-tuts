@@ -634,6 +634,10 @@ body:not(.hasnav) .fbar{bottom:env(safe-area-inset-bottom,0px)}
   <div class="setcard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Tries before Skip · reading aloud</b><b id="audTV">3</b></div>
     <input type="range" id="audT" min="1" max="10" step="1" value="3" style="width:100%;margin:10px 0 0;accent-color:var(--acc)">
     <small>In Roadmap Read and Speak activities, Next unlocks when you pass the audio acceptance. If you stop the mic below it this many times, a Skip button appears. If the mic is blocked or not supported, Skip shows straight away.</small></div>
+  <div class="setcard hide" id="ivCard"><b>iPhone model voice</b>
+    <div class="sub" id="ivName" style="margin:6px 0 0">Voice in use: checking…</div>
+    <div class="row" style="margin-top:10px"><button id="ivTest">🔊 Test voice</button></div>
+    <small>If the model voice is slow to start, the voice itself may be the cause. "Enhanced" and "Premium" Japanese voices are bigger and usually the slowest. The standard Kyoko voice usually starts fastest. To check or change it, open the iPhone Settings app, then Accessibility, Spoken Content, Voices, Japanese. No sound at all? Also check the silent switch and the media volume.</small></div>
   </details>
   <details class="sgrp"><summary><span>💾</span> Data, backup &amp; reset</summary>
   <div class="setcard"><b>Roadmap progress</b><div class="row" style="margin-top:10px"><button id="rdRst">Reset Roadmap progress</button></div><small>Clears every ticked part in the Roadmap and starts again from Stage 1. This cannot be undone.</small></div>
@@ -3698,6 +3702,12 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
   function sync(){r.value=AUDACC;v.textContent=AUDACC+"%";tr.value=AUDTRY;tv.textContent=AUDTRY}
   tr.oninput=function(){AUDTRY=+this.value;tv.textContent=AUDTRY;try{localStorage.setItem("dojoAudTry",String(AUDTRY))}catch(e){}};
   tr.value=AUDTRY;tv.textContent=AUDTRY;
+  (function(){var c=document.getElementById("ivCard");if(!c)return;
+    if(!(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)))return;
+    c.classList.remove("hide");
+    function nm(){var v=_jaV||jaVoice(),n=document.getElementById("ivName");n.textContent=v?"Voice in use: "+v.name:"No Japanese voice found on this iPhone"}
+    nm();try{speechSynthesis.addEventListener("voiceschanged",nm)}catch(e){}
+    document.getElementById("ivTest").onclick=function(){nm();say("こんにちは")}})();
   window.audDefaults=function(){AUDACC=50;AUDTRY=3;try{localStorage.setItem("dojoAudAcc","50");localStorage.setItem("dojoAudTry","3")}catch(e){}sync()}})();
 /* Settings groups go back to their default open/closed state each time Settings is opened */
 (function(){var sec=document.getElementById("sSet");if(!sec)return;
