@@ -3715,6 +3715,24 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
   new MutationObserver(function(){var vis=!sec.classList.contains("hide");if(vis&&!was)gs.forEach(function(g,i){g.open=def[i]});was=vis}).observe(sec,{attributes:true,attributeFilter:["class"]});
 })();
 function actItems(l,a,ti){var r=(PRD[l]||[])[a];if(r)return r.map(function(x){var p=x.split("|");return{j:p[0],r:p[1]||"",e:p[2]||""}});return ti?[{j:ti,r:"",e:""}]:[]}
+/* kana to romaji for Read activities: は and へ become wa and e only at the end of a word, so a particle written straight into a word with no space can show ha */
+var RMJ=(function(){var m={},rows=[["あいうえお","a i u e o"],["かきくけこ","ka ki ku ke ko"],["がぎぐげご","ga gi gu ge go"],["さしすせそ","sa shi su se so"],["ざじずぜぞ","za ji zu ze zo"],["たちつてと","ta chi tsu te to"],["だぢづでど","da ji zu de do"],["なにぬねの","na ni nu ne no"],["はひふへほ","ha hi fu he ho"],["ばびぶべぼ","ba bi bu be bo"],["ぱぴぷぺぽ","pa pi pu pe po"],["まみむめも","ma mi mu me mo"],["やゆよ","ya yu yo"],["らりるれろ","ra ri ru re ro"],["わを","wa o"],["ん","n"],["ぁぃぅぇぉ","a i u e o"],["ゃゅょ","ya yu yo"]];
+  rows.forEach(function(r){var v=r[1].split(" ");for(var i=0;i<r[0].length;i++)m[r[0][i]]=v[i]});return m})();
+function toRomaji(k){
+  k=hkN(k);var out="",i,c,r,nx,sm={"ゃ":"a","ゅ":"u","ょ":"o"},P=/[\s、。，．？！?!「」…～・,.]/,pm={"、":", ","，":", ","。":". ","．":". ","？":"? ","！":"! ","?":"? ","!":"! "};
+  for(i=0;i<k.length;i++){c=k[i];nx=k[i+1];
+    if(c==="っ"){var n2=RMJ[nx]||"";out+=/^ch/.test(n2)?"t":(n2?n2[0]:"");continue}
+    if(c==="ー"){var lv=out.match(/[aiueo](?!.*[aiueo])/);out+=lv?lv[0]:"";continue}
+    if(c==="ん"){var n3=RMJ[nx]||"";out+=/^[aiueoy]/.test(n3)&&!sm[nx]?"n'":(sm[nx]?"n'":"n");continue}
+    if(/\s/.test(c)){out+=" ";continue}
+    if(pm[c]){out=out.replace(/ $/,"")+pm[c];continue}
+    if(/[「」…～・]/.test(c))continue;
+    if(c==="は"&&i>0&&(nx===undefined||P.test(nx))){out+=(/(konnichi|konban)$/.test(out)||/[ ,.]$/.test(out))?"wa":" wa";continue}
+    if(c==="へ"&&i>0&&(nx===undefined||P.test(nx))){out+=/[ ,.]$/.test(out)?"e":" e";continue}
+    r=RMJ[c];if(r===undefined){if(/[a-z0-9]/i.test(c)){out+=c;continue}return""}
+    if(sm[nx]&&/i$/.test(r)&&r.length>1){var st=r.slice(0,-1);out+=(st==="sh"||st==="ch"||st==="j")?st+sm[nx]:st+"y"+sm[nx];i++;continue}
+    out+=r}
+  return out.replace(/\s+/g," ").trim()}
 function paintAct(){
   var A=AS,t=A.it[A.i],sk=A.sk,bd=document.getElementById("rpAct"),h="",n=A.it.length,lw=sk==="Listen"||sk==="Write",bc={Listen:"kata",Speak:"hira",Read:"kanji",Write:"hira"}[sk]||"hira",sp,q,nx,dn=0,tk;
   stopRec();
@@ -3731,21 +3749,33 @@ function paintAct(){
     }else h+='<div class="typebox"><input id="aIn" autocomplete="off" placeholder="Type here"></div><div class="row"><button id="aCk">Check</button></div>';
     h+='<div class="verdict hide" id="aV"></div>';
   }else{
-    h+='<div class="jrow"><b class="jp'+(sk==="Read"?' fgh':'')+'" id="aJ" style="font-size:30px;line-height:1.9">'+(tk=fgTok(t.j,t.r)).html+'</b><button class="spk" id="aPl" aria-label="Play the model voice" title="Hear it">🔊</button></div>';
-    if(sk==="Read")h+=(t.r?'<em class="hide" id="aRd">'+esc(t.r)+'</em>':'')+(t.e?'<em class="hide" id="aEn">'+esc(t.e)+'</em>':'');
-    else h+=(t.r?'<em>'+esc(t.r)+'</em>':'')+(t.e?'<em>'+esc(t.e)+'</em>':'');
-    h+='<small>'+(sk==="Speak"?"Tap the speaker to hear it, then tap to speak. Say enough of it to unlock Next":"Tap to speak and read it aloud. Say enough of it to unlock Next")+'</small></div><div class="row"><button class="pri" id="aMic">🎤 Tap to speak</button>'+(sk==="Speak"?'':'<button id="aRv">Reveal</button>')+'</div><div class="sub" id="aMicSt" style="margin-top:8px;font-size:13px">Tap to speak, then read the sentence aloud.</div>';
+    var rmj=sk==="Read"?toRomaji(t.r||t.j):"";
+    var tipT=(sk==="Speak"?"Tap 🔊 and listen, then tap to speak and say what you heard. The boxes turn green as you say each word. Show text & English is a hint. Say enough of it to unlock Next":"No audio here: read it yourself. Tap to speak and read it aloud. Say enough of it to unlock Next. The furigana and the 🔊 appear after you pass. Show romaji & English is a hint");
+    if(rmj)h+='<em class="inv rmT" id="aRm">'+esc(rmj)+'</em>';
+    h+='<div class="jrow"><b class="jp'+(sk==="Read"?' fgh':' cov')+'" id="aJ" style="font-size:30px;line-height:1.9">'+(tk=fgTok(t.j,t.r)).html+'</b><button class="spk'+(sk==="Read"?' hide':'')+'" id="aPl" aria-label="Play the model voice" title="Hear it">🔊</button><button class="bulb" id="aBulb" aria-label="How this works" title="'+esc(tipT)+'">💡</button><div class="tip hide" id="aTip">'+esc(tipT)+'</div>'+'</div>'+('<div class="rvw"><button class="rvt" id="aRv">'+(sk==="Read"?"Show romaji & English":"Show text & English")+'</button></div>');
+    if(sk==="Read")h+=(t.e?'<em class="inv" id="aEn">'+esc(t.e)+'</em>':'');
+    else h+=(t.e?'<em class="inv" id="aEn">'+esc(t.e)+'</em>':'')+(t.r?'<em class="inv" id="aRd">'+esc(t.r)+'</em>':'');
+    h+='</div><div class="row"><button class="pri" id="aMic">🎤 Tap to speak</button>'+'</div><div class="sub" id="aMicSt" style="margin-top:8px;font-size:13px">Tap to speak, then read the sentence aloud.</div>';
   }
   h+='<div class="row"><button id="aNx" class="pri hide">'+(A.i===n-1?"Done ✓":"Next →")+'</button>'+(lw?'':'<button id="aSk" class="hide">Skip this one</button>')+'</div>';
   bd.innerHTML=h;q=function(i){return bd.querySelector("#"+i)};nx=function(){q("aNx").classList.remove("hide");if(q("aSk"))q("aSk").classList.add("hide")};
   q("aPl").onclick=function(){if(q("aJ")&&tk)sayFollow(sp,q("aJ"),tk.toks);else say(sp)};
-  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx()},function(hard){tries++;if(q("aSk")&&q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY))q("aSk").classList.remove("hide")});
+  if(q("aBulb")){q("aBulb").onclick=function(e){e.stopPropagation();q("aTip").classList.toggle("hide")};
+    var cl=function(){var t=document.getElementById("aTip");if(t)t.classList.add("hide");else document.removeEventListener("click",cl)};document.addEventListener("click",cl)}
+  var shown=false;
+  function setShown(v){shown=v;if(q("aEn"))q("aEn").classList.toggle("inv",!v);
+    if(sk==="Read"){if(q("aRm"))q("aRm").classList.toggle("inv",!v)}
+    else{var j=q("aJ");if(j)j.classList.toggle("cov",!v);if(q("aRd"))q("aRd").classList.toggle("inv",!v);if(v&&q("aPl"))q("aPl").classList.remove("hide")}
+    if(q("aRv"))q("aRv").textContent=(v?"Hide ":"Show ")+(sk==="Speak"?"text":"romaji")+" & English"}
+  /* Read: the button shows the romaji above the sentence and the English; passing the mic also shows the furigana and the 🔊 */
+  function rvl(){setShown(true);if(sk==="Read"){if(q("aJ"))q("aJ").classList.remove("fgh");if(q("aPl"))q("aPl").classList.remove("hide")}}
+  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aSk")&&q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY))q("aSk").classList.remove("hide")});
   if(q("aSk"))q("aSk").onclick=function(){q("aNx").onclick()};
   q("aNx").onclick=function(){if(A.i===n-1){var o2=pS.o;ST[o2.k]=(ST[o2.k]|0)|(1<<pS.j);save();back();return}A.i++;paintAct()};
   function res(ok){var v=q("aV");v.classList.remove("hide");v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(t.r?t.j+" ("+t.r+")":t.j)+(t.e?"<br>"+esc(t.e):"")+'</span>';nx()}
   if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});if(ok)A.sc++;else b.classList.add("bad");res(ok)}});
   if(sk==="Write")q("aCk").onclick=function(){var u=nrm(q("aIn").value),ok=u===nrm(t.j)||(t.r&&u===nrm(t.r));if(ok&&!dn)A.sc++;dn=1;res(ok)};
-  if(q("aRv"))q("aRv").onclick=function(){if(q("aJ"))q("aJ").classList.remove("fgh");["aRd","aEn"].forEach(function(i){if(q(i))q(i).classList.remove("hide")});q("aRv").classList.add("hide")};
+  if(q("aRv"))q("aRv").onclick=function(){setShown(!shown)};
 }
 function openPr(o,j){pS={o:o,j:j};rp=cur;rclose();paintPr();go("sRP")}
 function paintPr(){
@@ -3856,8 +3886,21 @@ document.getElementById("moreRev").onclick=function(){mset(false);document.getEl
 .jrow{position:relative;display:flex;align-items:center;justify-content:center;margin-top:8px;padding:0 54px}
 .jrow .jp{text-align:center}
 .spk{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;line-height:1;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.inv{visibility:hidden}
+.rmT{text-align:center;font-size:15px;margin:6px 0 -2px;letter-spacing:.3px}
+.bulb{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;line-height:1;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.tip{position:absolute;right:0;top:calc(50% + 28px);z-index:6;width:min(270px,78vw);padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:13px;line-height:1.45;color:var(--ink,inherit);text-align:left}
+.rvw{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:2px}
+.rvt{padding:6px 16px;font-size:13px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;line-height:1.2}
 .spk:active{background:var(--line)}
 .fgh rt{visibility:hidden}
+.cov{color:transparent;user-select:none;-webkit-user-select:none}
+.cov rt{visibility:hidden}
+.cov .tk{background:var(--line);border-radius:8px}
+.cov .tk.said{background:rgba(46,160,90,.4)}
+.cov .tk.pl{background:rgba(230,70,60,.4)}
+.cov .tk.now{box-shadow:none}
+.cov .tk.miss{text-decoration:none;background:rgba(230,70,60,.25)}
 .tk{border-radius:5px;transition:background .15s,color .15s}
 .tk.said{color:#1f7a45;background:rgba(46,160,90,.18)}
 .tk.miss{text-decoration:underline wavy var(--acc);text-underline-offset:5px}
