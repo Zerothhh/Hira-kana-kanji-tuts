@@ -631,6 +631,9 @@ body:not(.hasnav) .fbar{bottom:env(safe-area-inset-bottom,0px)}
   <div class="setcard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Audio acceptance % · reading aloud</b><b id="audV">50%</b></div>
     <input type="range" id="audR" min="20" max="100" step="5" value="50" style="width:100%;margin:10px 0 0;accent-color:var(--acc)">
     <small>Used by Tap to speak in Roadmap Read and Speak activities. How much of the sentence the mic must hear when you read aloud before a chime plays and it counts as passed. Higher = stricter.</small></div>
+  <div class="setcard"><div style="display:flex;justify-content:space-between;align-items:center"><b>Tries before Skip · reading aloud</b><b id="audTV">3</b></div>
+    <input type="range" id="audT" min="1" max="10" step="1" value="3" style="width:100%;margin:10px 0 0;accent-color:var(--acc)">
+    <small>In Roadmap Read and Speak activities, Next unlocks when you pass the audio acceptance. If you stop the mic below it this many times, a Skip button appears. If the mic is blocked or not supported, Skip shows straight away.</small></div>
   </details>
   <details class="sgrp"><summary><span>💾</span> Data, backup &amp; reset</summary>
   <div class="setcard"><b>Roadmap progress</b><div class="row" style="margin-top:10px"><button id="rdRst">Reset Roadmap progress</button></div><small>Clears every ticked part in the Roadmap and starts again from Stage 1. This cannot be undone.</small></div>
@@ -3520,20 +3523,36 @@ function hasJa(){try{var v=speechSynthesis.getVoices();return !v.length||v.some(
 var _sayU=null,_sayT=0;
 function jaVoice(){try{var vs=speechSynthesis.getVoices().filter(function(x){return /^ja/i.test(x.lang.replace("_","-"))});if(!vs.length)return null;
   var pref=["Kyoko","Otoya","O-Ren","Hattori","Google 日本語"],i,j;for(i=0;i<pref.length;i++)for(j=0;j<vs.length;j++)if(vs[j].name.indexOf(pref[i])>-1)return vs[j];return vs[0]}catch(e){return null}}
-function say(t){
+function say(t,hook){
   /* iPhone needs a tiny gap after cancel, an explicit Japanese voice and a kept reference to the utterance, or it stays silent */
   try{
     var ss=speechSynthesis;try{if(micRg){micRg.onend=null;micRg.abort();micRg=null}}catch(e){}
     ss.cancel();try{ss.resume()}catch(e){}
-    clearTimeout(_sayT);
+    clearTimeout(_sayT);if(window._folClr)_folClr();
     _sayT=setTimeout(function(){
       var u=new SpeechSynthesisUtterance(t),v=jaVoice();u.lang=v?v.lang.replace("_","-"):"ja-JP";if(v)u.voice=v;u.rate=.85;u.volume=1;_sayU=u;
-      u.onend=u.onerror=function(){_sayU=null};
+      u.onend=u.onerror=function(){_sayU=null};if(hook)hook(u);
       ss.speak(u);try{ss.resume()}catch(e){}
     },80);
   }catch(e){}
 }
 if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",function(){})}catch(e){}}
+/* the model voice: the word being spoken is highlighted and follows along (word-boundary events where the phone gives them, a timed estimate where it does not) */
+function sayFollow(sp,jEl,toks){
+  var els=toks.map(function(x,i){return jEl.querySelector('.tk[data-i="'+i+'"]')}),cum=[],tot=0,tm=null,cur=-1,t0=0,gotB=false;
+  toks.forEach(function(x){tot+=Math.max(1,(x.r||x.d).length);cum.push(tot)});
+  function mark(i){if(i===cur)return;cur=i;els.forEach(function(e,k){if(e)e.classList.toggle("pl",k===i)})}
+  function idxAt(f){var c=f*tot,k;for(k=0;k<cum.length;k++)if(c<cum[k])return k;return cum.length-1}
+  function clr(){clearInterval(tm);tm=null;mark(-1);if(window._folClr===clr)window._folClr=null}
+  window._folClr=clr;
+  say(sp,function(u){
+    var oe=u.onend;
+    u.onstart=function(){t0=Date.now();clearInterval(tm);mark(0);
+      tm=setInterval(function(){if(gotB)return;var f=(Date.now()-t0)/(tot*190);mark(idxAt(Math.min(f,.999)))},60)};
+    u.onboundary=function(ev){if(ev.name&&ev.name!=="word")return;gotB=true;mark(idxAt(Math.min(ev.charIndex/Math.max(1,sp.length),.999)))};
+    u.onend=u.onerror=function(){if(oe)oe();clr()};
+  });
+}
 var micRg=null;
 function stopRec(){try{if(micRg){micRg.onend=null;micRg.abort()}}catch(e){}micRg=null;try{if(rec&&rec.state!=="inactive")rec.stop();if(recS)recS.getTracks().forEach(function(t){t.stop()})}catch(e){}rec=recS=null}
 var _sRP=show;show=function(id){_sRP(id);if(id!=="sRP"){stopRec();try{speechSynthesis.cancel()}catch(e){}if(id!=="sRoad")rp=-1}};
@@ -3578,6 +3597,7 @@ function fgTok(j,r){
   return{html:html,toks:toks};
 }
 /* audio acceptance: share of the sentence that must be heard to count as passed (Settings) */
+var AUDTRY=3;try{var _at=+localStorage.getItem("dojoAudTry");if(_at>=1&&_at<=10)AUDTRY=_at}catch(e){}
 var AUDACC=50;try{var _aa=+localStorage.getItem("dojoAudAcc");if(_aa>=20&&_aa<=100)AUDACC=_aa}catch(e){}
 var chAC=null;
 function chimeCtx(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!chAC)chAC=new C();if(chAC.state==="suspended")chAC.resume();return chAC}catch(e){return null}}
@@ -3591,7 +3611,8 @@ function chime(full){
 }
 function lcsLen(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d.push(new Array(n+1).fill(0))}
   for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[m][n]}
-function micSetup(btn,st,jEl,toks,onPass){
+function micSetup(btn,st,jEl,toks,onPass,onStuck){
+  function stuck(hard){if(onStuck)onStuck(hard)}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,on=false,wantOn=false,lastT="",base="",els=[],passed=false,fullDone=false,restarts=0,
       isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   toks.forEach(function(x,i){els.push(jEl.querySelector('.tk[data-i="'+i+'"]'))});
@@ -3624,20 +3645,20 @@ function micSetup(btn,st,jEl,toks,onPass){
     var rg=new SR();micRg=rg;rg.lang="ja-JP";rg.continuous=!isIOS;rg.interimResults=true;rg.maxAlternatives=1;
     rg.onresult=function(ev){lastT=base+cleanResults(ev);paintT(lastT,false)};
     rg.onerror=function(ev){var er=ev.error;
-      if(er==="not-allowed"||er==="service-not-allowed"){wantOn=false;st.textContent=isIOS?"Siri/Dictation or the mic is blocked. Check Settings > Privacy > Microphone and Speech Recognition, and turn on Dictation in Settings > General > Keyboard.":"Microphone access is blocked. Allow the mic for this page and try again."}
+      if(er==="not-allowed"||er==="service-not-allowed"){stuck(true);wantOn=false;st.textContent=isIOS?"Siri/Dictation or the mic is blocked. Check Settings > Privacy > Microphone and Speech Recognition, and turn on Dictation in Settings > General > Keyboard.":"Microphone access is blocked. Allow the mic for this page and try again."}
       else if(er==="no-speech"){}
       else if(er==="aborted"){}
-      else if(er==="network"){wantOn=false;st.textContent="Speech recognition needs an internet connection. You can still read it aloud yourself."}
-      else{wantOn=false;st.textContent="Mic problem ("+er+"). You can still read it aloud yourself."}};
+      else if(er==="network"){stuck(true);wantOn=false;st.textContent="Speech recognition needs an internet connection. You can still read it aloud yourself."}
+      else{stuck(true);wantOn=false;st.textContent="Mic problem ("+er+"). You can still read it aloud yourself."}};
     rg.onend=function(){
       /* phones stop listening after a pause: keep going until the user taps Stop */
       if(wantOn&&restarts<12&&micRg===rg){restarts++;base=lastT;try{begin();return}catch(e){}}
-      on=false;wantOn=false;btn.textContent="🎤 Tap to speak";btn.classList.remove("rec");paintT(lastT,true)};
+      on=false;wantOn=false;btn.textContent="🎤 Tap to speak";btn.classList.remove("rec");paintT(lastT,true);if(!passed)stuck()};
     rg.start();
   }
   btn.onclick=function(){
-    if(!SR){st.textContent=isIOS?"This iPhone can't listen to speech here. Open the page in Safari (iOS 14.5+), not a home-screen app, or just read it aloud yourself.":"This browser can't listen to speech. Try Chrome, or just read it aloud yourself.";return}
-    if(isIOS&&navigator.standalone){st.textContent="Speech recognition doesn't work in a home-screen app on iPhone. Open this page in Safari instead, or just read it aloud yourself.";return}
+    if(!SR){stuck(true);st.textContent=isIOS?"This iPhone can't listen to speech here. Open the page in Safari (iOS 14.5+), not a home-screen app, or just read it aloud yourself.":"This browser can't listen to speech. Try Chrome, or just read it aloud yourself.";return}
+    if(isIOS&&navigator.standalone){stuck(true);st.textContent="Speech recognition doesn't work in a home-screen app on iPhone. Open this page in Safari instead, or just read it aloud yourself.";return}
     if(on){wantOn=false;try{micRg.stop()}catch(e){}return}
     chimeCtx();
     try{speechSynthesis.cancel()}catch(e){}
@@ -3649,7 +3670,12 @@ function micSetup(btn,st,jEl,toks,onPass){
 }
 (function(){var r=document.getElementById("audR"),v=document.getElementById("audV");if(!r)return;r.value=AUDACC;v.textContent=AUDACC+"%";
   r.oninput=function(){AUDACC=+this.value;v.textContent=AUDACC+"%";try{localStorage.setItem("dojoAudAcc",String(AUDACC))}catch(e){}};
-  r.onchange=function(){chime(false)}})();
+  r.onchange=function(){chime(false)};
+  var tr=document.getElementById("audT"),tv=document.getElementById("audTV");
+  function sync(){r.value=AUDACC;v.textContent=AUDACC+"%";tr.value=AUDTRY;tv.textContent=AUDTRY}
+  tr.oninput=function(){AUDTRY=+this.value;tv.textContent=AUDTRY;try{localStorage.setItem("dojoAudTry",String(AUDTRY))}catch(e){}};
+  tr.value=AUDTRY;tv.textContent=AUDTRY;
+  window.audDefaults=function(){AUDACC=50;AUDTRY=3;try{localStorage.setItem("dojoAudAcc","50");localStorage.setItem("dojoAudTry","3")}catch(e){}sync()}})();
 /* Settings groups go back to their default open/closed state each time Settings is opened */
 (function(){var sec=document.getElementById("sSet");if(!sec)return;
   var gs=[].slice.call(sec.querySelectorAll("details.sgrp")),def=gs.map(function(g){return g.hasAttribute("open")}),was=!sec.classList.contains("hide");
@@ -3661,7 +3687,7 @@ function paintAct(){
   stopRec();
   if(A.i>=n){bd.innerHTML='<div class="verdict"><b>'+(lw?"Finished · "+A.sc+" / "+n:"Finished")+'</b><span>Go again to keep practicing.</span></div><div class="row"><button id="aAg">Practice again</button></div>';bd.querySelector("#aAg").onclick=function(){A.it=shuf(A.it);A.i=0;A.sc=0;paintAct()};
     var dn2=document.getElementById("rpDone");if(dn2&&dn2.disabled){dn2.disabled=false;dn2.style.opacity="";dn2.textContent="Mark as done"};return}
-  sp=t.r||t.j;
+  sp=t.r||t.j;var tries=0;
   h='<div class="top"><span class="score">'+(A.i+1)+' / '+n+'</span><span class="score">'+(lw?"✓ "+A.sc:"")+'</span></div><div class="prompt"><span class="sbadge '+bc+'">'+sk+'</span>';
   if(lw){
     h+='<small>'+(sk==="Listen"?"Listen and choose what you heard":"Listen and write what you heard")+'</small></div><div class="row"><button class="pri" id="aPl">▶ Play</button></div>';
@@ -3675,13 +3701,14 @@ function paintAct(){
     h+='<div class="jrow"><b class="jp'+(sk==="Read"?' fgh':'')+'" id="aJ" style="font-size:30px;line-height:1.9">'+(tk=fgTok(t.j,t.r)).html+'</b><button class="spk" id="aPl" aria-label="Play the model voice" title="Hear it">🔊</button></div>';
     if(sk==="Read")h+=(t.r?'<em class="hide" id="aRd">'+esc(t.r)+'</em>':'')+(t.e?'<em class="hide" id="aEn">'+esc(t.e)+'</em>':'');
     else h+=(t.r?'<em>'+esc(t.r)+'</em>':'')+(t.e?'<em>'+esc(t.e)+'</em>':'');
-    h+='<small>'+(sk==="Speak"?"Tap the speaker to hear it, then tap to speak. Words light up as you say them":"Tap to speak and read it aloud. Words light up as you say them, then reveal")+'</small></div><div class="row"><button class="pri" id="aMic">🎤 Tap to speak</button>'+(sk==="Speak"?'':'<button id="aRv">Reveal</button>')+'</div><div class="sub" id="aMicSt" style="margin-top:8px;font-size:13px">Tap to speak, then read the sentence aloud.</div>';
+    h+='<small>'+(sk==="Speak"?"Tap the speaker to hear it, then tap to speak. Say enough of it to unlock Next":"Tap to speak and read it aloud. Say enough of it to unlock Next")+'</small></div><div class="row"><button class="pri" id="aMic">🎤 Tap to speak</button>'+(sk==="Speak"?'':'<button id="aRv">Reveal</button>')+'</div><div class="sub" id="aMicSt" style="margin-top:8px;font-size:13px">Tap to speak, then read the sentence aloud.</div>';
   }
-  h+='<div class="row"><button id="aNx" class="pri'+(lw?' hide':'')+'">'+(A.i===n-1?"Finish":"Next →")+'</button></div>';
-  bd.innerHTML=h;q=function(i){return bd.querySelector("#"+i)};nx=function(){q("aNx").classList.remove("hide")};
-  q("aPl").onclick=function(){say(sp)};
-  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks);
-  q("aNx").onclick=function(){A.i++;paintAct()};
+  h+='<div class="row"><button id="aNx" class="pri hide">'+(A.i===n-1?"Done ✓":"Next →")+'</button>'+(lw?'':'<button id="aSk" class="hide">Skip this one</button>')+'</div>';
+  bd.innerHTML=h;q=function(i){return bd.querySelector("#"+i)};nx=function(){q("aNx").classList.remove("hide");if(q("aSk"))q("aSk").classList.add("hide")};
+  q("aPl").onclick=function(){if(q("aJ")&&tk)sayFollow(sp,q("aJ"),tk.toks);else say(sp)};
+  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx()},function(hard){tries++;if(q("aSk")&&q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY))q("aSk").classList.remove("hide")});
+  if(q("aSk"))q("aSk").onclick=function(){q("aNx").onclick()};
+  q("aNx").onclick=function(){if(A.i===n-1){var o2=pS.o;ST[o2.k]=(ST[o2.k]|0)|(1<<pS.j);save();back();return}A.i++;paintAct()};
   function res(ok){var v=q("aV");v.classList.remove("hide");v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(t.r?t.j+" ("+t.r+")":t.j)+(t.e?"<br>"+esc(t.e):"")+'</span>';nx()}
   if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});if(ok)A.sc++;else b.classList.add("bad");res(ok)}});
   if(sk==="Write")q("aCk").onclick=function(){var u=nrm(q("aIn").value),ok=u===nrm(t.j)||(t.r&&u===nrm(t.r));if(ok&&!dn)A.sc++;dn=1;res(ok)};
@@ -3703,10 +3730,10 @@ function paintPr(){
     h+='<p class="sub">Patterns in this lesson. Say your own sentence with each one.</p>'+d.split("\n").map(function(x){return '<div class="atc"><b>'+esc(x)+'</b></div>'}).join("");
   }else h+='<div class="verdict"><b>Nothing to practice here yet</b><span>Use the book for this part, then mark it as done.</span></div>';
   var isDone=(ST[o.k]|0)>>j&1,lockD=!!(m&&its.length&&!isDone);
-  h+='<div class="row" style="margin-top:20px"><button class="'+(isDone?"ok":"pri")+'" id="rpDone"'+(lockD?' disabled style="opacity:.45"':'')+'>'+(isDone?"Done ✓ · tap to untick":lockD?"Finish the last item to mark as done":"Mark as done")+'</button></div>';
+  if(!lockD)h+='<div class="row" style="margin-top:20px"><button class="'+(isDone?"ok":"pri")+'" id="rpDone">'+(isDone?"Done ✓ · tap to untick":"Mark as done")+'</button></div>';
   bd.innerHTML=h;window.scrollTo(0,0);
   q=function(i){return bd.querySelector("#"+i)};
-  q("rpDone").onclick=function(){ST[o.k]=(ST[o.k]|0)^(1<<j);save();back()};
+  if(q("rpDone"))q("rpDone").onclick=function(){ST[o.k]=(ST[o.k]|0)^(1<<j);save();back()};
   bd.querySelectorAll("[data-say]").forEach(function(r){r.onclick=function(){say(r.dataset.say)}});
   if(m&&its.length)paintAct();
 }
@@ -3795,12 +3822,13 @@ document.getElementById("moreRev").onclick=function(){mset(false);document.getEl
 .sgrp .sub2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 12px 4px}
 .jrow{position:relative;display:flex;align-items:center;justify-content:center;margin-top:8px;padding:0 54px}
 .jrow .jp{text-align:center}
-.spk{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;line-height:1;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.spk{position:absolute;left:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;padding:0;font-size:20px;line-height:1;background:var(--card);border:1px solid var(--line);cursor:pointer}
 .spk:active{background:var(--line)}
 .fgh rt{visibility:hidden}
 .tk{border-radius:5px;transition:background .15s,color .15s}
 .tk.said{color:#1f7a45;background:rgba(46,160,90,.18)}
 .tk.miss{text-decoration:underline wavy var(--acc);text-underline-offset:5px}
+.tk.pl{background:rgba(230,70,60,.22);color:var(--acc)}
 .tk.now{box-shadow:inset 0 -3px 0 var(--acc)}
 button.rec{background:var(--acc);color:#fff}
 .jp rt{font-size:12px;font-weight:400;color:var(--mute)}
@@ -3850,7 +3878,7 @@ $("lnSensR").oninput=function(){DSET.lnSens=+this.value;$("lnSensV").textContent
 $("accR").oninput=function(){DSET.acc=+this.value;$("accV").textContent=DSET.acc+"%";setSave()};
 document.querySelectorAll("#thSeg button").forEach(function(b){b.onclick=function(){DSET.theme=b.dataset.t;themeApply();setSave();paint()}});
 document.querySelectorAll("#lnMissSeg button").forEach(function(b){b.onclick=function(){DSET.lnMiss=+b.dataset.n;setSave();paint()}});
-$("setRst").onclick=function(){DSET.lnMiss=3;DSET.lnSens=60;DSET.fin={hira:0,kata:0,kanji:1};DSET.acc=60;DSET.theme="system";themeApply();setSave();paint()};
+$("setRst").onclick=function(){DSET.lnMiss=3;DSET.lnSens=60;DSET.fin={hira:0,kata:0,kanji:1};DSET.acc=60;DSET.theme="system";if(window.audDefaults)audDefaults();themeApply();setSave();paint()};
 })();
 
 /* ===== STROKE FOLLOW (guided tracing, Writing Alphabets) ===== */
