@@ -2588,7 +2588,7 @@ $("wrFinish").onclick=function(){
 };
 
 /* ---------- What's new ---------- */
-var BUILD="2.39.17",APPV_J="4.0.0",APPV_A="2.15.0",PATCH_J=[{"v": "4.0", "d": "20 Dec 2026", "m": 1, "t": "Progress, Dictionary, JFT A1 / A2 vocabulary, stroke follow and backup", "n": [], "g": [
+var BUILD="2.40.0",APPV_J="3.5.0",APPV_A="2.15.0",PATCH_J=[{ "v": "3.5", "d": "21 Dec 2026", "t": "Roadmap: Irodori Starter lessons, explanations, quizzes and points", "n": [], "g": [ [ "Roadmap", [ "New Roadmap tab with the 18 lessons of Irodori Starter in 35 stages. Each stage has a few parts, and every lesson ends with a quiz.", "Stages open in order. Inside a stage, part 2 opens only after part 1 is done.", "Settings → Roadmap progress asks Restart the Roadmap? before it clears anything.", "Lesson titles in Japanese with furigana, in English or both, as a pop-up or a banner." ] ], [ "Explanations first", [ "Every activity starts with an explanation: what you do, how the points work, and the sentences to learn first. Tap a sentence to hear it.", "Words and Grammar Notes show an introduction before their quiz. Tips come before the lesson quiz." ] ], [ "Activities", [ "Listening: hear the sentence and say it back with the mic. If the mic can't hear you after your number of tries, a box opens to type it (kanji, hiragana, katakana or romaji).", "Read: read the sentence aloud. Listen: choose what you heard. Write: type what you heard.", "Romaji sits above every kana, and above the furigana of kanji, under one Show button.", "Settings → Reading aloud: Audio acceptance % and Tries before Skip." ] ], [ "Words", [ "Hiragana Words (Lesson 1), Katakana Words (Lesson 2) and Kanji Words (Lessons 3 to 18): an introduction list, then a 4-choice quiz on the meaning, the reading or the Japanese word." ] ], [ "Grammar Notes", [ "All 71 patterns have a plain explanation, two examples with romaji and a practice quiz.", "The letters are spelled out on each card: N = noun, V = verb (with the ます, ない, て, たい and る forms), ナA / イA = adjectives, S = a whole sentence, and 【 】 = a word of that type." ] ], [ "Lesson quiz", [ "The Tips part at the end of every lesson (1 to 18) now has a quiz: sentences, words, grammar and one listening question. Finish it to tick the part." ] ], [ "Points", [ "Every character you get right adds +1 to its score in Progress, for kana and kanji in the Roadmap's sentences, words and grammar.", "Speaking (Listening and Read): only the characters you really said count, which are the green boxes.", "Typing: +1 for each character of the sentence you typed correctly. Choices: +1 for each character of the right answer.","A wrong answer takes -1 from each character you got wrong. Typing tabemaso instead of tabemasu costs す only. A wrong choice takes -1 from the characters you missed.","Grammar Notes cards also spell the pattern out in full, like N (noun) and V-ます (verb, polite form).", "⭐ shows the points of the round, and the Progress history lists them as Roadmap." ] ] ] },{"v": "3.0", "d": "20 Dec 2026", "m": 1, "t": "Progress, Dictionary, JFT A1 / A2 vocabulary, stroke follow and backup", "n": [], "g": [
 ["Progress", ["Points per character: +1 for a correct answer, +2 in the Written Test, -1 for a wrong one.", "Colored progress bars on every character.", "History for each character, and learning counts (times written, correct, wrong)."]],
 ["Navigation", ["New bottom bar: Home, Chart, Dictionary, Progress, Review, More. Back button at the top left of Progress and More.", "What's new sits at the top right of Home, next to the Japanese Dojo title.", "The Home progress carousel rotates by itself (swipe to take over). Its first card is named Overall characters progress, followed by Hiragana, Katakana, Kanji and Verb forms."]],
 ["Writing", ["In Writing Alphabets, Writing Words and Guess the Word the Items choice (10, 20, All, Custom) floats above Start, so one tap starts the round. Pick at least 10 characters or words (5 when you only pick kanji); Custom has the same minimum.", "Flash & Choose has Characters, Words and Verbs as three separate choices, with Items floating above Start for each, and in Guess the Character too.", "Quiz type sits at the top of Which words? in Guess the Word (Japanese → Romaji, Japanese → English, Romaji → English), Writing Words (Japanese → Kana, Romaji → Kana, English → Kana) and Flash & Choose (Japanese → English, English → Japanese). Japanese comes first and is the default. There is no separate Quiz type page, and no direction switch inside a Flash & Choose game.", "Guess the Character and Flash & Choose (characters): Which script? and its choices are one page, with Hiragana selected by default. Tap Katakana or Kanji to switch. Multiple select is gone there, and Flash & Choose shows its Quiz type under the script.", "Items, Select all, Clear and Continue float at the bottom of every selection screen, and the page leaves room so the bar never covers the last choice.", "Start learning kana (Learn on Home): pick Hiragana, Katakana or Kanji, tick what to learn, then write each character right 3 times. Every stroke must be correct before you can go on, and each right write gives +1 point. Tapping Start learning kana opens the chart straight away, with Hiragana, Katakana and Kanji tabs and no choosing screen. It is shown row by row (a i u e o, ka ki ku ke ko…) in gray. Press Start, or Continue once you have begun, or tap a letter to start from it. Writing uses one pad: the strokes are shown on the 1st write only, then you write them. After the 3rd right write, press Next. A finished letter gets a green edge in the chart. Finished characters are marked Learned ✓ in the choices and on the Progress card, and you can choose to include them again.", "Choose what to practice by row and by column.", "A wrong answer takes a point off in every drill. From 0% the first 20 mistakes still show 0%; the 21st shows −1%, and the score stops at −20%.", "Going Back clears your ticks so every selection screen starts empty. Pressing Back during a game (after you confirm) resets every selection and setting to its default and takes you Home.", "Kanji picking: pick at least 5, from all JFT A1 and A2 kanji.", "One checkbox hides the stroke order and the memory tip.", "Stroke follow: trace hiragana, katakana and kanji one stroke at a time, with a hint after 3 misses."]],
@@ -3615,10 +3615,10 @@ function fgTok(j,r,ro){
     var gp=pos;pos+=g.length;
     if(KKX.test(g)){ki++;var rt=m?m[ki]:"";
       html+='<span class="tk" data-i="'+toks.length+'">'+(rt?"<ruby>"+esc(g)+"<rt>"+(ro&&toRomaji(rt)?'<span class="ro">'+esc(toRomaji(rt))+"</span><br>":"")+esc(rt)+"</rt></ruby>":esc(g))+"</span>";
-      toks.push({d:hkN(g),r:rt?hkN(rt):""})}
+      toks.push({d:hkN(g),r:rt?hkN(rt):"",o:g})}
     else if(pr.test(g))html+=esc(g);
     else{var kr=ro?kanaRo(g,j[gp+1],pv,gp===0):"";if(kr)pv=kr;
-      html+='<span class="tk" data-i="'+toks.length+'">'+(kr?"<ruby>"+esc(g)+'<rt class="ro">'+esc(kr)+"</rt></ruby>":esc(g))+"</span>";toks.push({d:hkN(g),r:hkN(g)})}});
+      html+='<span class="tk" data-i="'+toks.length+'">'+(kr?"<ruby>"+esc(g)+'<rt class="ro">'+esc(kr)+"</rt></ruby>":esc(g))+"</span>";toks.push({d:hkN(g),r:hkN(g),o:g})}});
   return{html:html,toks:toks};
 }
 /* audio acceptance: share of the sentence that must be heard to count as passed (Settings) */
@@ -3636,7 +3636,7 @@ function chime(full){
 }
 function lcsLen(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d.push(new Array(n+1).fill(0))}
   for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[m][n]}
-function micSetup(btn,st,jEl,toks,onPass,onStuck){
+function micSetup(btn,st,jEl,toks,onPass,onStuck,onSaid){
   function stuck(hard){if(onStuck)onStuck(hard)}
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,on=false,wantOn=false,lastT="",base="",els=[],passed=false,fullDone=false,restarts=0,
       isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -3658,6 +3658,7 @@ function micSetup(btn,st,jEl,toks,onPass,onStuck){
       else{e.classList.remove("said","now");if(fin&&N)e.classList.add("miss");else e.classList.remove("miss");if(!now&&!fin){now=true;e.classList.add("now")}}}
     if(N&&!passed&&pct>=AUDACC){passed=true;chime(false);if(onPass)onPass(pct)}
     if(N&&!fullDone&&toks.length&&r.res[toks.length-1]){fullDone=true;if(pct>=AUDACC&&!passed){passed=true;if(onPass)onPass(pct)}chime(r.ok===toks.length);if(!wantOn&&typeof dEl!=="undefined"&&dEl&&document.activeElement===dEl)dEl.blur();if(wantOn){wantOn=false;try{micRg.stop()}catch(e){}}}
+    if(N&&onSaid&&(fin||passed))onSaid(r.res);
     if(!N){st.textContent=fin?"Didn't hear anything. Tap to speak and try again.":"Listening… read the sentence aloud.";return}
     st.textContent=(fin?(r.ok===toks.length?"✓ Well read":pct>=AUDACC?"✓ Passed · "+pct+"%":pct+"% · below "+AUDACC+"%, try again"):"Listening… "+pct+"%")+" · heard: "+T;
   }
@@ -3751,10 +3752,10 @@ function toRomaji(k){
 function paintAct(){
   var A=AS,t=A.it[A.i],sk=A.sk,bd=document.getElementById("rpAct"),h="",n=A.it.length,lw=sk==="Listen"||sk==="Write",bc={Listen:"kata",Listening:"hira",Read:"kanji",Write:"hira"}[sk]||"hira",sp,q,nx,dn=0,tk;
   stopRec();
-  if(A.i>=n){bd.innerHTML='<div class="verdict"><b>'+(lw?"Finished · "+A.sc+" / "+n:"Finished")+'</b><span>Go again to keep practicing.</span></div><div class="row"><button id="aAg">Practice again</button></div>';bd.querySelector("#aAg").onclick=function(){A.it=shuf(A.it);A.i=0;A.sc=0;paintAct()};
+  if(A.i>=n){bd.innerHTML='<div class="verdict"><b>'+(lw?"Finished · "+A.sc+" / "+n:"Finished")+'</b><span>⭐ '+sg(A.pt)+' points this round. Go again to keep practicing.</span></div><div class="row"><button id="aAg">Practice again</button></div>';bd.querySelector("#aAg").onclick=function(){A.it=shuf(A.it);A.i=0;A.sc=0;A.pt=0;paintAct()};
     var dn2=document.getElementById("rpDone");if(dn2&&dn2.disabled){dn2.disabled=false;dn2.style.opacity="";dn2.textContent="Mark as done"};return}
   sp=t.r||t.j;var tries=0;
-  h='<div class="top"><span class="score">'+(A.i+1)+' / '+n+'</span><span class="score">'+(lw?"✓ "+A.sc:"")+'</span></div><div class="prompt"><span class="sbadge '+bc+'">'+sk+'</span>';
+  h='<div class="top"><span class="score">'+(A.i+1)+' / '+n+'</span><span class="score">'+(lw?"✓ "+A.sc:"")+'</span><span class="score" id="aPt">⭐ '+sg(A.pt)+'</span></div><div class="prompt"><span class="sbadge '+bc+'">'+sk+'</span>';
   if(lw){
     h+='<small>'+(sk==="Listen"?"Listen and choose what you heard":"Listen and write what you heard")+'</small></div><div class="row"><button class="pri" id="aPl">▶ Play</button></div>';
     if(sk==="Listen"){
@@ -3774,6 +3775,7 @@ function paintAct(){
   }
   h+='<div class="row"><button id="aNx" class="pri hide">'+(A.i===n-1?"Done ✓":"Next →")+'</button>'+(lw?'':'<button id="aSk" class="hide">Skip this one</button>')+'</div>';
   bd.innerHTML=h;q=function(i){return bd.querySelector("#"+i)};nx=function(){q("aNx").classList.remove("hide");if(q("aSk"))q("aSk").classList.add("hide")};
+  var paid={},upd=function(){var e=q("aPt");if(e)e.textContent="⭐ "+sg(A.pt)},awd=function(txt){var c=rpAward(txt,"Roadmap "+sk);if(c){A.pt+=c;upd()}return c},pen=function(exp,typed){var c=rpPen(ptUnits(rpWrongText(exp,typed)),"Roadmap "+sk);if(c){A.pt-=c;upd()}return c};
   q("aPl").onclick=function(){if(q("aJ")&&tk)sayFollow(sp,q("aJ"),tk.toks);else say(sp)};
   if(q("aBulb")){q("aBulb").onclick=function(e){e.stopPropagation();q("aTip").classList.toggle("hide")};
     var cl=function(){var t=document.getElementById("aTip");if(t)t.classList.add("hide");else document.removeEventListener("click",cl)};document.addEventListener("click",cl)}
@@ -3785,18 +3787,61 @@ function paintAct(){
     if(q("aRv"))q("aRv").textContent=(v?"Hide ":"Show ")+(sk==="Listening"?"text, romaji":"romaji")+" & English"}
   /* Read: the button shows the romaji above the sentence and the English; passing the mic also shows the furigana and the 🔊 */
   function rvl(){setShown(true);if(sk==="Read"){if(q("aJ"))q("aJ").classList.remove("fgh");if(q("aPl"))q("aPl").classList.remove("hide")}}
-  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY)){if(q("aSk"))q("aSk").classList.remove("hide");if(q("aTw")){q("aTw").classList.remove("hide");if(hard)q("aTs").textContent="The mic isn't working here. Type what you heard."}}});
+  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY)){if(q("aSk"))q("aSk").classList.remove("hide");if(q("aTw")){q("aTw").classList.remove("hide");if(hard)q("aTs").textContent="The mic isn't working here. Type what you heard."}}},function(rs){var s="",last=-9;rs.forEach(function(v,i){if(v&&!paid[i]){paid[i]=1;s+=(i===last+1?"":" ")+(tk.toks[i].o||"");last=i}});if(s)awd(s)});
   if(q("aSk"))q("aSk").onclick=function(){q("aNx").onclick()};
   if(q("aTc")){var tyOk=function(){var u=hkN(nrm(q("aTy").value)).toLowerCase();if(!u)return;
       var rm=function(x){return toRomaji(x).replace(/[\s,.?!']/g,"")},ok=u===hkN(nrm(t.j)).toLowerCase()||(t.r&&u===hkN(nrm(t.r)).toLowerCase())||u===rm(t.r||t.j).toLowerCase();
-      if(ok){chime(true);q("aTs").textContent="✓ Correct";nx();rvl();if(window._micReset)window._micReset()}
-      else{tries++;q("aTs").textContent="✗ Not quite. Listen again and try once more.";if(q("aSk")&&q("aNx").classList.contains("hide")&&tries>=AUDTRY)q("aSk").classList.remove("hide")}};
+      if(ok){var s2="";tk.toks.forEach(function(x,i){if(!paid[i]){paid[i]=1;s2+=x.o||""}});var c2=awd(s2);chime(true);q("aTs").textContent="✓ Correct"+(c2?" · ⭐ +"+c2:"");nx();rvl();if(window._micReset)window._micReset()}
+      else{tries++;var pn=pen(t.r&&!/[\u3400-\u9fff]/.test(q("aTy").value)?t.r:t.j,q("aTy").value);q("aTs").textContent="✗ Not quite."+(pn?" ⭐ −"+pn+".":"")+" Listen again and try once more.";if(q("aSk")&&q("aNx").classList.contains("hide")&&tries>=AUDTRY)q("aSk").classList.remove("hide")}};
     q("aTc").onclick=tyOk;q("aTy").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();tyOk()}}}
   q("aNx").onclick=function(){if(A.i===n-1){var o2=pS.o;ST[o2.k]=(ST[o2.k]|0)|(1<<pS.j);save();back();return}A.i++;paintAct()};
-  function res(ok){var v=q("aV");v.classList.remove("hide");v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(t.r?t.j+" ("+t.r+")":t.j)+(t.e?"<br>"+esc(t.e):"")+'</span>';nx()}
-  if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});if(ok)A.sc++;else b.classList.add("bad");res(ok)}});
-  if(sk==="Write")q("aCk").onclick=function(){var u=nrm(q("aIn").value),ok=u===nrm(t.j)||(t.r&&u===nrm(t.r));if(ok&&!dn)A.sc++;dn=1;res(ok)};
+  function res(ok,pc){var v=q("aV");v.classList.remove("hide");v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(t.r?t.j+" ("+t.r+")":t.j)+(t.e?"<br>"+esc(t.e):"")+'</span>';nx()}
+  if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});var pc=0;if(ok){A.sc++;pc=awd(t.j)}else{b.classList.add("bad");var pm=rpMinus(t.j,b.dataset.v,"Roadmap "+sk);if(pm){A.pt-=pm;upd();pc=-pm}}res(ok,pc)}});
+  if(sk==="Write")q("aCk").onclick=function(){var u=nrm(q("aIn").value),ok=u===nrm(t.j)||(t.r&&u===nrm(t.r));var pc=0,tv=q("aIn").value;if(ok&&!dn){A.sc++;pc=awd(ptUnits(tv).length?tv:(t.r||t.j))}else if(!ok&&!dn){var pn=pen(t.r&&!/[\u3400-\u9fff]/.test(tv)?t.r:t.j,tv);if(pn)pc=-pn}dn=1;res(ok,pc)};
   if(q("aRv"))q("aRv").onclick=function(){setShown(!shown)};
+}
+/* Roadmap points: every character (kana or kanji) you get right adds +1 to its score in Progress */
+function rpAward(txt,act){var k=txt?ptUnits(txt):[];if(!k.length)return 0;ptAward(k,act,1);return k.length}
+function sg(n){return n<0?"−"+(-n):"+"+n}
+/* wrong answers: -1 for each character that was wrong */
+function rpPen(keys,act){if(!keys||!keys.length)return 0;ptAward(keys,act,-1);return keys.length}
+function rpMinus(correct,picked,act){var c=ptUnits(correct),pk=ptUnits(picked),o=c.filter(function(k){return pk.indexOf(k)<0});return rpPen(o,act)}
+function lcsFlags(a,b){var m=a.length,n=b.length,d=[],i,j,f=[];for(i=0;i<=m;i++)d.push(new Array(n+1).fill(0));
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  for(i=0;i<m;i++)f.push(0);i=m;j=n;while(i>0&&j>0){if(a[i-1]===b[j-1]){f[i-1]=1;i--;j--}else if(d[i-1][j]>=d[i][j-1])i--;else j--}return f}
+/* which characters of the expected sentence were typed wrong: kana/kanji typed are compared as written, romaji typed is compared letter by letter (tabemaso: only す is wrong) */
+function rpWrongText(exp,typed){
+  var e=nrm(exp),ty=String(typed||"").trim();if(!e||!ty)return"";
+  var out="",i,sm="ゃゅょャュョァィゥェォ";
+  if(/^[a-z0-9' \-]+$/i.test(ty)){
+    var t=ty.toLowerCase().replace(/[\s'\-]/g,""),R="",seg=[],pv="";e=hkN(e);
+    for(i=0;i<e.length;i++){var r=kanaRo(e[i],e[i+1],pv,i===0);if(r)pv=r;
+      if(r===""&&!/[ゃゅょ]/.test(e[i])&&e[i]!=="ー"&&RMJ[e[i]]===undefined&&e[i]!=="っ"&&e[i]!=="ん")return"";
+      seg.push([e[i],R.length,R.length+r.length]);R+=r}
+    var f=lcsFlags(R.split(""),t.split(""));
+    seg.forEach(function(x,k){var bad=false,q;for(q=x[1];q<x[2];q++)if(!f[q])bad=true;
+      if(bad||(x[2]===x[1]&&/[ゃゅょ]/.test(x[0])&&k>0&&out.slice(-1)===seg[k-1][0]))out+=x[0]})
+    return out}
+  var a=hkN(e).split(""),b=hkN(nrm(ty)).split(""),fl=lcsFlags(a,b);
+  e=nrm(exp);for(i=0;i<e.length;i++)if(!fl[i])out+=e[i];
+  return out}
+function escA(t){return esc(t).replace(/"/g,"&quot;")}
+/* every activity starts with an explanation and the sentences to learn first */
+var ACTX={
+Listening:{t:"Listening: hear it, then say it",w:"You train your ears and your mouth together.",s:["Tap 🔊 and listen. The Japanese stays covered by grey boxes.","Tap 🎤 and say what you heard. Each box turns green when you say that part.","If the mic can't hear you after your number of tries (Settings), a box opens so you can type it. Kanji, hiragana or romaji all work.","Show text, romaji & English is a hint if you get stuck."],p:"Speaking: +1 for each character you really said (only the green boxes count). Typing: +1 for each character of the sentence."},
+Read:{t:"Read: read it aloud",w:"You read the sentence yourself. There is no audio first.",s:["Read the sentence on the screen. The small hiragana (furigana) over the kanji appears after you pass.","Tap 🎤 and read it aloud. Say enough of it (Audio acceptance % in Settings) to unlock Next.","Show romaji & English helps if you can't read a character yet."],p:"+1 for each character you really said (only the green boxes count)."},
+Listen:{t:"Listen: hear it, then choose",w:"You hear a sentence and pick the one you heard.",s:["Tap ▶ Play. You can play it as many times as you like.","Choose the right sentence out of 4.","After you answer, you see the sentence, its reading and the English."],p:"A right choice gives +1 for each character of that sentence."},
+Write:{t:"Write: hear it, then type it",w:"You hear a sentence and type what you heard.",s:["Tap ▶ Play and listen. You can play it again.","Type it in hiragana, katakana or kanji, then tap Check.","After you answer, you see the sentence, its reading and the English."],p:"A right answer gives +1 for each character you typed."}};
+function actIntro(){
+  var A=AS,sk=A.sk,bd=document.getElementById("rpAct"),X=ACTX[sk],S=A.src||[];
+  if(!X||!S.length){paintAct();return}
+  bd.innerHTML='<div class="atc"><b>'+esc(X.t)+'</b><span>'+esc(X.w)+'</span><ol style="margin:8px 0 0 18px;padding:0;color:var(--mute);font-size:14px;line-height:1.5">'+X.s.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ol></div>'+
+    '<div class="atc"><b>⭐ Points</b><span>'+esc(X.p)+' A wrong answer takes -1 from each character you got wrong (typing tabemaso instead of tabemasu costs す only). The points go to each character in Progress.</span></div>'+
+    '<p class="sub" style="margin-top:12px">Learn these sentences first. Tap one to hear it.</p>'+
+    S.map(function(x,i){var ro=toRomaji(x.r||x.j);return '<div class="grx" data-i="'+i+'" style="cursor:pointer;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)"><div style="color:var(--ink);font-size:18px;line-height:1.8">🔊 '+fgSent(x.j,x.r)+'</div>'+(ro?'<div style="color:var(--mute);font-size:12px">'+esc(ro)+'</div>':'')+(x.e?'<div style="color:var(--mute);font-size:13px">'+esc(x.e)+'</div>':'')+'</div>'}).join("")+
+    '<div class="row" style="margin-top:14px"><button class="pri" id="aGo">Start →</button></div>';
+  bd.querySelectorAll(".grx").forEach(function(r){r.onclick=function(){var x=S[+r.dataset.i];say(x.r||x.j)}});
+  bd.querySelector("#aGo").onclick=function(){try{speechSynthesis.cancel()}catch(e){}window.scrollTo(0,0);paintAct()};
 }
 function openPr(o,j){pS={o:o,j:j};rp=cur;rclose();paintPr();go("sRP")}
 var KWD={"名前": ["なまえ", "name"], "国": ["くに", "country"], "私": ["わたし", "I / me"], "父": ["ちち", "(my) father"], "母": ["はは", "(my) mother"], "子ども": ["こども", "child"], "日本": ["にほん", "Japan"], "水": ["みず", "water"], "食べます": ["たべます", "to eat"], "飲みます": ["のみます", "to drink"], "魚": ["さかな", "fish"], "肉": ["にく", "meat"], "好き（な）": ["すき（な）", "to like / favorite"], "家": ["いえ", "house / home"], "新しい": ["あたらしい", "new"], "広い": ["ひろい", "wide / spacious"], "古い": ["ふるい", "old (not for people)"], "上": ["うえ", "above / up"], "下": ["した", "below / under"], "中": ["なか", "inside / middle"], "月": ["つき", "moon / month"], "火": ["ひ", "fire"], "木": ["き", "tree / wood"], "金": ["かね", "money / gold"], "土": ["つち", "earth / soil"], "日": ["ひ", "sun / day"], "～曜日": ["～ようび", "day of the week"], "朝": ["あさ", "morning"], "昼": ["ひる", "noon / daytime"], "夜": ["よる", "night"], "～時": ["～じ", "o'clock"], "～分": ["～ふん", "minutes"], "～半": ["～はん", "half past"], "～枚": ["～まい", "counter for flat things"], "読みます": ["よみます", "to read"], "聞きます": ["ききます", "to listen / to hear"], "見ます": ["みます", "to see / to watch"], "本": ["ほん", "book"], "友だち": ["ともだち", "friend"], "何": ["なに", "what"], "～年": ["～ねん", "year"], "～月": ["～がつ", "month"], "～日": ["～にち", "day of the month"], "今日": ["きょう", "today"], "今週": ["こんしゅう", "this week"], "今度": ["こんど", "this time / next time"], "東": ["ひがし", "east"], "西": ["にし", "west"], "南": ["みなみ", "south"], "北": ["きた", "north"], "会社": ["かいしゃ", "company"], "来ます": ["きます", "to come"], "行きます": ["いきます", "to go"], "乗ります": ["のります", "to ride / to get on"], "大きい": ["おおきい", "big"], "小さい": ["ちいさい", "small"], "高い": ["たかい", "tall / expensive"], "低い": ["ひくい", "low"], "前": ["まえ", "front / before"], "後ろ": ["うしろ", "behind"], "横": ["よこ", "side / beside"], "入口": ["いりぐち", "entrance"], "出口": ["でぐち", "exit"], "～階": ["～かい", "floor (counter)"], "押す": ["おす", "to push"], "引く": ["ひく", "to pull"], "安い": ["やすい", "cheap"], "一": ["いち", "one"], "二": ["に", "two"], "三": ["さん", "three"], "四": ["よん", "four"], "五": ["ご", "five"], "六": ["ろく", "six"], "七": ["なな", "seven"], "八": ["はち", "eight"], "九": ["きゅう", "nine"], "十": ["じゅう", "ten"], "百": ["ひゃく", "hundred"], "千": ["せん", "thousand"], "万": ["まん", "ten thousand"], "～円": ["～えん", "yen"], "休み": ["やすみ", "rest / holiday"], "映画": ["えいが", "movie"], "日本語": ["にほんご", "Japanese language"], "勉強します": ["べんきょうします", "to study"], "買います": ["かいます", "to buy"], "温泉": ["おんせん", "hot spring"], "予定": ["よてい", "plan / schedule"], "来週": ["らいしゅう", "next week"], "会います": ["あいます", "to meet"], "入ります": ["はいります", "to enter"], "旅行します": ["りょこうします", "to travel"], "はい": ["はい", "yes"], "いいえ": ["いいえ", "no"], "ありがとう": ["ありがとう", "thank you"], "すみません": ["すみません", "excuse me / sorry"], "ごめんなさい": ["ごめんなさい", "I'm sorry"], "おねがいします": ["おねがいします", "please (a request)"], "どうぞ": ["どうぞ", "please (go ahead)"], "さようなら": ["さようなら", "goodbye"], "おやすみなさい": ["おやすみなさい", "good night"], "どういたしまして": ["どういたしまして", "you're welcome"], "コーヒー": ["コーヒー", "coffee"], "ジュース": ["ジュース", "juice"], "パン": ["パン", "bread"], "ビール": ["ビール", "beer"], "テレビ": ["テレビ", "television"], "ホテル": ["ホテル", "hotel"], "トイレ": ["トイレ", "toilet"], "タクシー": ["タクシー", "taxi"], "バス": ["バス", "bus"], "レストラン": ["レストラン", "restaurant"]};
@@ -3812,20 +3857,20 @@ function kwRun(box,E,o,j){
     box.querySelector("#kwGo").onclick=quiz}
   function val(y,t){return t==="e"?y.e:t==="h"?y.h:y.k}
   function quiz(){
-    var Q=shuf(E.slice()).map(function(x){var a=x.h!==x.k?["e","h"]:["e","j"];return{x:x,t:a[Math.random()<.5?0:1],r:0}}),i=0,n=Q.length,sc=0;
+    var Q=shuf(E.slice()).map(function(x){var a=x.h!==x.k?["e","h"]:["e","j"];return{x:x,t:a[Math.random()<.5?0:1],r:0}}),i=0,n=Q.length,sc=0,pt=0;
     function paint(){
       var c=Q[i],x=c.x,t=c.t,ans=val(x,t),pool=[],seen={};seen[ans]=1;
       E.forEach(function(y){var v=val(y,t);if(!seen[v]){seen[v]=1;pool.push(v)}});
       var ch=shuf([ans].concat(shuf(pool).slice(0,3))),big=t==="j"?'<b style="font-size:26px">'+esc(x.e)+'</b>':'<b style="font-size:44px">'+esc(x.k)+'</b>',
           ask=t==="e"?"What does this mean?":t==="h"?"How do you read this?":"Which Japanese word is this?";
-      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+'</span></div><div class="prompt"><span class="sbadge kanji">Word</span>'+big+'<small>'+ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="kwV"></div><div class="row"><button class="pri hide" id="kwNx">Next →</button></div>';
+      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge kanji">Word</span>'+big+'<small>'+ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="kwV"></div><div class="row"><button class="pri hide" id="kwNx">Next →</button></div>';
       box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
         var ok=b.dataset.v===ans;
         box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===ans)z.classList.add("good")});
-        if(ok){if(!c.r)sc++}else{b.classList.add("bad");if(!c.r)Q.push({x:x,t:t==="e"?(x.h!==x.k?"h":"j"):"e",r:1})}
+        var pc=0;if(ok){if(!c.r)sc++;pc=rpAward(x.k+(t==="h"?x.h:""),"Roadmap words");pt+=pc}else{b.classList.add("bad");pc=-rpMinus(x.k+(t==="h"?x.h:""),b.dataset.v,"Roadmap words");pt+=pc;if(!c.r)Q.push({x:x,t:t==="e"?(x.h!==x.k?"h":"j"):"e",r:1})}
         var v=box.querySelector("#kwV");v.classList.remove("hide");
-        v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(x.k)+(x.h!==x.k?' · '+esc(x.h):'')+'<br>'+esc(x.e)+'</span>';
-        box.querySelector(".top .score:last-child").textContent="✓ "+sc;
+        v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(x.k)+(x.h!==x.k?' · '+esc(x.h):'')+'<br>'+esc(x.e)+'</span>';
+        box.querySelector(".top .score:last-child").textContent="✓ "+sc+" · ⭐ "+sg(pt);
         var nx=box.querySelector("#kwNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Done ✓":"Next →";
         say(kwClean(x.h));
         nx.onclick=function(){if(i===Q.length-1){ST[o.k]=(ST[o.k]|0)|(1<<j);save();back();return}i++;paint()}}})}
@@ -3834,63 +3879,151 @@ function kwRun(box,E,o,j){
 function grInfo(l,p){var a=GR[l]||[],i=a.indexOf(p),g=GRX[l];return i>=0&&g&&g[i]?{p:p,s:g[i][0],x:g[i][1],ex:g[i][2]}:null}
 function grEnts(l,d){var out=[];String(d).split("\n").forEach(function(p){var g=grInfo(l,p);if(g)out.push(g)});return out}
 /* Grammar Notes: each pattern with a plain explanation and examples, then a short quiz */
+/* Grammar Notes: spell out what the letters in a pattern stand for */
+var LGB={"場所":"a place word, like がっこう (school) or えき (station)","人":"a person word, like ともだち (friend) or やまださん","もの":"a thing word, like ほん (book) or かさ (umbrella)","時間":"a time of day, like 3じ (3 o'clock) or ひる (noon)","日時":"a day or time, like あした (tomorrow) or 5じ (5 o'clock)","数":"a number, like ひとつ (one) or ふたつ (two)","数量":"an amount, like 2こ (two pieces) or ひとつ (one)","位置":"a position word, like うえ (on), した (under) or となり (next to)","乗り物":"a vehicle, like バス (bus) or でんしゃ (train)","イベント":"an event, like パーティー (party) or まつり (festival)","疑問表現":"a question word, like なに (what), どこ (where) or だれ (who)","これ／それ／あれ":"a pointing word: これ (this), それ (that), あれ (that over there)","この／その／あの":"a pointing word before a noun: この (this), その (that), あの (that over there)","ここ／そこ／あそこ":"a place pointing word: ここ (here), そこ (there), あそこ (over there)","時間／期間":"a time or a length of time, like 30ぷん (30 minutes) or いちじかん (one hour)"};
+/* the pattern with every letter spelled out: N (noun), V-ます (verb, polite form) ... */
+function grSpell(p){
+  var VN={"ませんでした":"verb, polite past negative","ました":"verb, polite past","ませんか":"verb, polite invitation","ません":"verb, polite negative","ましょう":"verb, let's","ます":"verb, polite form","ないです":"verb, plain negative","ない":"verb, plain negative","てください":"verb, て-form","てくれる":"verb, て-form","て":"verb, て-form","たいです":"verb, want to","たい":"verb, want to","る":"verb, dictionary form","に":"verb stem"};
+  return String(p).replace(/V-(ませんでした|ました|ませんか|ません|ましょう|ます|ないです|ない|てください|てくれる|て|たいです|たい|る|に)|ナA|イA|N([12])?|S([12])?/g,function(m,vs,n1,s1){
+    if(vs)return "V-"+vs.replace(/^(ください|くれる|です)$/,"")+" ("+VN[vs]+")";
+    if(m==="ナA")return "ナA (な-adjective)";if(m==="イA")return "イA (い-adjective)";
+    if(m.charAt(0)==="N")return m+" (noun"+(n1?" "+n1:"")+")";
+    return m+" (sentence"+(s1?" "+s1:"")+")"})}
+function grLeg(p){
+  var L=[],seen={},vf=[],m,re,s;
+  function add(k,t){L.push('<div style="margin-top:4px"><span style="color:var(--ink);font-weight:700">'+esc(k)+'</span> = '+esc(t)+'</div>')}
+  if(/N[12]/.test(p))add("N1, N2","two different nouns. A noun (名詞, めいし) is a word for a person, a thing or a place, like がくせい (student), ほん (book) or とうきょう (Tokyo).");
+  else if(/N/.test(p))add("N","a noun (名詞, めいし): a word for a person, a thing or a place, like がくせい (student), ほん (book) or とうきょう (Tokyo).");
+  re=/V-([ぁ-ん]*)/g;
+  while((m=re.exec(p))){s=m[1];var k,t;
+    if(/^ませんでした/.test(s)){k="V-ませんでした";t="the polite past negative: did not V. たべませんでした = did not eat."}
+    else if(/^ました/.test(s)){k="V-ました";t="the polite past: did V. たべました = ate."}
+    else if(/^ませんか/.test(s)){k="V-ませんか";t="the polite invitation: won't you V? たべませんか = would you like to eat?"}
+    else if(/^ません/.test(s)){k="V-ません";t="the polite negative: do not V. たべません = do not eat."}
+    else if(/^ましょう/.test(s)){k="V-ましょう";t="let's V. たべましょう = let's eat."}
+    else if(/^ます/.test(s)){k="V-ます";t="the polite form of a verb. たべます = eat, いきます = go."}
+    else if(/^ないです|^ない/.test(s)){k="V-ない";t="the plain negative form: do not V. たべない = do not eat. V-ないです is the same, a little more polite."}
+    else if(/^て/.test(s)){k="V-て";t="the て-form of a verb. たべて, いって. V-てください = please V."}
+    else if(/^たいです|^たい/.test(s)){k="V-たい";t="the ます-stem + たい = want to V. たべたいです = I want to eat."}
+    else if(/^る/.test(s)){k="V-る";t="the dictionary (plain) form of a verb. たべる = eat, いく = go."}
+    else if(/^に/.test(s)){k="V-に";t="the ます-stem + に = go in order to V. たべに いきます = I go to eat."}
+    else{k="V-"+s;t="a form of a verb."}
+    if(!seen[k]){seen[k]=1;vf.push([k,t])}}
+  if(/V/.test(p)){add("V","a verb (動詞, どうし): a word for an action or a state, like たべます (eat) or いきます (go).");vf.forEach(function(x){add(x[0],x[1])})}
+  if(/ナA/.test(p))add("ナA","a な-adjective (ナ形容詞): it takes な before a noun, like しずか (quiet) or きれい (pretty). しずかです = it is quiet.");
+  if(/イA/.test(p))add("イA","an い-adjective (イ形容詞): it ends in い, like おおきい (big) or たかい (expensive). おおきくないです = it is not big.");
+  if(/S[12]?/.test(p.replace(/ナ|イ/g,"")))add(/S[12]/.test(p)?"S1, S2":"S","a whole sentence (文, ぶん), like わたしは がくせいです。");
+  (p.match(/【[^】]+】/g)||[]).forEach(function(b){var c=b.slice(1,-1);if(seen[b])return;seen[b]=1;
+    var d=LGB[c]||(/いつも|よく|たいてい|ときどき/.test(c)?"a frequency word, like いつも (always), よく (often) or ときどき (sometimes)":"a word of this kind. The type is written inside the brackets");add(b,d)});
+  return L.length?'<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:13px;line-height:1.45;color:var(--mute)"><div style="color:var(--ink);font-weight:700">What the letters mean</div>'+L.join("")+'</div>':"";
+}
 function grRun(box,E,o,j,l){
   var allS=[],allJ=[];Object.keys(GRX).forEach(function(k){GRX[k].forEach(function(g){allS.push(g[0]);g[2].forEach(function(e){allJ.push(e[0])})})});
   function ro(jp){return /[A-Za-z]/.test(jp)?"":toRomaji(jp)}
   function intro(){
-    box.innerHTML='<p class="sub">In a pattern, the letters are placeholders: N is a noun (a person, thing or place), V is a verb, and S is a whole sentence. Read each one, tap an example to hear it, then start the practice.</p>'+E.map(function(g,gi){return '<div class="atc"><b>'+esc(g.p)+'</b><span style="color:var(--acc);font-weight:600;display:block;margin-top:2px">'+esc(g.s)+'</span><span>'+esc(g.x)+'</span>'+g.ex.map(function(e,ei){var r=ro(e[0]);return '<div class="grx" data-g="'+gi+'" data-e="'+ei+'" style="cursor:pointer;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--bg)"><div style="color:var(--ink);font-size:16px">🔊 '+esc(e[0])+'</div>'+(r?'<div style="color:var(--mute);font-size:12px">'+esc(r)+'</div>':'')+'<div style="color:var(--mute);font-size:13px">'+esc(e[1])+'</div></div>'}).join("")+'</div>'}).join("")+'<div class="row" style="margin-top:14px"><button class="pri" id="grGo">Start practice →</button></div>';
+    box.innerHTML='<div class="atc"><b>How to read a pattern</b><span>The letters are placeholders. Each card below spells out exactly what its letters mean.<br>N = noun (名詞): a person, thing or place, like がくせい (student).<br>V = verb (動詞): an action word, like たべます (eat).<br>ナA / イA = adjective: な-adjective (しずか) or い-adjective (おおきい).<br>S = a whole sentence (文).<br>【 】 = a word of that type, like 【場所】 = a place word.</span></div><p class="sub">Read each one, tap an example to hear it, then start the practice.</p>'+E.map(function(g,gi){return '<div class="atc"><b>'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<span style="color:var(--ink);display:block;font-size:13px;margin-top:2px">= '+esc(grSpell(g.p))+'</span>':'')+'<span style="color:var(--acc);font-weight:600;display:block;margin-top:2px">'+esc(g.s)+'</span><span>'+esc(g.x)+'</span>'+grLeg(g.p)+g.ex.map(function(e,ei){var r=ro(e[0]);return '<div class="grx" data-g="'+gi+'" data-e="'+ei+'" style="cursor:pointer;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--bg)"><div style="color:var(--ink);font-size:16px">🔊 '+esc(e[0])+'</div>'+(r?'<div style="color:var(--mute);font-size:12px">'+esc(r)+'</div>':'')+'<div style="color:var(--mute);font-size:13px">'+esc(e[1])+'</div></div>'}).join("")+'</div>'}).join("")+'<div class="row" style="margin-top:14px"><button class="pri" id="grGo">Start practice →</button></div>';
     box.querySelectorAll(".grx").forEach(function(r){r.onclick=function(){say(E[+r.dataset.g].ex[+r.dataset.e][0].replace(/[…。？]/g," "))}});
     box.querySelector("#grGo").onclick=quiz}
   function uniq(first,extra,ans,n){var seen={},out=[];seen[ans]=1;first.concat(shuf(extra.slice())).forEach(function(v){if(out.length<n&&!seen[v]){seen[v]=1;out.push(v)}});return out}
   function quiz(){
     var Q=[];
     E.forEach(function(g){
-      Q.push({t:"m",ask:"What does this pattern do?",big:'<b style="font-size:22px">'+esc(g.p)+'</b>',ans:g.s,wr:uniq(E.map(function(y){return y.s}),allS,g.s,3),fb:g.s+' · '+g.x,r:0});
+      Q.push({t:"m",pt:g.p,ask:"What does this pattern do?",big:'<b style="font-size:22px">'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<small style="color:var(--mute);font-size:13px">'+esc(grSpell(g.p))+'</small>':''),ans:g.s,wr:uniq(E.map(function(y){return y.s}),allS,g.s,3),fb:g.s+' · '+g.x,r:0});
       var e=g.ex[0],jj=[];E.forEach(function(y){y.ex.forEach(function(z){jj.push(z[0])})});
-      Q.push({t:"s",ask:"Which sentence means this?",big:'<b style="font-size:20px">'+esc(e[1])+'</b>',ans:e[0],wr:uniq(jj,allJ,e[0],3),fb:e[0]+(ro(e[0])?'\n'+ro(e[0]):''),say:e[0],r:0})});
-    Q=shuf(Q);var i=0,n=Q.length,sc=0;
+      Q.push({t:"s",pt:e[0],ask:"Which sentence means this?",big:'<b style="font-size:20px">'+esc(e[1])+'</b>',ans:e[0],wr:uniq(jj,allJ,e[0],3),fb:e[0]+(ro(e[0])?'\n'+ro(e[0]):''),say:e[0],r:0})});
+    Q=shuf(Q);var i=0,n=Q.length,sc=0,pt=0;
     function paint(){
       var c=Q[i],ch=shuf([c.ans].concat(c.wr.filter(function(v){return v!==c.ans})));
-      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+'</span></div><div class="prompt"><span class="sbadge hira">Grammar</span>'+c.big+'<small>'+c.ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="grV"></div><div class="row"><button class="pri hide" id="grNx">Next →</button></div>';
+      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge hira">Grammar</span>'+c.big+'<small>'+c.ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="grV"></div><div class="row"><button class="pri hide" id="grNx">Next →</button></div>';
       box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
         var ok=b.dataset.v===c.ans;
         box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===c.ans)z.classList.add("good")});
-        if(ok){if(!c.r)sc++}else{b.classList.add("bad");if(!c.r)Q.push({t:c.t,ask:c.ask,big:c.big,ans:c.ans,wr:c.wr,fb:c.fb,say:c.say,r:1})}
+        var pc=0;if(ok){if(!c.r)sc++;pc=rpAward(c.pt,"Roadmap grammar");pt+=pc}else{b.classList.add("bad");pc=-rpMinus(c.pt,b.dataset.v,"Roadmap grammar");pt+=pc;if(!c.r)Q.push({pt:c.pt,t:c.t,ask:c.ask,big:c.big,ans:c.ans,wr:c.wr,fb:c.fb,say:c.say,r:1})}
         var v=box.querySelector("#grV");v.classList.remove("hide");
-        v.innerHTML='<b>'+(ok?"✓ Correct":"✗ Not quite")+'</b><span>'+esc(c.fb).replace(/\n/g,"<br>")+'</span>';
-        box.querySelector(".top .score:last-child").textContent="✓ "+sc;
+        v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(c.fb).replace(/\n/g,"<br>")+'</span>';
+        box.querySelector(".top .score:last-child").textContent="✓ "+sc+" · ⭐ "+sg(pt);
         var nx=box.querySelector("#grNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Done ✓":"Next →";
         if(c.say)say(c.say.replace(/[…。？]/g," "));
         nx.onclick=function(){if(i===Q.length-1){ST[o.k]=(ST[o.k]|0)|(1<<j);save();back();return}i++;paint()}}})}
     paint()}
   intro()}
+/* Lesson quiz: the last part of every lesson (Tips). Mixes the lesson's sentences, words and grammar */
+function lqQs(l){
+  var src=[],Q=[],GE=[],GJ=[];
+  Object.keys(PRD).forEach(function(k){PRD[k].forEach(function(a){a.forEach(function(x){var p=x.split("|");if(p[2]){GE.push(p[2]);GJ.push(p[0]);if(+k===l)src.push({j:p[0],r:p[1]||"",e:p[2]})}})})});
+  function wrong(near,all,ans,n){var seen={},out=[];seen[ans]=1;shuf(near).concat(shuf(all)).forEach(function(v){if(out.length<n&&!seen[v]){seen[v]=1;out.push(v)}});return out}
+  function fbS(x){return x.j+(x.r?" ("+x.r+")":"")+"\n"+x.e}
+  var m=shuf(src),sE=src.map(function(x){return x.e}),sJ=src.map(function(x){return x.j});
+  m.slice(0,3).forEach(function(x){Q.push({big:'<b class="jp" style="font-size:24px;line-height:1.8">'+fgSent(x.j,x.r)+'</b>',ask:"What does this sentence mean?",ans:x.e,wr:wrong(sE,GE,x.e,3),fb:fbS(x),say:x.r||x.j,pt:x.j})});
+  m.slice(3,5).forEach(function(x){Q.push({big:'<b style="font-size:20px;line-height:1.4">'+esc(x.e)+'</b>',ask:"Which sentence is this in Japanese?",ans:x.j,wr:wrong(sJ,GJ,x.j,3),fb:fbS(x),say:x.r||x.j,pt:x.j})});
+  if(m[5])Q.push({au:1,big:'<b style="font-size:20px">🔊 Listen</b>',ask:"Listen and choose what you heard.",ans:m[5].j,wr:wrong(sJ,GJ,m[5].j,3),fb:fbS(m[5]),say:m[5].r||m[5].j,pt:m[5].j});
+  var vo=kwEnts(KJ[l]||""),aE=[],aH=[];Object.keys(KWD).forEach(function(k){aE.push(KWD[k][1]);aH.push(KWD[k][0])});
+  shuf(vo).slice(0,2).forEach(function(x){
+    var rd=x.h!==x.k&&Math.random()<.5,big='<b style="font-size:40px">'+esc(x.k)+'</b>',fb=x.k+(x.h!==x.k?" · "+x.h:"")+"\n"+x.e;
+    if(rd)Q.push({big:big,ask:"How do you read this?",ans:x.h,wr:wrong(vo.map(function(y){return y.h}),aH,x.h,3),fb:fb,say:kwClean(x.h),pt:x.k+x.h});
+    else Q.push({big:big,ask:"What does this word mean?",ans:x.e,wr:wrong(vo.map(function(y){return y.e}),aE,x.e,3),fb:fb,say:kwClean(x.h),pt:x.k})});
+  var gr=grEnts(l,(GR[l]||[]).join("\n")),aG=[],aS=[],near=[];
+  Object.keys(GRX).forEach(function(k){GRX[k].forEach(function(g){aS.push(g[0]);g[2].forEach(function(e){aG.push(e[0])})})});
+  gr.forEach(function(y){y.ex.forEach(function(z){near.push(z[0])})});
+  var gs=shuf(gr);
+  gs.slice(0,2).forEach(function(g){var e=g.ex[0];Q.push({big:'<b style="font-size:20px;line-height:1.4">'+esc(e[1])+'</b>',ask:"Which sentence means this?",ans:e[0],wr:wrong(near,aG,e[0],3),fb:e[0]+"\n"+e[1]+"\n"+g.p+" · "+g.s,say:e[0].replace(/[…。？]/g," "),pt:e[0]})});
+  if(gs[2]){var g=gs[2];Q.push({big:'<b style="font-size:22px">'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<small style="color:var(--mute);font-size:13px">'+esc(grSpell(g.p))+'</small>':''),ask:"What does this pattern do?",ans:g.s,wr:wrong(gr.map(function(y){return y.s}),aS,g.s,3),fb:g.p+" · "+g.s+"\n"+g.x,pt:g.p})}
+  return Q;
+}
+function lqRun(box,l,o,j){
+  var Q0=lqQs(l);
+  function fin(){ST[o.k]=(ST[o.k]|0)|(1<<j);save();back()}
+  if(Q0.length<3){box.innerHTML='<div class="row" style="margin-top:14px"><button class="pri" id="lqDone">Mark as done</button></div>';box.querySelector("#lqDone").onclick=fin;return}
+  box.innerHTML='<div class="atc"><b>📝 Lesson '+l+' quiz</b><span>The last part of the lesson. '+Q0.length+' questions with 4 choices, from this lesson\'s sentences, words and grammar, with one listening question. A wrong answer comes back once at the end. Each right answer gives +1 for every character in it, and a wrong one takes -1 from the characters you missed, in Progress. Finish the quiz to tick this part.</span></div><div class="row" style="margin-top:14px"><button class="pri" id="lqGo">Start lesson quiz →</button></div>';
+  box.querySelector("#lqGo").onclick=quiz;
+  function quiz(){
+    var Q=shuf(Q0.map(function(q){var c={};Object.keys(q).forEach(function(k){c[k]=q[k]});c.r=0;return c})),i=0,n=Q.length,sc=0,pt=0;
+    function paint(){
+      var c=Q[i],ch=shuf([c.ans].concat(c.wr.filter(function(v){return v!==c.ans})));
+      window.scrollTo(0,0);
+      box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,Q.length)+' / '+Q.length+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge kanji">Lesson '+l+' quiz</span>'+c.big+'<small>'+c.ask+'</small></div>'+(c.au?'<div class="row"><button class="pri" id="lqPl">▶ Play</button></div>':'')+'<div class="choices">'+ch.map(function(v){return '<button data-v="'+escA(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="lqV"></div><div class="row"><button class="pri hide" id="lqNx">Next →</button></div>';
+      if(c.au)box.querySelector("#lqPl").onclick=function(){say(c.say)};
+      box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
+        var ok=b.dataset.v===c.ans,pc=0;
+        box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===c.ans)z.classList.add("good")});
+        if(ok){if(!c.r)sc++;pc=rpAward(c.pt,"Roadmap lesson quiz");pt+=pc}
+        else{b.classList.add("bad");pc=-rpMinus(c.pt,b.dataset.v,"Roadmap lesson quiz");pt+=pc;if(!c.r){var cp={};Object.keys(c).forEach(function(k){cp[k]=c[k]});cp.r=1;Q.push(cp)}}
+        var v=box.querySelector("#lqV");v.classList.remove("hide");
+        v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(c.fb).replace(/\n/g,"<br>")+'</span>';
+        box.querySelector(".top .score:last-child").textContent="✓ "+sc+" · ⭐ "+sg(pt);
+        var nx=box.querySelector("#lqNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Done ✓ · ⭐ "+sg(pt):"Next →";
+        if(c.say)say(c.say);
+        nx.onclick=function(){if(i===Q.length-1){fin();return}i++;paint()}}})}
+    paint()}
+}
 function paintPr(){
-  var o=pS.o,j=pS.j,n=o.p[j],l=o.l[0],m=/^Activity (\d+) · (\w+)/.exec(n),ti="",sk="",d=o.d[j]||"",h="",bd=document.getElementById("rpBody"),q,kwOn=false,grOn=false;
+  var o=pS.o,j=pS.j,n=o.p[j],l=o.l[0],m=/^Activity (\d+) · (\w+)/.exec(n),ti="",sk="",d=o.d[j]||"",h="",bd=document.getElementById("rpBody"),q,kwOn=false,grOn=false,tipOn=false;
   stopRec();
   document.getElementById("rpT").textContent=n;
   document.getElementById("rpS").textContent="Lesson "+l+" · "+ltit(o.l);
   if(m){ti=(ACT[l]||[])[+m[1]-1]||"";sk=m[2]}
   if(!hasJa())h+='<div class="verdict"><b>No Japanese voice</b><span>This phone has no Japanese text-to-speech voice, so there is no sound. Install one in the phone\'s text-to-speech settings; it then works offline.</span></div>';
   var its=m?actItems(l,+m[1]-1,ti):[];
-  if(m&&its.length){h+='<div id="rpAct"></div>';AS={it:shuf(its),i:0,sc:0,sk:sk}
+  if(m&&its.length){h+='<div id="rpAct"></div>';AS={it:shuf(its),i:0,sc:0,sk:sk,src:its.slice(),pt:0}
   }else if(/(Kanji|Hiragana|Katakana) Words/.test(n)&&d&&kwEnts(d).length>=2){h+='<div id="kwBox"></div>';kwOn=true
   }else if(/(Kanji|Hiragana|Katakana) Words/.test(n)&&d){
     h+='<p class="sub">Tap a word to hear it.</p>'+d.split("　").map(function(w){return '<div class="rmrow" data-say="'+esc(w.replace(/[～（）]/g,""))+'" style="cursor:pointer"><span class="k" style="font-size:22px;min-width:0">'+esc(w)+'</span><span class="n" style="margin-left:auto">▶</span></div>'}).join("");
-  }else if(/^Tips/.test(n)&&d){
-    h+='<p class="sub">Good to know about life in Japan.</p>'+d.split("\n").map(function(x){return '<div class="atc"><span style="color:var(--ink);font-size:15px;line-height:1.5">'+esc(x)+'</span></div>'}).join("");
+  }else if(/^Tips/.test(n)){tipOn=true;
+    h+=(d?'<p class="sub">Good to know about life in Japan. Read the tips, then take the lesson quiz.</p>'+d.split("\n").map(function(x){return '<div class="atc"><span style="color:var(--ink);font-size:15px;line-height:1.5">'+esc(x)+'</span></div>'}).join(""):"")+'<div id="lqBox" style="margin-top:14px"></div>';
   }else if(/^Grammar/.test(n)&&d&&grEnts(l,d).length){h+='<div id="grBox"></div>';grOn=true
   }else if(/^Grammar/.test(n)&&d){
     h+='<p class="sub">Patterns in this lesson. Say your own sentence with each one.</p>'+d.split("\n").map(function(x){return '<div class="atc"><b>'+esc(x)+'</b></div>'}).join("");
   }else h+='<div class="verdict"><b>Nothing to practice here yet</b><span>Use the book for this part, then mark it as done.</span></div>';
-  var isDone=(ST[o.k]|0)>>j&1,lockD=!!(m&&its.length&&!isDone)||((kwOn||grOn)&&!isDone);
+  var isDone=(ST[o.k]|0)>>j&1,lockD=!!(m&&its.length&&!isDone)||((kwOn||grOn||tipOn)&&!isDone);
   if(!lockD)h+='<div class="row" style="margin-top:20px"><button class="'+(isDone?"ok":"pri")+'" id="rpDone">'+(isDone?"Done ✓ · tap to untick":"Mark as done")+'</button></div>';
   bd.innerHTML=h;window.scrollTo(0,0);
   q=function(i){return bd.querySelector("#"+i)};
   if(kwOn)kwRun(q("kwBox"),kwEnts(d),o,j);
   if(grOn)grRun(q("grBox"),grEnts(l,d),o,j,l);
+  if(tipOn)lqRun(q("lqBox"),l,o,j);
   if(q("rpDone"))q("rpDone").onclick=function(){ST[o.k]=(ST[o.k]|0)^(1<<j);save();back()};
   bd.querySelectorAll("[data-say]").forEach(function(r){r.onclick=function(){say(r.dataset.say)}});
-  if(m&&its.length)paintAct();
+  if(m&&its.length)actIntro();
 }
 var sh=document.createElement("div"),rsc=document.createElement("div");
 sh.id="roadSh";rsc.id="roadSc";document.body.appendChild(rsc);document.body.appendChild(sh);
