@@ -551,9 +551,17 @@ body:not(.hasnav) .fbar{bottom:env(safe-area-inset-bottom,0px)}
     <button class="mbtn" data-rv="guess"><span class="big">し</span><span>Type the answer<small>Type the romaji of what you see</small></span></button>
     <button class="mbtn" data-rv="word"><span class="big">か</span><span>Write it<small>See the romaji, draw the character or word</small></span></button>
   </div>
+  <div class="menu" style="margin-top:10px"><button class="mbtn" id="roadMis"><span class="big">📝</span><span>Roadmap mistakes<small id="roadMisSub">Sentences, words and grammar you missed in the Roadmap</small></span></button></div>
   <div class="ch">Your missed list</div>
   <div id="rmList"></div>
   <div class="row"><button id="rmClear">Clear list</button></div>
+</section>
+
+<section class="screen hide" id="sRMq">
+  <button class="back" data-back>← Back</button>
+  <h1>Roadmap mistakes</h1>
+  <p class="sub">Wrong answers from the Roadmap quizzes and activities, by lesson. Retake them to earn points. A right answer takes it off the list.</p>
+  <div id="rmqBox"></div>
 </section>
 
 <section class="screen hide" id="sChart">
@@ -750,9 +758,9 @@ body:not(.hasnav) .fbar{bottom:env(safe-area-inset-bottom,0px)}
 </div></div>
 <section class="screen hide" id="sRoad">
   <button class="back" data-back>← Back</button>
-  <div style="display:flex;align-items:center;gap:10px;margin:0 0 4px"><h1 style="margin:0">Roadmap</h1><select id="roadLang" aria-label="Title language" style="flex:0 0 auto;width:auto;margin:0 0 0 auto;padding:6px 8px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="jp">日本語</option><option value="en">English</option><option value="both">Both</option></select></div>
+  <div style="display:flex;align-items:center;gap:10px;margin:0 0 4px"><h1 style="margin:0">Roadmap</h1><select id="roadLang" aria-label="Title language" style="flex:0 0 auto;width:auto;margin:0;padding:6px 8px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="jp">日本語</option><option value="en">English</option><option value="both">Both</option></select></div>
   <div class="ctabs"><button class="on">Starter</button><button disabled>Elementary 1</button><button disabled>Elementary 2</button></div>
-  <div class="ptall"><div class="pth"><span>Irodori Starter (A1)</span><b id="roadPct">0%</b></div><div class="pb"><div class="pbf" id="roadBar"></div></div><div class="sub" id="roadSum" style="font-size:12px;margin:6px 0 0"></div></div>
+  <div class="ptall"><div class="pth"><span>Irodori Starter (A1) <button id="roadStk" aria-label="Streak" style="margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px;cursor:pointer">🔥 0 · 🛡 5</button></span><b id="roadPct">0%</b></div><div class="pb"><div class="pbf" id="roadBar"></div></div><div class="sub" id="roadSum" style="font-size:12px;margin:6px 0 0"></div></div>
   <div id="roadBox"></div>
 </section>
 <section class="screen hide" id="sRP">
@@ -955,7 +963,7 @@ var sample=null,busy=false,scored=false,lastOK=false;
 var stack=[],scr="sHome",chT=0,chAns=false;
 function $(i){return document.getElementById(i)}
 var cv=$("cv"),ctx=cv.getContext("2d"),ghost=$("ghost"),trace=$("trace"),pad=$("pad");
-var SCREENS=["sHome","sSel","sMode","sCount","sResult","sDrill","sChart","sWT","sWS","sWR","sWL","sScr","sNew","sRM"];
+var SCREENS=["sHome","sSel","sMode","sCount","sResult","sDrill","sChart","sWT","sWS","sWR","sWL","sScr","sNew","sRM","sRMq"];
 function show(id){SCREENS.forEach(function(s){$(s).classList.toggle("hide",s!==id)});scr=id}
 function go(id){stack.push(scr);show(id)}
 function clearSelections(){
@@ -2588,7 +2596,7 @@ $("wrFinish").onclick=function(){
 };
 
 /* ---------- What's new ---------- */
-var BUILD="2.40.0",APPV_J="3.5.0",APPV_A="2.15.0",PATCH_J=[{ "v": "3.5", "d": "21 Dec 2026", "t": "Roadmap: Irodori Starter lessons, explanations, quizzes and points", "n": [], "g": [ [ "Roadmap", [ "New Roadmap tab with the 18 lessons of Irodori Starter in 35 stages. Each stage has a few parts, and every lesson ends with a quiz.", "Stages open in order. Inside a stage, part 2 opens only after part 1 is done.", "Settings → Roadmap progress asks Restart the Roadmap? before it clears anything.", "Lesson titles in Japanese with furigana, in English or both, as a pop-up or a banner." ] ], [ "Explanations first", [ "Every activity starts with an explanation: what you do, how the points work, and the sentences to learn first. Tap a sentence to hear it.", "Words and Grammar Notes show an introduction before their quiz. Tips come before the lesson quiz." ] ], [ "Activities", [ "Listening: hear the sentence and say it back with the mic. If the mic can't hear you after your number of tries, a box opens to type it (kanji, hiragana, katakana or romaji).", "Read: read the sentence aloud. Listen: choose what you heard. Write: type what you heard.", "Romaji sits above every kana, and above the furigana of kanji, under one Show button.", "Settings → Reading aloud: Audio acceptance % and Tries before Skip." ] ], [ "Words", [ "Hiragana Words (Lesson 1), Katakana Words (Lesson 2) and Kanji Words (Lessons 3 to 18): an introduction list, then a 4-choice quiz on the meaning, the reading or the Japanese word." ] ], [ "Grammar Notes", [ "All 71 patterns have a plain explanation, two examples with romaji and a practice quiz.", "The letters are spelled out on each card: N = noun, V = verb (with the ます, ない, て, たい and る forms), ナA / イA = adjectives, S = a whole sentence, and 【 】 = a word of that type." ] ], [ "Lesson quiz", [ "The Tips part at the end of every lesson (1 to 18) now has a quiz: sentences, words, grammar and one listening question. Finish it to tick the part." ] ], [ "Points", [ "Every character you get right adds +1 to its score in Progress, for kana and kanji in the Roadmap's sentences, words and grammar.", "Speaking (Listening and Read): only the characters you really said count, which are the green boxes.", "Typing: +1 for each character of the sentence you typed correctly. Choices: +1 for each character of the right answer.","A wrong answer takes -1 from each character you got wrong. Typing tabemaso instead of tabemasu costs す only. A wrong choice takes -1 from the characters you missed.","Grammar Notes cards also spell the pattern out in full, like N (noun) and V-ます (verb, polite form).", "⭐ shows the points of the round, and the Progress history lists them as Roadmap." ] ] ] },{"v": "3.0", "d": "20 Dec 2026", "m": 1, "t": "Progress, Dictionary, JFT A1 / A2 vocabulary, stroke follow and backup", "n": [], "g": [
+var BUILD="2.40.0",APPV_J="3.5.0",APPV_A="2.15.0",PATCH_J=[{ "v": "3.5", "d": "21 Dec 2026", "t": "Roadmap: Irodori Starter lessons, explanations, quizzes and points", "n": [], "g": [ [ "Roadmap", [ "New Roadmap tab with the 18 lessons of Irodori Starter in 35 stages. Each stage has a few parts, and every lesson ends with a quiz.", "Stages open in order. Inside a stage, part 2 opens only after part 1 is done.", "Settings → Roadmap progress asks Restart the Roadmap? before it clears anything.", "Lesson titles in Japanese with furigana, in English or both, as a pop-up or a banner." ] ], [ "Explanations first", [ "Every activity starts with an explanation: what you do, how the points work, and the sentences to learn first. Tap a sentence to hear it.", "Words and Grammar Notes show an introduction before their quiz. Tips come before the lesson quiz." ] ], [ "Activities", [ "Listening: hear the sentence and say it back with the mic. If the mic can't hear you after your number of tries, a box opens to type it (kanji, hiragana, katakana or romaji).", "Read: read the sentence aloud. Listen: choose what you heard. Write: type what you heard.", "Romaji sits above every kana, and above the furigana of kanji, under one Show button.", "Settings → Reading aloud: Audio acceptance % and Tries before Skip." ] ], [ "Words", [ "Hiragana Words (Lesson 1), Katakana Words (Lesson 2) and Kanji Words (Lessons 3 to 18): an introduction list, then a 4-choice quiz on the meaning, the reading or the Japanese word." ] ], [ "Grammar Notes", [ "All 71 patterns have a plain explanation, two examples with romaji and a practice quiz.", "The letters are spelled out on each card: N = noun, V = verb (with the ます, ない, て, たい and る forms), ナA / イA = adjectives, S = a whole sentence, and 【 】 = a word of that type." ] ], [ "Lesson quiz", [ "The Tips part at the end of every lesson (1 to 18) now has a quiz: sentences, words, grammar and one listening question. Finish it to tick the part." ] ], [ "Streak", [ "🔥 on the Irodori Starter card: a day counts when you finish at least one Roadmap part. Miss a day and the streak starts again from 0.", "🛡 5 protections a month. A protection keeps your streak when you miss a day (it stays, it does not grow). Tap the 🔥 to turn Auto-protect on or off: on uses a protection by itself, off ends the streak." ] ], [ "Mistakes", [ "After the lesson quiz you see a results screen with your mistakes and a Retake my mistakes button.", "Roadmap mistakes, in Review Missed, lists wrong answers by lesson. Retake them for points, and a right answer takes it off the list.", "Roadmap mistakes is a regular screen like the others, with a Back button and the bottom bar. Its button sits in Review Missed, and the Review Missed button on Home also counts your Roadmap mistakes.", "Words you miss in the Roadmap also go into Review Missed.", "The lesson quiz has 2 True / False questions about the lesson tips." ] ], [ "Roadmap screen", [ "The Irodori Starter card with the percentage stays at the top while you scroll, and the lesson title stays under it.", "Typing boxes have auto-fill and spell-check off, and pasting is blocked, so you type the answer yourself." ] ], [ "Points", [ "Every character you get right adds +1 to its score in Progress, for kana and kanji in the Roadmap's sentences, words and grammar.", "Speaking (Listening and Read): only the characters you really said count, which are the green boxes. +2 each on your first try at a sentence and +1 each on later tries, so you can repeat to perfect it.", "Typing: +1 for each character of the sentence you typed correctly. Choices: +1 for each character of the right answer.","Restarting the Roadmap asks you to tick Keep my points or Take back the points the Roadmap gave me.","A wrong answer takes -1 from each character you got wrong. Typing tabemaso instead of tabemasu costs す only. A wrong choice takes -1 from the characters you missed.","Grammar Notes practice also asks for the counterpart of each verb form, like ました → ませんでした, ます → ません, and ます → たいです.","Grammar Notes cards also spell the pattern out in full, like N (noun) and V-ます (verb, polite form).", "⭐ shows the points of the round, and the Progress history lists them as Roadmap." ] ] ] },{"v": "3.0", "d": "20 Dec 2026", "m": 1, "t": "Progress, Dictionary, JFT A1 / A2 vocabulary, stroke follow and backup", "n": [], "g": [
 ["Progress", ["Points per character: +1 for a correct answer, +2 in the Written Test, -1 for a wrong one.", "Colored progress bars on every character.", "History for each character, and learning counts (times written, correct, wrong)."]],
 ["Navigation", ["New bottom bar: Home, Chart, Dictionary, Progress, Review, More. Back button at the top left of Progress and More.", "What's new sits at the top right of Home, next to the Japanese Dojo title.", "The Home progress carousel rotates by itself (swipe to take over). Its first card is named Overall characters progress, followed by Hiragana, Katakana, Kanji and Verb forms."]],
 ["Writing", ["In Writing Alphabets, Writing Words and Guess the Word the Items choice (10, 20, All, Custom) floats above Start, so one tap starts the round. Pick at least 10 characters or words (5 when you only pick kanji); Custom has the same minimum.", "Flash & Choose has Characters, Words and Verbs as three separate choices, with Items floating above Start for each, and in Guess the Character too.", "Quiz type sits at the top of Which words? in Guess the Word (Japanese → Romaji, Japanese → English, Romaji → English), Writing Words (Japanese → Kana, Romaji → Kana, English → Kana) and Flash & Choose (Japanese → English, English → Japanese). Japanese comes first and is the default. There is no separate Quiz type page, and no direction switch inside a Flash & Choose game.", "Guess the Character and Flash & Choose (characters): Which script? and its choices are one page, with Hiragana selected by default. Tap Katakana or Kanji to switch. Multiple select is gone there, and Flash & Choose shows its Quiz type under the script.", "Items, Select all, Clear and Continue float at the bottom of every selection screen, and the page leaves room so the bar never covers the last choice.", "Start learning kana (Learn on Home): pick Hiragana, Katakana or Kanji, tick what to learn, then write each character right 3 times. Every stroke must be correct before you can go on, and each right write gives +1 point. Tapping Start learning kana opens the chart straight away, with Hiragana, Katakana and Kanji tabs and no choosing screen. It is shown row by row (a i u e o, ka ki ku ke ko…) in gray. Press Start, or Continue once you have begun, or tap a letter to start from it. Writing uses one pad: the strokes are shown on the 1st write only, then you write them. After the 3rd right write, press Next. A finished letter gets a green edge in the chart. Finished characters are marked Learned ✓ in the choices and on the Progress card, and you can choose to include them again.", "Choose what to practice by row and by column.", "A wrong answer takes a point off in every drill. From 0% the first 20 mistakes still show 0%; the 21st shows −1%, and the score stops at −20%.", "Going Back clears your ticks so every selection screen starts empty. Pressing Back during a game (after you confirm) resets every selection and setting to its default and takes you Home.", "Kanji picking: pick at least 5, from all JFT A1 and A2 kanji.", "One checkbox hides the stroke order and the memory tip.", "Stroke follow: trace hiragana, katakana and kanji one stroke at a time, with a hint after 3 misses."]],
@@ -2640,7 +2648,7 @@ function missApply(x,ok){
   missSave();missHome();
 }
 function missUndo(){if(!lastMiss)return;if(lastMiss.prev)MISS[lastMiss.key]=lastMiss.prev;else delete MISS[lastMiss.key];lastMiss=null}
-function missHome(){var n=Object.keys(MISS).length;$("rmSub").textContent=n?n+" item"+(n>1?"s":"")+" to review":"Characters and words you miss come back here"}
+function missHome(){var n=Object.keys(MISS).length,r=window.__rmq||0;$("rmSub").textContent=(n||r)?(n?n+" item"+(n>1?"s":""):"")+(n&&r?" + ":"")+(r?r+" Roadmap mistake"+(r>1?"s":""):"")+" to review":"Characters and words you miss come back here"}
 function rvQueue(n){
   var list=Object.keys(MISS).map(function(k){var o=MISS[k];return{k:o.k,r:o.r,e:o.e,sc:o.sc,m:o.m}}),out=[];
   n=Math.min(n,list.length);
@@ -2687,8 +2695,7 @@ $("rmClear").onclick=function(){
   var b=this;
   if(!rmArm){rmArm=1;b.textContent="Tap again to clear the list";setTimeout(function(){if(rmArm){rmArm=0;b.textContent="Clear list"}},3000);return}
   MISS={};lastMiss=null;missSave();missHome();rmRender();
-};
-missHome();
+};window.missHome=missHome;missHome();
 
 /* ===== VERB GAMES ===== */
 (function(){
@@ -3279,7 +3286,7 @@ var HIDE={sLearn:1,sDrill:1,sWS:1,sVP:1,sFL:1,sAP:1},pgIdx=0,pgBuilt=false;
 function nvEl(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function tabFor(id){
   if(id==="sChart")return dictMode?"dictionary":"chart";
-  return{sProg:"progress",sRM:"more",sRoad:"roadmap",sRP:"roadmap",sMore:"more",sSet:"more",sBk:"more",sAuto:"more",sAL:"more"}[id]||"home";
+  return{sProg:"progress",sRM:"more",sRMq:"more",sRoad:"roadmap",sRP:"roadmap",sMore:"more",sSet:"more",sBk:"more",sAuto:"more",sAL:"more"}[id]||"home";
 }
 function navSync(id){
   var h=!!HIDE[id],t=tabFor(id);
@@ -3389,7 +3396,45 @@ navSync(scr);
 <script>
 (function(){
 var LS="dojoRoadmap",ST={};try{ST=JSON.parse(localStorage.getItem(LS))||{}}catch(e){ST={}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}}
+var lastCnt=0;function pcount(){var t=0;Object.keys(ST).forEach(function(k){var v=ST[k]|0;while(v){t+=v&1;v>>>=1}});return t}
+lastCnt=pcount();
+function save(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}var c=pcount();if(c>lastCnt)stkDone();lastCnt=c}
+/* streak: a day counts when you finish at least one part. 5 protections a month; auto-protect uses one when you miss a day */
+var SK2="dojoRoadStk",SKS={n:0,best:0,last:"",auto:true,prot:{}};
+try{var _s=JSON.parse(localStorage.getItem(SK2));if(_s&&typeof _s==="object")SKS=Object.assign(SKS,_s);if(!SKS.prot||typeof SKS.prot!=="object")SKS.prot={}}catch(e){}
+function stkSave(){try{localStorage.setItem(SK2,JSON.stringify(SKS))}catch(e){}}
+function p2(n){return(n<10?"0":"")+n}
+function ymd(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function dnum(s){var a=s.split("-");return Math.round(Date.UTC(+a[0],+a[1]-1,+a[2])/864e5)}
+function dstr(n){var d=new Date(n*864e5);return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())}
+function stkEval(){
+  if(!SKS.last||!SKS.n)return;
+  var t=dnum(ymd(new Date())),l=dnum(SKS.last),d,ch=false;
+  for(d=l+1;d<t;d++){var mo=dstr(d).slice(0,7),u=SKS.prot[mo]|0;
+    if(SKS.auto&&u<5){SKS.prot[mo]=u+1;SKS.last=dstr(d);ch=true}else{SKS.n=0;SKS.last="";ch=true;break}}
+  if(ch)stkSave()}
+function stkDone(){stkEval();var td=ymd(new Date());if(SKS.last===td)return;
+  var y=dstr(dnum(td)-1);SKS.n=(SKS.last===y&&SKS.n>0)?SKS.n+1:1;SKS.last=td;if(SKS.n>SKS.best)SKS.best=SKS.n;stkSave();stkPaint()}
+function stkLeft(){var mo=ymd(new Date()).slice(0,7);return Math.max(0,5-(SKS.prot[mo]|0))}
+function stkPaint(){var b=document.getElementById("roadStk");if(!b)return;stkEval();b.textContent="🔥 "+SKS.n+" · 🛡 "+stkLeft()}
+function stkDialog(){
+  stkEval();
+  var ov=document.createElement("div");ov.className="stkov";var c=document.createElement("div");c.className="stkcard";
+  function close(){if(ov.parentNode)ov.parentNode.removeChild(ov)}
+  function paint(){
+    c.innerHTML='<b>🔥 Roadmap streak</b><div style="margin:8px 0;font-size:14px;line-height:1.5">Current streak: <b style="display:inline">'+SKS.n+' day'+(SKS.n===1?'':'s')+'</b> · Best: '+SKS.best+'<br>A day counts when you finish at least one part of the Roadmap. If you miss a day, the streak starts again from 0.<br><br>🛡 Protections left this month: <b style="display:inline">'+stkLeft()+' of 5</b>. A protection keeps your streak when you miss a day. The streak stays the same, it does not grow.</div><div class="row"><button id="rsA" class="'+(SKS.auto?'pri':'')+'">Auto-protect: '+(SKS.auto?'On':'Off')+'</button></div><div style="font-size:12px;color:var(--mute);margin:6px 0 10px">'+(SKS.auto?'On: a missed day uses a protection by itself while you still have some.':'Off: a missed day ends the streak.')+'</div><div class="row"><button id="rsX">Close</button></div>';
+    c.querySelector("#rsA").onclick=function(){SKS.auto=!SKS.auto;stkSave();paint()};
+    c.querySelector("#rsX").onclick=close}
+  paint();ov.appendChild(c);document.body.appendChild(ov);ov.onclick=function(e){if(e.target===ov)close()}}
+/* Roadmap mistakes: saved per lesson, shown in My mistakes, retaken for points */
+var RMS={};try{RMS=JSON.parse(localStorage.getItem("dojoRoadMiss"))||{}}catch(e){RMS={}}
+function mqBadge(){var b=document.getElementById("roadMisSub");if(b)b.textContent=mqCount()?mqCount()+" to review, retake them for points":"Nothing saved right now";window.__rmq=mqCount();try{if(window.missHome)window.missHome()}catch(e){}}
+function mqSave(){try{localStorage.setItem("dojoRoadMiss",JSON.stringify(RMS))}catch(e){}mqBadge()}
+function mqKey(c){return c.t==="txt"?"txt|"+c.ans:c.ask+"|"+c.ans+"|"+c.big}
+function mqHas(l,c){var k=mqKey(c);return(RMS[l]||[]).some(function(x){return mqKey(x)===k})}
+function mqAdd(l,c){if(mqHas(l,c))return;var a=RMS[l]||(RMS[l]=[]),o={};["t","ask","big","ans","wr","fb","say","pt","au"].forEach(function(f){if(c[f]!==undefined)o[f]=c[f]});a.push(o);if(a.length>80)a.shift();mqSave()}
+function mqDel(l,c){var a=RMS[l];if(!a)return;var k=mqKey(c),f=a.filter(function(x){return mqKey(x)!==k});if(f.length===a.length)return;if(f.length)RMS[l]=f;else delete RMS[l];mqSave()}
+function mqCount(){var n=0;Object.keys(RMS).forEach(function(l){n+=RMS[l].length});return n}
 var SK={S:"Listening",L:"Listen",R:"Read",W:"Write"},KW="Kanji Words";
 /* Japanese lesson and topic titles, from the Irodori Starter contents list (入門 内容一覧) */
 var TJ={1:"おはようございます",2:"すみません、よくわかりません",3:"よろしくお願いします",4:"東京に住んでいます",5:"うどんが好きです",6:"チーズバーガーください",7:"部屋が４つあります",8:"山田さんはどこにいますか？",9:"12時から1時まで昼休みです",10:"ホチキス貸してください",11:"どんなマンガが好きですか？",12:"いっしょに飲みに行きませんか？",13:"このバスは空港に行きますか？",14:"大きな建物ですね",15:"電池がほしいんですが…",16:"これ、いくらですか？",17:"映画を見に行きました",18:"温泉に入りたいです"};
@@ -3489,7 +3534,7 @@ function render(){
   var pc=tot?Math.round(dn*100/tot):0;
   document.getElementById("roadPct").textContent=pc+"%";
   document.getElementById("roadBar").style.width=pc+"%";
-  document.getElementById("roadSum").textContent=dn+" of "+tot+" parts done · "+INFO.length+" stages";
+  document.getElementById("roadSum").textContent=dn+" of "+tot+" parts done · "+INFO.length+" stages";stkPaint();mqBadge();
 }
 
 /* lesson title mode: pop (default) or banner */
@@ -3512,7 +3557,7 @@ setTM(TM,0);
     for(i=0;i<bs.length;i++){if(bs[i].getBoundingClientRect().top<=90)c=bs[i];else break}
     if(!c){pop.classList.remove("on");return}
     if(c!==last||pop.dataset.l!==LM){pop.innerHTML=c.innerHTML;last=c;pop.dataset.l=LM}
-    pop.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){pop.classList.remove("on")},1400);
+    pop.classList.add("on");
   }
   window.addEventListener("scroll",upd,{passive:true});
   new MutationObserver(function(){last=null}).observe(box,{childList:true});
@@ -3775,7 +3820,8 @@ function paintAct(){
   }
   h+='<div class="row"><button id="aNx" class="pri hide">'+(A.i===n-1?"Done ✓":"Next →")+'</button>'+(lw?'':'<button id="aSk" class="hide">Skip this one</button>')+'</div>';
   bd.innerHTML=h;q=function(i){return bd.querySelector("#"+i)};nx=function(){q("aNx").classList.remove("hide");if(q("aSk"))q("aSk").classList.add("hide")};
-  var paid={},upd=function(){var e=q("aPt");if(e)e.textContent="⭐ "+sg(A.pt)},awd=function(txt){var c=rpAward(txt,"Roadmap "+sk);if(c){A.pt+=c;upd()}return c},pen=function(exp,typed){var c=rpPen(ptUnits(rpWrongText(exp,typed)),"Roadmap "+sk);if(c){A.pt-=c;upd()}return c};
+  ["aTy","aIn"].forEach(function(id){var e=q(id);if(!e)return;e.setAttribute("autocomplete","off");e.setAttribute("autocorrect","off");e.setAttribute("autocapitalize","off");e.setAttribute("spellcheck","false");e.setAttribute("data-lpignore","true");e.addEventListener("paste",function(ev){ev.preventDefault()});e.addEventListener("drop",function(ev){ev.preventDefault()})});
+  var L0=pS.o.l[0],mtry=0,paid={},upd=function(){var e=q("aPt");if(e)e.textContent="⭐ "+sg(A.pt)},awd=function(txt,d){var c=rpAward(txt,"Roadmap "+sk,d);if(c){A.pt+=c;upd()}return c},pen=function(exp,typed){var c=rpPen(ptUnits(rpWrongText(exp,typed)),"Roadmap "+sk);if(c){A.pt-=c;upd()}return c};
   q("aPl").onclick=function(){if(q("aJ")&&tk)sayFollow(sp,q("aJ"),tk.toks);else say(sp)};
   if(q("aBulb")){q("aBulb").onclick=function(e){e.stopPropagation();q("aTip").classList.toggle("hide")};
     var cl=function(){var t=document.getElementById("aTip");if(t)t.classList.add("hide");else document.removeEventListener("click",cl)};document.addEventListener("click",cl)}
@@ -3787,24 +3833,24 @@ function paintAct(){
     if(q("aRv"))q("aRv").textContent=(v?"Hide ":"Show ")+(sk==="Listening"?"text, romaji":"romaji")+" & English"}
   /* Read: the button shows the romaji above the sentence and the English; passing the mic also shows the furigana and the 🔊 */
   function rvl(){setShown(true);if(sk==="Read"){if(q("aJ"))q("aJ").classList.remove("fgh");if(q("aPl"))q("aPl").classList.remove("hide")}}
-  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY)){if(q("aSk"))q("aSk").classList.remove("hide");if(q("aTw")){q("aTw").classList.remove("hide");if(hard)q("aTs").textContent="The mic isn't working here. Type what you heard."}}},function(rs){var s="",last=-9;rs.forEach(function(v,i){if(v&&!paid[i]){paid[i]=1;s+=(i===last+1?"":" ")+(tk.toks[i].o||"");last=i}});if(s)awd(s)});
+  if(q("aMic"))micSetup(q("aMic"),q("aMicSt"),q("aJ"),tk.toks,function(){nx();rvl()},function(hard){tries++;if(q("aNx").classList.contains("hide")&&(hard||tries>=AUDTRY)){if(q("aSk"))q("aSk").classList.remove("hide");if(q("aTw")){q("aTw").classList.remove("hide");if(hard)q("aTs").textContent="The mic isn't working here. Type what you heard."}}},function(rs){var s="",last=-9;rs.forEach(function(v,i){if(v&&!paid[i]){paid[i]=1;s+=(i===last+1?"":" ")+(tk.toks[i].o||"");last=i}});if(s)awd(s,mtry<=1?2:1)});if(q("aMic")){var mo=q("aMic").onclick;q("aMic").onclick=function(){if(!/Stop/.test(this.textContent))mtry++;return mo.apply(this,arguments)}}
   if(q("aSk"))q("aSk").onclick=function(){q("aNx").onclick()};
   if(q("aTc")){var tyOk=function(){var u=hkN(nrm(q("aTy").value)).toLowerCase();if(!u)return;
       var rm=function(x){return toRomaji(x).replace(/[\s,.?!']/g,"")},ok=u===hkN(nrm(t.j)).toLowerCase()||(t.r&&u===hkN(nrm(t.r)).toLowerCase())||u===rm(t.r||t.j).toLowerCase();
-      if(ok){var s2="";tk.toks.forEach(function(x,i){if(!paid[i]){paid[i]=1;s2+=x.o||""}});var c2=awd(s2);chime(true);q("aTs").textContent="✓ Correct"+(c2?" · ⭐ +"+c2:"");nx();rvl();if(window._micReset)window._micReset()}
-      else{tries++;var pn=pen(t.r&&!/[\u3400-\u9fff]/.test(q("aTy").value)?t.r:t.j,q("aTy").value);q("aTs").textContent="✗ Not quite."+(pn?" ⭐ −"+pn+".":"")+" Listen again and try once more.";if(q("aSk")&&q("aNx").classList.contains("hide")&&tries>=AUDTRY)q("aSk").classList.remove("hide")}};
+      if(ok){mqDel(L0,{t:"txt",ans:t.j});var s2="";tk.toks.forEach(function(x,i){if(!paid[i]){paid[i]=1;s2+=x.o||""}});var c2=awd(s2);chime(true);q("aTs").textContent="✓ Correct"+(c2?" · ⭐ +"+c2:"");nx();rvl();if(window._micReset)window._micReset()}
+      else{mqAdd(L0,{t:"txt",ask:"Listening: type what you heard",big:"🔊 audio",ans:t.j,fb:t.j+(t.r?" ("+t.r+")":"")+"\n"+(t.e||"")});tries++;var pn=pen(t.r&&!/[\u3400-\u9fff]/.test(q("aTy").value)?t.r:t.j,q("aTy").value);q("aTs").textContent="✗ Not quite."+(pn?" ⭐ −"+pn+".":"")+" Listen again and try once more.";if(q("aSk")&&q("aNx").classList.contains("hide")&&tries>=AUDTRY)q("aSk").classList.remove("hide")}};
     q("aTc").onclick=tyOk;q("aTy").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();tyOk()}}}
   q("aNx").onclick=function(){if(A.i===n-1){var o2=pS.o;ST[o2.k]=(ST[o2.k]|0)|(1<<pS.j);save();back();return}A.i++;paintAct()};
   function res(ok,pc){var v=q("aV");v.classList.remove("hide");v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(t.r?t.j+" ("+t.r+")":t.j)+(t.e?"<br>"+esc(t.e):"")+'</span>';nx()}
-  if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});var pc=0;if(ok){A.sc++;pc=awd(t.j)}else{b.classList.add("bad");var pm=rpMinus(t.j,b.dataset.v,"Roadmap "+sk);if(pm){A.pt-=pm;upd();pc=-pm}}res(ok,pc)}});
-  if(sk==="Write")q("aCk").onclick=function(){var u=nrm(q("aIn").value),ok=u===nrm(t.j)||(t.r&&u===nrm(t.r));var pc=0,tv=q("aIn").value;if(ok&&!dn){A.sc++;pc=awd(ptUnits(tv).length?tv:(t.r||t.j))}else if(!ok&&!dn){var pn=pen(t.r&&!/[\u3400-\u9fff]/.test(tv)?t.r:t.j,tv);if(pn)pc=-pn}dn=1;res(ok,pc)};
+  if(sk==="Listen")bd.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){var ok=b.dataset.v===t.j;var co={t:"l",au:1,big:'<b style="font-size:20px">🔊 Listen</b>',ask:"Listen and choose what you heard.",ans:t.j,wr:[].map.call(bd.querySelectorAll(".choices button"),function(z){return z.dataset.v}).filter(function(v){return v!==t.j}),fb:t.j+(t.r?" ("+t.r+")":"")+"\n"+(t.e||""),say:t.r||t.j,pt:t.j};if(ok)mqDel(L0,co);else mqAdd(L0,co);bd.querySelectorAll(".choices button").forEach(function(c){c.disabled=true;if(c.dataset.v===t.j)c.classList.add("good")});var pc=0;if(ok){A.sc++;pc=awd(t.j)}else{b.classList.add("bad");var pm=rpMinus(t.j,b.dataset.v,"Roadmap "+sk);if(pm){A.pt-=pm;upd();pc=-pm}}res(ok,pc)}});
+  if(sk==="Write")q("aCk").onclick=function(){var u=nrm(q("aIn").value),ok=u===nrm(t.j)||(t.r&&u===nrm(t.r));var pc=0,tv=q("aIn").value;if(ok&&!dn){A.sc++;pc=awd(ptUnits(tv).length?tv:(t.r||t.j))}else if(!ok&&!dn){var pn=pen(t.r&&!/[\u3400-\u9fff]/.test(tv)?t.r:t.j,tv);if(pn)pc=-pn}if(ok)mqDel(L0,{t:"txt",ans:t.j});else if(!dn)mqAdd(L0,{t:"txt",ask:"Write what you heard (type it)",big:"🔊 audio",ans:t.j,fb:t.j+(t.r?" ("+t.r+")":"")+"\n"+(t.e||"")});dn=1;res(ok,pc)};
   if(q("aRv"))q("aRv").onclick=function(){setShown(!shown)};
 }
 /* Roadmap points: every character (kana or kanji) you get right adds +1 to its score in Progress */
-function rpAward(txt,act){var k=txt?ptUnits(txt):[];if(!k.length)return 0;ptAward(k,act,1);return k.length}
+function rpAward(txt,act,d){d=d||1;var k=txt?ptUnits(txt):[];if(!k.length)return 0;ptAward(k,act,d);rpLog(k,d);return k.length*d}
 function sg(n){return n<0?"−"+(-n):"+"+n}
 /* wrong answers: -1 for each character that was wrong */
-function rpPen(keys,act){if(!keys||!keys.length)return 0;ptAward(keys,act,-1);return keys.length}
+function rpPen(keys,act){if(!keys||!keys.length)return 0;ptAward(keys,act,-1);rpLog(keys,-1);return keys.length}
 function rpMinus(correct,picked,act){var c=ptUnits(correct),pk=ptUnits(picked),o=c.filter(function(k){return pk.indexOf(k)<0});return rpPen(o,act)}
 function lcsFlags(a,b){var m=a.length,n=b.length,d=[],i,j,f=[];for(i=0;i<=m;i++)d.push(new Array(n+1).fill(0));
   for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
@@ -3828,8 +3874,8 @@ function rpWrongText(exp,typed){
 function escA(t){return esc(t).replace(/"/g,"&quot;")}
 /* every activity starts with an explanation and the sentences to learn first */
 var ACTX={
-Listening:{t:"Listening: hear it, then say it",w:"You train your ears and your mouth together.",s:["Tap 🔊 and listen. The Japanese stays covered by grey boxes.","Tap 🎤 and say what you heard. Each box turns green when you say that part.","If the mic can't hear you after your number of tries (Settings), a box opens so you can type it. Kanji, hiragana or romaji all work.","Show text, romaji & English is a hint if you get stuck."],p:"Speaking: +1 for each character you really said (only the green boxes count). Typing: +1 for each character of the sentence."},
-Read:{t:"Read: read it aloud",w:"You read the sentence yourself. There is no audio first.",s:["Read the sentence on the screen. The small hiragana (furigana) over the kanji appears after you pass.","Tap 🎤 and read it aloud. Say enough of it (Audio acceptance % in Settings) to unlock Next.","Show romaji & English helps if you can't read a character yet."],p:"+1 for each character you really said (only the green boxes count)."},
+Listening:{t:"Listening: hear it, then say it",w:"You train your ears and your mouth together.",s:["Tap 🔊 and listen. The Japanese stays covered by grey boxes.","Tap 🎤 and say what you heard. Each box turns green when you say that part.","If the mic can't hear you after your number of tries (Settings), a box opens so you can type it. Kanji, hiragana or romaji all work.","Show text, romaji & English is a hint if you get stuck."],p:"Speaking: +2 for each character you really said on your first try at the sentence (only the green boxes count). You can repeat to perfect it, but on the 2nd, 3rd and later tries each character gives +1. Typing: +1 for each character of the sentence."},
+Read:{t:"Read: read it aloud",w:"You read the sentence yourself. There is no audio first.",s:["Read the sentence on the screen. The small hiragana (furigana) over the kanji appears after you pass.","Tap 🎤 and read it aloud. Say enough of it (Audio acceptance % in Settings) to unlock Next.","Show romaji & English helps if you can't read a character yet."],p:"+2 for each character you really said on your first try (only the green boxes count). On the 2nd, 3rd and later tries each character gives +1, so you can repeat to perfect it."},
 Listen:{t:"Listen: hear it, then choose",w:"You hear a sentence and pick the one you heard.",s:["Tap ▶ Play. You can play it as many times as you like.","Choose the right sentence out of 4.","After you answer, you see the sentence, its reading and the English."],p:"A right choice gives +1 for each character of that sentence."},
 Write:{t:"Write: hear it, then type it",w:"You hear a sentence and type what you heard.",s:["Tap ▶ Play and listen. You can play it again.","Type it in hiragana, katakana or kanji, then tap Check.","After you answer, you see the sentence, its reading and the English."],p:"A right answer gives +1 for each character you typed."}};
 function actIntro(){
@@ -3865,7 +3911,7 @@ function kwRun(box,E,o,j){
           ask=t==="e"?"What does this mean?":t==="h"?"How do you read this?":"Which Japanese word is this?";
       box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge kanji">Word</span>'+big+'<small>'+ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="kwV"></div><div class="row"><button class="pri hide" id="kwNx">Next →</button></div>';
       box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
-        var ok=b.dataset.v===ans;
+        var ok=b.dataset.v===ans;var co={t:"w",ask:ask,big:big,ans:ans,wr:ch.filter(function(v){return v!==ans}),fb:x.k+(x.h!==x.k?" · "+x.h:"")+"\n"+x.e,say:kwClean(x.h),pt:x.k+(t==="h"?x.h:"")};if(ok)mqDel(o.l[0],co);else mqAdd(o.l[0],co);if(!c.r)try{missApply({k:x.k,r:toRomaji(kwClean(x.h)),e:x.e,sc:/[\u3400-\u9fff]/.test(x.k)?"kanji":/[\u30a0-\u30ff]/.test(x.k)?"kata":"hira"},ok)}catch(e){}
         box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===ans)z.classList.add("good")});
         var pc=0;if(ok){if(!c.r)sc++;pc=rpAward(x.k+(t==="h"?x.h:""),"Roadmap words");pt+=pc}else{b.classList.add("bad");pc=-rpMinus(x.k+(t==="h"?x.h:""),b.dataset.v,"Roadmap words");pt+=pc;if(!c.r)Q.push({x:x,t:t==="e"?(x.h!==x.k?"h":"j"):"e",r:1})}
         var v=box.querySelector("#kwV");v.classList.remove("hide");
@@ -3917,11 +3963,43 @@ function grLeg(p){
     var d=LGB[c]||(/いつも|よく|たいてい|ときどき/.test(c)?"a frequency word, like いつも (always), よく (often) or ときどき (sometimes)":"a word of this kind. The type is written inside the brackets");add(b,d)});
   return L.length?'<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:13px;line-height:1.45;color:var(--mute)"><div style="color:var(--ink);font-weight:700">What the letters mean</div>'+L.join("")+'</div>':"";
 }
+/* Verb forms in Grammar Notes: the counterpart of each form (ました ↔ ませんでした) */
+var VBF=[["たべます","eat","たべて","たべない"],["のみます","drink","のんで","のまない"],["いきます","go","いって","いかない"],["みます","see","みて","みない"],["かきます","write","かいて","かかない"],["ききます","listen","きいて","きかない"],["よみます","read","よんで","よまない"],["かいます","buy","かって","かわない"],["はなします","speak","はなして","はなさない"],["します","do","して","しない"],["きます","come","きて","こない"],["ねます","sleep","ねて","ねない"]];
+var VBL={ma:"polite positive (V-ます)",ne:"polite negative (V-ません)",pa:"polite past (V-ました)",pn:"polite past negative (V-ませんでした)","in":"invitation (V-ませんか)",le:"let's (V-ましょう)",ta:"want to (V-たいです)",te:"please (V-てください)",na:"plain negative (V-ない)"};
+function vbForms(v){var st=v[0].replace(/ます$/,"");return{ma:v[0],ne:st+"ません",pa:st+"ました",pn:st+"ませんでした","in":st+"ませんか",le:st+"ましょう",ta:st+"たいです",te:v[2]+"ください",na:v[3]}}
+function vbPlan(E){
+  var P=E.map(function(g){return g.p}).join("　"),pl=[];
+  if(/V-ます|V-ません/.test(P)){pl.push(["ma","ne"]);pl.push(["ne","ma"])}
+  if(/V-ました|V-ませんでした/.test(P)){pl.push(["pa","pn"]);pl.push(["pn","pa"])}
+  if(/V-ませんか/.test(P))pl.push(["ma","in"]);
+  if(/V-ましょう/.test(P))pl.push(["ma","le"]);
+  if(/V-たい/.test(P))pl.push(["ma","ta"]);
+  if(/V-て/.test(P))pl.push(["ma","te"]);
+  if(/V-ない/.test(P))pl.push(["ma","na"]);
+  return pl}
+function vbCard(E){
+  var pl=vbPlan(E);if(!pl.length)return"";
+  return '<div class="atc"><b>Verb forms in this part</b><span>Each form has a counterpart. Look at the pairs, then you will be asked for the counterpart in the practice.</span>'+pl.map(function(x){var v=VBF[0],f=vbForms(v),w=VBF[2],g=vbForms(w);
+    return '<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--bg);font-size:14px;color:var(--ink)"><b style="display:inline;font-size:13px">'+esc(VBL[x[0]])+' → '+esc(VBL[x[1]])+'</b><br>'+esc(f[x[0]])+' → '+esc(f[x[1]])+' ('+v[1]+')<br>'+esc(g[x[0]])+' → '+esc(g[x[1]])+' ('+w[1]+')</div>'}).join("")+'</div>'}
+function grVerbQs(E){
+  var out=[];
+  vbPlan(E).forEach(function(x){
+    shuf(VBF.slice()).slice(0,2).forEach(function(v){
+      var f=vbForms(v),ans=f[x[1]],wr=Object.keys(f).filter(function(k){return k!==x[0]&&k!==x[1]&&f[k]!==ans&&f[k]!==f[x[0]]}).map(function(k){return f[k]});
+      out.push({t:"v",ask:"Make the "+VBL[x[1]]+" of this verb.",big:'<b style="font-size:28px">'+esc(f[x[0]])+'</b><small style="color:var(--mute);font-size:13px">'+esc(VBL[x[0]])+' · '+esc(v[1])+'</small>',ans:ans,wr:shuf(wr).slice(0,3),fb:f[x[0]]+' → '+ans+'\n'+VBL[x[1]]+' · '+v[1],say:ans,pt:ans,r:0})})});
+  return shuf(out).slice(0,8)}
+/* Roadmap points record, so a restart can take them back */
+var RPL={};try{RPL=JSON.parse(localStorage.getItem("dojoRoadPts"))||{}}catch(e){RPL={}}
+function rpLog(keys,d){keys.forEach(function(k){var o=RPL[k]||(RPL[k]={p:0,c:0,w:0});o.p+=d;if(d>0)o.c++;else o.w++});try{localStorage.setItem("dojoRoadPts",JSON.stringify(RPL))}catch(e){}}
+function rpTotal(){var t=0;Object.keys(RPL).forEach(function(k){t+=RPL[k].p});return t}
+function rpTake(){Object.keys(RPL).forEach(function(k){var s=PTS[k],o=RPL[k];if(s){s.p=Math.max(PT_MIN,s.p-o.p);s.c=Math.max(0,s.c-o.c);s.w=Math.max(0,s.w-o.w)}
+  var h=PTH[k];if(h){PTH[k]=h.filter(function(e){return String(e.a).indexOf("Roadmap")!==0});if(!PTH[k].length)delete PTH[k]}});
+  RPL={};try{localStorage.removeItem("dojoRoadPts")}catch(e){}ptSave()}
 function grRun(box,E,o,j,l){
   var allS=[],allJ=[];Object.keys(GRX).forEach(function(k){GRX[k].forEach(function(g){allS.push(g[0]);g[2].forEach(function(e){allJ.push(e[0])})})});
   function ro(jp){return /[A-Za-z]/.test(jp)?"":toRomaji(jp)}
   function intro(){
-    box.innerHTML='<div class="atc"><b>How to read a pattern</b><span>The letters are placeholders. Each card below spells out exactly what its letters mean.<br>N = noun (名詞): a person, thing or place, like がくせい (student).<br>V = verb (動詞): an action word, like たべます (eat).<br>ナA / イA = adjective: な-adjective (しずか) or い-adjective (おおきい).<br>S = a whole sentence (文).<br>【 】 = a word of that type, like 【場所】 = a place word.</span></div><p class="sub">Read each one, tap an example to hear it, then start the practice.</p>'+E.map(function(g,gi){return '<div class="atc"><b>'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<span style="color:var(--ink);display:block;font-size:13px;margin-top:2px">= '+esc(grSpell(g.p))+'</span>':'')+'<span style="color:var(--acc);font-weight:600;display:block;margin-top:2px">'+esc(g.s)+'</span><span>'+esc(g.x)+'</span>'+grLeg(g.p)+g.ex.map(function(e,ei){var r=ro(e[0]);return '<div class="grx" data-g="'+gi+'" data-e="'+ei+'" style="cursor:pointer;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--bg)"><div style="color:var(--ink);font-size:16px">🔊 '+esc(e[0])+'</div>'+(r?'<div style="color:var(--mute);font-size:12px">'+esc(r)+'</div>':'')+'<div style="color:var(--mute);font-size:13px">'+esc(e[1])+'</div></div>'}).join("")+'</div>'}).join("")+'<div class="row" style="margin-top:14px"><button class="pri" id="grGo">Start practice →</button></div>';
+    box.innerHTML='<div class="atc"><b>How to read a pattern</b><span>The letters are placeholders. Each card below spells out exactly what its letters mean.<br>N = noun (名詞): a person, thing or place, like がくせい (student).<br>V = verb (動詞): an action word, like たべます (eat).<br>ナA / イA = adjective: な-adjective (しずか) or い-adjective (おおきい).<br>S = a whole sentence (文).<br>【 】 = a word of that type, like 【場所】 = a place word.</span></div><p class="sub">Read each one, tap an example to hear it, then start the practice.</p>'+E.map(function(g,gi){return '<div class="atc"><b>'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<span style="color:var(--ink);display:block;font-size:13px;margin-top:2px">= '+esc(grSpell(g.p))+'</span>':'')+'<span style="color:var(--acc);font-weight:600;display:block;margin-top:2px">'+esc(g.s)+'</span><span>'+esc(g.x)+'</span>'+grLeg(g.p)+g.ex.map(function(e,ei){var r=ro(e[0]);return '<div class="grx" data-g="'+gi+'" data-e="'+ei+'" style="cursor:pointer;margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--bg)"><div style="color:var(--ink);font-size:16px">🔊 '+esc(e[0])+'</div>'+(r?'<div style="color:var(--mute);font-size:12px">'+esc(r)+'</div>':'')+'<div style="color:var(--mute);font-size:13px">'+esc(e[1])+'</div></div>'}).join("")+'</div>'}).join("")+''+vbCard(E)+'<div class="row" style="margin-top:14px"><button class="pri" id="grGo">Start practice →</button></div>';
     box.querySelectorAll(".grx").forEach(function(r){r.onclick=function(){say(E[+r.dataset.g].ex[+r.dataset.e][0].replace(/[…。？]/g," "))}});
     box.querySelector("#grGo").onclick=quiz}
   function uniq(first,extra,ans,n){var seen={},out=[];seen[ans]=1;first.concat(shuf(extra.slice())).forEach(function(v){if(out.length<n&&!seen[v]){seen[v]=1;out.push(v)}});return out}
@@ -3931,12 +4009,12 @@ function grRun(box,E,o,j,l){
       Q.push({t:"m",pt:g.p,ask:"What does this pattern do?",big:'<b style="font-size:22px">'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<small style="color:var(--mute);font-size:13px">'+esc(grSpell(g.p))+'</small>':''),ans:g.s,wr:uniq(E.map(function(y){return y.s}),allS,g.s,3),fb:g.s+' · '+g.x,r:0});
       var e=g.ex[0],jj=[];E.forEach(function(y){y.ex.forEach(function(z){jj.push(z[0])})});
       Q.push({t:"s",pt:e[0],ask:"Which sentence means this?",big:'<b style="font-size:20px">'+esc(e[1])+'</b>',ans:e[0],wr:uniq(jj,allJ,e[0],3),fb:e[0]+(ro(e[0])?'\n'+ro(e[0]):''),say:e[0],r:0})});
-    Q=shuf(Q);var i=0,n=Q.length,sc=0,pt=0;
+    grVerbQs(E).forEach(function(q){Q.push(q)});Q=shuf(Q);var i=0,n=Q.length,sc=0,pt=0;
     function paint(){
       var c=Q[i],ch=shuf([c.ans].concat(c.wr.filter(function(v){return v!==c.ans})));
       box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,n)+' / '+n+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge hira">Grammar</span>'+c.big+'<small>'+c.ask+'</small></div><div class="choices">'+ch.map(function(v){return '<button data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="grV"></div><div class="row"><button class="pri hide" id="grNx">Next →</button></div>';
       box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
-        var ok=b.dataset.v===c.ans;
+        var ok=b.dataset.v===c.ans;if(ok)mqDel(l,c);else mqAdd(l,c);
         box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===c.ans)z.classList.add("good")});
         var pc=0;if(ok){if(!c.r)sc++;pc=rpAward(c.pt,"Roadmap grammar");pt+=pc}else{b.classList.add("bad");pc=-rpMinus(c.pt,b.dataset.v,"Roadmap grammar");pt+=pc;if(!c.r)Q.push({pt:c.pt,t:c.t,ask:c.ask,big:c.big,ans:c.ans,wr:c.wr,fb:c.fb,say:c.say,r:1})}
         var v=box.querySelector("#grV");v.classList.remove("hide");
@@ -3968,32 +4046,95 @@ function lqQs(l){
   var gs=shuf(gr);
   gs.slice(0,2).forEach(function(g){var e=g.ex[0];Q.push({big:'<b style="font-size:20px;line-height:1.4">'+esc(e[1])+'</b>',ask:"Which sentence means this?",ans:e[0],wr:wrong(near,aG,e[0],3),fb:e[0]+"\n"+e[1]+"\n"+g.p+" · "+g.s,say:e[0].replace(/[…。？]/g," "),pt:e[0]})});
   if(gs[2]){var g=gs[2];Q.push({big:'<b style="font-size:22px">'+esc(g.p)+'</b>'+(grSpell(g.p)!==g.p?'<small style="color:var(--mute);font-size:13px">'+esc(grSpell(g.p))+'</small>':''),ask:"What does this pattern do?",ans:g.s,wr:wrong(gr.map(function(y){return y.s}),aS,g.s,3),fb:g.p+" · "+g.s+"\n"+g.x,pt:g.p})}
+  (TFQ[l]||[]).forEach(function(x){Q.push({t:"tf",big:'<b style="font-size:20px;line-height:1.4">'+esc(x[0])+'</b>',ask:"True or False?",ans:x[1]?"True":"False",wr:[x[1]?"False":"True"],fb:(x[1]?"True. ":"False. ")+x[2],pt:""})});
   return Q;
 }
+/* True / False questions about each lesson's tips: [statement, answer, explanation] */
+var TFQ={1:[["A small bow often goes with a greeting in Japan.",1,"A light nod is fine with people you know, and a deeper bow is more polite."],["You must always answer いらっしゃいませ when you walk into a shop.",0,"You don't need to answer. A small nod is enough."]],
+2:[["すみません can mean “excuse me”, “sorry” or “thank you”.",1,"It depends on the moment. It is also a good way to get someone's attention."],["Katakana is only used in books, never on signs or menus.",0,"Signs, menus and brand names use a lot of katakana for foreign words."]],
+3:[["At work, business cards are usually given and received with both hands.",1,"Business cards (名刺) are handled with both hands."],["When you introduce yourself, you add さん to your own name.",0,"Use family name + さん for other people. Never add さん to your own name."]],
+4:[["In a Japanese home, you take your shoes off at the entrance.",1,"The entrance is called 玄関, and there is often a step up from it."],["A Japanese address starts with the building number and ends with the prefecture.",0,"Addresses go from big to small: prefecture, city, ward, then block and building number."]],
+5:[["Slurping noodles is normal and fine in Japan.",1,"It is normal. Just don't stand chopsticks upright in rice."],["It is fine to stand your chopsticks upright in your rice.",0,"Don't stand chopsticks upright in rice, and don't pass food from chopsticks to chopsticks."]],
+6:[["Many restaurants bring free water and a hand towel when you sit down.",1,"The hand towel is called おしぼり."],["You should leave a tip in a Japanese restaurant.",0,"Tipping is not done in Japan."]],
+7:[["Many Japanese homes have separate slippers for the toilet.",1,"Change into them and back again."],["In a code like 1LDK, the number 1 means one floor.",0,"The number is the rooms. L is the living room, D the dining area and K the kitchen."]],
+8:[["In Japan the ground floor is called 1階.",1,"Buildings have a floor guide near the entrance."],["You use さん for the people of your own company when you talk to someone outside it.",0,"Use さん for other people, but not for the people of your own company when you talk to someone outside it."]],
+9:[["Trains in Japan run very close to the minute.",1,"Timetables use the 24-hour clock."],["Lunch boxes (お弁当) are rare in Japan.",0,"Lunch boxes and convenience store lunches are very common."]],
+10:[["Colleagues can greet each other with お疲れさまです during the day.",1,"It works in many situations."],["When you borrow something, you don't need to thank the person when you return it.",0,"You should thank the person when you return it."]],
+11:[["Japanese books and manga are read from right to left.",1,"You start at the back cover."],["Manga are read from left to right, starting at the front cover.",0,"Books are read from right to left, starting at the back cover."]],
+12:[["Softening your answer with ちょっと… is a common polite way to say no.",1,"ちょっと… is a common way to decline."],["It's polite to pour your own drink before you pour for others.",0,"It's polite to pour drinks for others before you pour your own."]],
+13:[["IC cards such as Suica and PASMO work on trains and on many buses.",1,"They are very handy for travel."],["It's polite to talk loudly on the phone on trains and buses.",0,"Keep phone calls off on trains and buses. People speak quietly."]],
+14:[["Adding ね at the end, as in 大きいですね, asks the other person to agree.",1,"It is very common in small talk."],["On escalators, people stand on the same side everywhere in Japan.",0,"Which side people stand on depends on the region."]],
+15:[["Convenience stores (コンビニ) are open all day and sell batteries.",1,"They also sell food, tickets and more."],["Tourists can never shop tax-free in Japan.",0,"Some shops give tourists tax-free shopping if you show your passport."]],
+16:[["税込 on a price tag means the tax is already included.",1,"Look for it when you check prices."],["Shops in Japan no longer accept cash.",0,"Cash is still common, and cards are accepted in more and more shops."]],
+17:[["In a cinema in Japan, people keep quiet during the film.",1,"They wait until it ends to talk."],["Golden Week is a quiet time to travel.",0,"Golden Week is very busy. Book trains and hotels early."]],
+18:[["You wash and rinse your body before you get into a hot spring bath.",1,"The bath is only for soaking."],["You keep the small towel in the water while you soak.",0,"Keep the small towel out of the water."]]};
+function plainH(h){return String(h).replace(/<ruby>([\s\S]*?)<rt>[\s\S]*?<\/rt><\/ruby>/g,"$1").replace(/<[^>]+>/g,"")}
+function mqItem(c){return '<div class="atc"><b style="font-size:14px">'+esc(c.ask)+'</b><span style="display:block;margin-top:2px">'+plainH(c.big)+'</span><span style="color:var(--ink);display:block;margin-top:2px">✓ '+esc(c.ans)+(c.fb&&c.t!=="txt"?'<br><small style="color:var(--mute)">'+esc(c.fb).replace(/\n/g,"<br>")+'</small>':'')+'</span></div>'}
+/* retake: ask the mistakes again. A right answer gives points and takes it off the list */
+function mqQuiz(box,l,items,after){
+  var Q=shuf(items.map(function(q){var c={};Object.keys(q).forEach(function(k){c[k]=q[k]});c.r=0;return c})),i=0,sc=0,pt=0;
+  function paint(){
+    if(i>=Q.length){window.scrollTo(0,0);box.innerHTML='<div class="atc"><b>Retake finished</b><span>Right: '+sc+' · ⭐ '+sg(pt)+'<br>'+(mqCount()?'Still in Roadmap mistakes: '+mqCount()+'.':'No mistakes left. Well done!')+'</span></div><div class="row" style="margin-top:12px"><button class="pri" id="mqD">Done</button></div>';box.querySelector("#mqD").onclick=function(){if(after)after()};return}
+    var c=Q[i],ch=c.t==="tf"?["True","False"]:shuf([c.ans].concat((c.wr||[]).filter(function(v){return v!==c.ans})));
+    window.scrollTo(0,0);
+    box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,Q.length)+' / '+Q.length+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge kanji">Retake</span>'+c.big+'<small>'+esc(c.ask)+'</small></div>'+(c.au?'<div class="row"><button class="pri" id="mqPl">▶ Play</button></div>':'')+'<div class="choices">'+ch.map(function(v){return '<button data-v="'+escA(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="mqV"></div><div class="row"><button class="pri hide" id="mqNx">Next →</button></div>';
+    if(c.au)box.querySelector("#mqPl").onclick=function(){say(c.say)};
+    box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
+      var ok=b.dataset.v===c.ans,pc=0;
+      box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===c.ans)z.classList.add("good")});
+      if(ok){if(!c.r)sc++;pc=rpAward(c.pt,"Roadmap mistakes");pt+=pc;mqDel(l,c)}
+      else{b.classList.add("bad");pc=-rpMinus(c.pt,b.dataset.v,"Roadmap mistakes");pt+=pc;if(!c.r){var cp={};Object.keys(c).forEach(function(k){cp[k]=c[k]});cp.r=1;Q.push(cp)}}
+      var v=box.querySelector("#mqV");v.classList.remove("hide");
+      v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(c.fb||c.ans).replace(/\n/g,"<br>")+'</span>';
+      box.querySelector(".top .score:last-child").textContent="✓ "+sc+" · ⭐ "+sg(pt);
+      var nx=box.querySelector("#mqNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Finish":"Next →";
+      if(c.say)say(c.say);
+      nx.onclick=function(){i++;paint()}}})}
+  paint()}
+/* My mistakes screen, opened from the Roadmap */
+function mqOpen(){
+  var box=document.getElementById("rmqBox");
+  function list(){
+    window.scrollTo(0,0);
+    var ls=Object.keys(RMS).map(Number).sort(function(a,b){return a-b}),h='';
+    if(!ls.length)h+='<div class="verdict"><b>No mistakes saved</b><span>Nothing to review right now.</span></div>';
+    ls.forEach(function(l){
+      var st=STARTER.filter(function(x){return x[0]===l})[0],a=RMS[l],mc=a.filter(function(x){return x.t!=="txt"});
+      h+='<div class="ch">Lesson '+l+(st?' \u00b7 '+esc(ltit(st)):'')+' \u00b7 '+a.length+'</div>'+a.map(mqItem).join("")+(mc.length?'<div class="row"><button class="pri" data-rt="'+l+'">Retake ('+mc.length+')</button></div>':'')});
+    box.innerHTML=h;mqBadge();
+    box.querySelectorAll("[data-rt]").forEach(function(b){b.onclick=function(){var l=+b.dataset.rt;mqQuiz(box,l,(RMS[l]||[]).filter(function(x){return x.t!=="txt"}),list)}})}
+  list();go("sRMq")}
 function lqRun(box,l,o,j){
   var Q0=lqQs(l);
-  function fin(){ST[o.k]=(ST[o.k]|0)|(1<<j);save();back()}
+  function mark(){ST[o.k]=(ST[o.k]|0)|(1<<j);save()}
+  function fin(){mark();back()}
   if(Q0.length<3){box.innerHTML='<div class="row" style="margin-top:14px"><button class="pri" id="lqDone">Mark as done</button></div>';box.querySelector("#lqDone").onclick=fin;return}
-  box.innerHTML='<div class="atc"><b>📝 Lesson '+l+' quiz</b><span>The last part of the lesson. '+Q0.length+' questions with 4 choices, from this lesson\'s sentences, words and grammar, with one listening question. A wrong answer comes back once at the end. Each right answer gives +1 for every character in it, and a wrong one takes -1 from the characters you missed, in Progress. Finish the quiz to tick this part.</span></div><div class="row" style="margin-top:14px"><button class="pri" id="lqGo">Start lesson quiz →</button></div>';
+  box.innerHTML='<div class="atc"><b>📝 Lesson '+l+' quiz</b><span>The last part of the lesson. '+Q0.length+' questions: this lesson\'s sentences, words and grammar, one listening question and 2 True / False questions about the tips. A wrong answer comes back once at the end. Each right answer gives +1 for every character in it, and a wrong one takes -1 from the characters you missed, in Progress. At the end you see your mistakes and can retake them.</span></div><div class="row" style="margin-top:14px"><button class="pri" id="lqGo">Start lesson quiz →</button></div>';
   box.querySelector("#lqGo").onclick=quiz;
   function quiz(){
-    var Q=shuf(Q0.map(function(q){var c={};Object.keys(q).forEach(function(k){c[k]=q[k]});c.r=0;return c})),i=0,n=Q.length,sc=0,pt=0;
+    var Q=shuf(Q0.map(function(q){var c={};Object.keys(q).forEach(function(k){c[k]=q[k]});c.r=0;return c})),i=0,n0=Q.length,sc=0,pt=0,miss=[];
+    function summary(){
+      mark();window.scrollTo(0,0);
+      miss=miss.filter(function(c){return mqHas(l,c)});
+      box.innerHTML='<div class="atc"><b>📝 Lesson '+l+' quiz finished</b><span>Right on the first try: '+sc+' / '+n0+' · ⭐ '+sg(pt)+' points in the quiz. This part is ticked.</span></div>'+(miss.length?'<p class="sub" style="margin-top:12px">Your mistakes. They are also saved in Review Missed → Roadmap mistakes.</p>'+miss.map(mqItem).join("")+'<div class="row" style="margin-top:12px"><button class="pri" id="lqRt">Retake my mistakes</button></div>':'<div class="verdict"><b>No mistakes 🎉</b><span>Every question was right.</span></div>')+'<div class="row" style="margin-top:12px"><button class="'+(miss.length?'':'pri')+'" id="lqFin">Finish ✓</button></div>';
+      box.querySelector("#lqFin").onclick=back;
+      if(miss.length)box.querySelector("#lqRt").onclick=function(){mqQuiz(box,l,miss,summary)}}
     function paint(){
-      var c=Q[i],ch=shuf([c.ans].concat(c.wr.filter(function(v){return v!==c.ans})));
+      var c=Q[i],ch=c.t==="tf"?["True","False"]:shuf([c.ans].concat(c.wr.filter(function(v){return v!==c.ans})));
       window.scrollTo(0,0);
       box.innerHTML='<div class="top"><span class="score">'+Math.min(i+1,Q.length)+' / '+Q.length+'</span><span class="score">✓ '+sc+' · ⭐ '+sg(pt)+'</span></div><div class="prompt"><span class="sbadge kanji">Lesson '+l+' quiz</span>'+c.big+'<small>'+c.ask+'</small></div>'+(c.au?'<div class="row"><button class="pri" id="lqPl">▶ Play</button></div>':'')+'<div class="choices">'+ch.map(function(v){return '<button data-v="'+escA(v)+'">'+esc(v)+'</button>'}).join("")+'</div><div class="verdict hide" id="lqV"></div><div class="row"><button class="pri hide" id="lqNx">Next →</button></div>';
       if(c.au)box.querySelector("#lqPl").onclick=function(){say(c.say)};
       box.querySelectorAll(".choices button").forEach(function(b){b.onclick=function(){
         var ok=b.dataset.v===c.ans,pc=0;
         box.querySelectorAll(".choices button").forEach(function(z){z.disabled=true;if(z.dataset.v===c.ans)z.classList.add("good")});
-        if(ok){if(!c.r)sc++;pc=rpAward(c.pt,"Roadmap lesson quiz");pt+=pc}
-        else{b.classList.add("bad");pc=-rpMinus(c.pt,b.dataset.v,"Roadmap lesson quiz");pt+=pc;if(!c.r){var cp={};Object.keys(c).forEach(function(k){cp[k]=c[k]});cp.r=1;Q.push(cp)}}
+        if(ok){if(!c.r)sc++;pc=rpAward(c.pt,"Roadmap lesson quiz");pt+=pc;mqDel(l,c)}
+        else{b.classList.add("bad");pc=-rpMinus(c.pt,b.dataset.v,"Roadmap lesson quiz");pt+=pc;mqAdd(l,c);if(!c.r){var cp={};Object.keys(c).forEach(function(k){cp[k]=c[k]});cp.r=1;Q.push(cp);miss.push(c)}}
         var v=box.querySelector("#lqV");v.classList.remove("hide");
         v.innerHTML='<b>'+(ok?"✓ Correct"+(pc?" · ⭐ +"+pc:""):"✗ Not quite"+(pc?" · ⭐ −"+(-pc):""))+'</b><span>'+esc(c.fb).replace(/\n/g,"<br>")+'</span>';
         box.querySelector(".top .score:last-child").textContent="✓ "+sc+" · ⭐ "+sg(pt);
-        var nx=box.querySelector("#lqNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"Done ✓ · ⭐ "+sg(pt):"Next →";
+        var nx=box.querySelector("#lqNx");nx.classList.remove("hide");nx.textContent=i===Q.length-1?"See results →":"Next →";
         if(c.say)say(c.say);
-        nx.onclick=function(){if(i===Q.length-1){fin();return}i++;paint()}}})}
+        nx.onclick=function(){if(i===Q.length-1){summary();return}i++;paint()}}})}
     paint()}
 }
 function paintPr(){
@@ -4042,16 +4183,25 @@ sh.onclick=function(e){
   openPr(o,+b.dataset.i);
 };
 rsc.onclick=rclose;
+document.getElementById("roadStk").onclick=stkDialog;document.getElementById("roadMis").onclick=mqOpen;stkPaint();mqBadge();
 var rdBtn=document.getElementById("rdRst");
-function rdDoReset(){ST={};try{localStorage.removeItem(LS)}catch(e){}rp=-1;rclose();render();rdBtn.textContent="Progress reset ✓";setTimeout(function(){rdBtn.textContent="Reset Roadmap progress"},2000)}
+function rdDoReset(take){lastCnt=0;if(take)rpTake();else{RPL={};try{localStorage.removeItem("dojoRoadPts")}catch(e){}}ST={};try{localStorage.removeItem(LS)}catch(e){}rp=-1;rclose();render();rdBtn.textContent="Progress reset ✓";setTimeout(function(){rdBtn.textContent="Reset Roadmap progress"},2000)}
 rdBtn.onclick=function(){
   var ov=document.createElement("div");ov.className="stkov";var c=document.createElement("div");c.className="stkcard";
   function el(t,x,st){var e=document.createElement(t);e.textContent=x;if(st)e.style.cssText=st;return e}
   function close(){if(ov.parentNode)ov.parentNode.removeChild(ov)}
-  c.appendChild(el("b","Restart the Roadmap?"));
+  c.appendChild(el("b","Are you sure you want to restart the Roadmap progress?"));
   c.appendChild(el("div","This clears every ticked part and starts again from Stage 1. It can't be undone.","margin:6px 0;font-size:14px;line-height:1.4"));
+  var tot=rpTotal(),opt=document.createElement("div"),keep=document.createElement("input"),take=document.createElement("input");
+  function oline(ip,t){var lb=document.createElement("label");lb.style.cssText="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:14px;line-height:1.4";ip.type="checkbox";ip.style.cssText="margin-top:3px;flex:0 0 auto";lb.appendChild(ip);lb.appendChild(document.createTextNode(t));opt.appendChild(lb)}
+  opt.appendChild(el("div","Choose one:","font-size:13px;color:var(--mute);margin-top:6px"));
+  oline(keep,"Keep my points. Only the ticks are cleared.");
+  oline(take,"Take back the points the Roadmap gave me ("+(tot>=0?"+":"-")+Math.abs(tot)+"). Points from other drills stay.");
+  c.appendChild(opt);
   var row=document.createElement("div");row.className="row";
-  var ok=el("button","Yes, restart");ok.className="pri";ok.onclick=function(){close();rdDoReset()};
+  var ok=el("button","Yes, restart");ok.className="pri";ok.disabled=true;ok.onclick=function(){close();rdDoReset(take.checked)};
+  keep.onchange=function(){if(keep.checked)take.checked=false;ok.disabled=!(keep.checked||take.checked)};
+  take.onchange=function(){if(take.checked)keep.checked=false;ok.disabled=!(keep.checked||take.checked)};
   var no=el("button","Cancel");no.onclick=close;
   row.appendChild(ok);row.appendChild(no);c.appendChild(row);ov.appendChild(c);document.body.appendChild(ov);
   ov.onclick=function(e){if(e.target===ov)close()};
@@ -4101,6 +4251,8 @@ document.getElementById("moreRev").onclick=function(){mset(false);document.getEl
 #roadBox.bn .rban b{font-size:16px}
 #rdPop{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:45;max-width:min(420px,calc(100vw - 24px));width:max-content;min-width:min(260px,calc(100vw - 24px));padding:12px 18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease}
 #rdPop.on{transform:translate(-50%,0);opacity:1}
+#sRoad .ptall{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:30;margin-top:0;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+#rdPop{top:calc(100px + env(safe-area-inset-top,0px));z-index:30;pointer-events:none}
 .sgrp{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .sgrp>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;-webkit-tap-highlight-color:transparent}
 .sgrp>summary::-webkit-details-marker{display:none}
